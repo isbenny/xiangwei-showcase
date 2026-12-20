@@ -21,7 +21,7 @@ const html = read('index.html')
     (_, name) => '<script>' + read(name) + '\n</script>',
   )
   .replace(
-    /<link rel="stylesheet" href="(studio|work)\.css"\s*\/?>/g,
+    /<link rel="stylesheet" href="(studio|work|teaching)\.css"\s*\/?>/g,
     (_, name) => '<style>' + read(name + '.css') + '</style>',
   )
   .replaceAll('portrait.webp', data('portrait.webp', 'image/webp'))
@@ -32,6 +32,6 @@ if (
   !html.includes('function renderRoute')
 )
   throw Error('Unexpected asset layout');
-const path = fileURLToPath(new URL('../xiangwei-demo.html', import.meta.url));
+const path = fileURLToPath(new URL('./xiangwei-demo.html', import.meta.url));
 writeFileSync(path, html);
 console.log('Standalone HTML', Buffer.byteLength(html), 'bytes');

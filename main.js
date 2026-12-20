@@ -100,7 +100,7 @@ const all = [
     'education',
     '在线教育直播平台',
     '教育培训',
-    '体验免费和会员课程、直播互动、课后录播与作业批改。',
+    '直播互动、课后笔记、错题回看与作业批改，还能从一堂课制作短视频和图文。',
   ],
   XW.systems[0],
   extras[0],
@@ -229,7 +229,17 @@ function renderRoute() {
         'active',
         a.hash ===
           '#' +
-            (['education', 'learn', 'review', 'people', 'live', 'student'].includes(route)
+            ([
+              'education',
+              'learn',
+              'growth',
+              'notes',
+              'clips',
+              'review',
+              'people',
+              'live',
+              'student',
+            ].includes(route)
               ? 'education'
               : ['agent', 'agents'].includes(route)
                 ? 'agents'
@@ -239,12 +249,22 @@ function renderRoute() {
   const sys = XW.systems.find((d) => d[0] === route);
   document.body.className = sys
     ? 'workspace ' + sys[0]
-    : ['education', 'learn', 'review', 'people', 'student', 'live'].includes(route)
+    : [
+          'education',
+          'learn',
+          'growth',
+          'notes',
+          'clips',
+          'review',
+          'people',
+          'student',
+          'live',
+        ].includes(route)
       ? 'academy ' + route
       : route === 'agent'
         ? 'advisor'
         : 'portfolio';
-  if (['education', 'learn', 'review', 'people'].includes(route))
+  if (['education', 'learn', 'growth', 'notes', 'clips', 'review', 'people'].includes(route))
     cleanup = Academy.view(route, Number(location.hash.split('/')[1]));
   else if (sys) gridDemo(sys);
   else if (route === 'agent') agentDemo();
@@ -262,6 +282,10 @@ function renderRoute() {
       ['live/0', '免费直播'],
       ['live/1', '会员直播'],
       ['learn/0', '录播学习与课后作业'],
+      ['notes/0', '课后笔记 · AI 总结'],
+      ['clips/0/xhs', '小红书六页图文'],
+      ['growth/0', '学习记录'],
+      ['clips/0', '课堂创作室 · 录播剪辑与图文'],
       ['review', '作业批改'],
       ['people', '学员管理'],
     ]) {

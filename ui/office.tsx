@@ -1,3 +1,10 @@
+import qrcode from 'qrcode-generator';
+export function trialCode(url: string) {
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  return qr;
+}
 import { createRoot } from 'react-dom/client';
 import { useState, useRef, useEffect } from 'react';
 import { Counter } from '@/components/base/badges/counter';
@@ -6,6 +13,7 @@ import { Chip } from '@/components/base/badges/chip';
 import { NavItem, PlainStatCard } from './dashboard';
 import css from './compiled.css';
 import {
+  RiBookOpenLine,
   RiLayoutGridLine,
   RiUserStarLine,
   RiGraduationCapLine,
@@ -41,6 +49,9 @@ const groups = [
     ['education', '课程中心', RiGraduationCapLine],
     ['live', '直播教室', RiVideoLine],
     ['learn', '录播学习', RiPlayCircleLine],
+    ['notes', '课后笔记', RiBookOpenLine],
+    ['growth', '学习记录', RiBarChartLine],
+    ['clips', '课堂创作室', RiSlideshow3Line],
     ['review', '作业批改', RiFileList3Line],
     ['people', '学员管理', RiGroupLine],
   ],

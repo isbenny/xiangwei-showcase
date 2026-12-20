@@ -1,0 +1,672 @@
+/* The learning journey and creator share the BoardUI workspace. */
+.aiLaunch,
+.journeyStats,
+.journeyLayout,
+.creator,
+.trimFields {
+  display: grid;
+  gap: 16px;
+}
+.aiLaunch {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 22px;
+}
+.aiLaunch a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid #e0e6ee;
+  border-radius: 14px;
+  background: white;
+}
+.aiLaunch a:hover {
+  border-color: #3482ee;
+  background: #f4f9ff;
+}
+.aiLaunch b {
+  font-weight: 600;
+  font-size: 15px;
+}
+.aiLaunch i {
+  grid-column: 2;
+  grid-row: 1/3;
+  color: #2372dc;
+  font: 22px system-ui;
+}
+.aiLaunch span,
+.creator label,
+.creator small,
+.creator #reason,
+.creator #resultCut {
+  font-size: 13px;
+  color: #536479;
+}
+.aiLaunch a:last-child {
+  background: #11284d;
+  border-color: #11284d;
+  color: white;
+}
+.aiLaunch a:last-child :is(i, span) {
+  color: #c7dfff;
+}
+#coach,
+#follow {
+  margin-top: 16px;
+  padding: 17px 18px;
+  background: #f5f8ff;
+  border: 1px solid #e1ebff;
+  border-radius: 12px;
+}
+#follow {
+  margin: 0 0 24px;
+}
+#follow p,
+#grounded p {
+  margin: 6px 0 12px;
+  font-size: 14px;
+}
+#askLesson,
+#findClip,
+.exampleQs,
+.deskLine,
+.switcher {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#askLesson,
+#findClip {
+  margin: 12px 0;
+}
+#askLesson input,
+#findClip input {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+#coach button,
+#follow button,
+#follow a,
+.creator button,
+.creator .btn {
+  font-size: 13px;
+}
+.exampleQs {
+  flex-wrap: wrap;
+}
+.exampleQs button {
+  color: #164c9f;
+  font-weight: 450;
+  padding: 4px 8px;
+  border-color: #d9e6f9;
+}
+#grounded:not(:empty) {
+  margin-top: 14px;
+}
+.journeyLayout {
+  grid-template-columns: 1fr 1.3fr;
+  align-items: start;
+  margin: 24px 0;
+}
+.nextStep {
+  background: radial-gradient(ellipse at 100% 100%, #294785, transparent 60%), #101f40;
+  color: white;
+  border-radius: 18px;
+  padding: 28px;
+  min-height: 245px;
+}
+.nextStep h2 {
+  margin: 22px 0 8px;
+  font-size: 25px;
+}
+.nextStep p,
+.board-view .nextStep p,
+.nextStep small {
+  color: #d5e4ff !important;
+}
+.nextStep .tools {
+  margin-top: 30px;
+}
+.nextStep .btn {
+  background: #fff;
+  color: #102143;
+  border: none;
+}
+.history {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  min-height: 245px;
+}
+.history ol {
+  padding: 0;
+  list-style: none;
+}
+.history li {
+  display: flex;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  padding: 11px 0;
+  overflow-wrap: anywhere;
+}
+.history time {
+  display: inline-block;
+  min-width: 102px;
+  color: #647386;
+  font-size: 13px;
+}
+.journeyStats {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 18px 0;
+}
+.journeyStats div {
+  padding: 14px;
+  background: #f6f7f9;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #526178;
+}
+.journeyStats strong {
+  display: block;
+  color: #102144;
+  font-size: 22px;
+  margin-top: 5px;
+  font-weight: 550;
+}
+.deskLine {
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.creator {
+  grid-template-columns: minmax(0, 1.38fr) minmax(245px, 1fr) minmax(245px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.creator section {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #e2e5e9;
+  min-width: 0;
+}
+.creator h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.creator h3 {
+  font-size: 15px;
+  margin: 18px 0 4px;
+}
+.creator input,
+.creator textarea,
+.creator select {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.creator label {
+  display: block;
+  margin: 10px 0;
+}
+.creator label input,
+.creator textarea {
+  width: 100%;
+  display: block;
+  margin: 6px 0 0;
+  color: #151b21;
+  line-height: 1.6;
+}
+.creator button {
+  padding: 7px 11px;
+}
+.creator #film {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  background: #11172b;
+  border-radius: 10px;
+  margin: 14px 0 10px;
+}
+.creator .switcher {
+  background: #ebeff4;
+  gap: 0;
+  padding: 3px;
+  border-radius: 10px;
+}
+.creator .switcher button {
+  background: none;
+  border: 0;
+  padding: 5px 10px;
+  color: #516076;
+  font-weight: 500;
+}
+.creator .switcher button[aria-pressed='true'] {
+  box-shadow: 0 1px 4px #001a3a16;
+  color: #182d51;
+  background: white;
+}
+.exportDesk .switcher {
+  margin-top: 16px;
+}
+.exportDesk .switcher button {
+  flex: 1;
+}
+.creator #cutChoices {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+#cutChoices button {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+#cutChoices button[aria-pressed='true'] {
+  border-color: #7eacfb;
+  background: #eef5ff;
+}
+#cutChoices button b {
+  font-weight: 550;
+}
+#cutChoices small {
+  font:
+    11px Menlo,
+    monospace;
+}
+#findClip {
+  margin-bottom: 0;
+}
+.rail {
+  height: 24px;
+  background: repeating-linear-gradient(90deg, #c8d3e3 0px 2px, #edf1f7 2px 6px);
+  margin: 12px 0 6px;
+  position: relative;
+  border-radius: 4px;
+}
+.rail i,
+.rail b {
+  position: absolute;
+  inset: 0 auto;
+  display: block;
+}
+.rail i {
+  background: #196cff2b;
+  border: 2px solid #246bdb;
+  border-inline-width: 6px;
+  border-radius: 5px;
+}
+.rail b {
+  width: 2px;
+  background: #132037;
+  top: -3px;
+  bottom: -3px;
+}
+.trimFields {
+  grid-template-columns: 1fr 1fr;
+}
+.trimFields label {
+  margin: 6px 0 0;
+}
+.creator .paper {
+  background: #f6f7f9;
+}
+.mock {
+  display: grid;
+  place-items: center;
+  margin: 14px auto;
+}
+.mock canvas,
+.mock video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 315px;
+  border-radius: 12px;
+}
+#previewHint {
+  display: block;
+  text-align: center;
+}
+#createAsset {
+  width: 100%;
+  margin: 12px 0 6px;
+  padding: 12px;
+}
+#resultCut:not(:empty) {
+  margin: 10px 0;
+  color: #174a96;
+}
+.exportDesk > small {
+  display: block;
+  margin-top: 12px;
+  line-height: 1.65;
+}
+@media (max-width: 1180px) {
+  .creator {
+    grid-template-columns: minmax(0, 1.25fr) minmax(250px, 1fr);
+  }
+  .exportDesk {
+    grid-column: 1/-1;
+  }
+  .mock canvas,
+  .mock video {
+    max-width: 290px;
+  }
+}
+@media (max-width: 770px) {
+  .journeyLayout,
+  .aiLaunch {
+    grid-template-columns: 1fr;
+  }
+  .aiLaunch {
+    gap: 7px;
+  }
+  .aiLaunch a {
+    padding: 10px 14px;
+  }
+  .journeyStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .history {
+    padding: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .creator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .creator section {
+    padding: 15px;
+  }
+  .creator .mock canvas,
+  .mock video {
+    max-width: 260px;
+  }
+  .nextStep {
+    padding: 19px;
+  }
+  .history li {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .deskLine p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1260px) {
+  .aiLaunch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .aiLaunch {
+    grid-template-columns: 1fr;
+  }
+}
+.meta,
+.noteExtra p {
+  font-size: 13px;
+  color: #536479;
+  line-height: 1.75;
+  margin: 10px 0;
+}
+.noteLayout {
+  display: grid;
+  grid-template-columns: 1.58fr 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-top: 22px;
+}
+.notebook {
+  border: 1px solid #dde3ec;
+  border-radius: 19px;
+  padding: clamp(16px, 2.5vw, 40px);
+  background: #fff;
+}
+.notebook h2 {
+  margin: 20px 0 0;
+  font-size: 26px;
+  letter-spacing: -0.035em;
+}
+.notebook label {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.notebook small {
+  color: #526785;
+}
+.notebook .reading,
+.notebook textarea {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.92;
+  font-size: 15px;
+  padding: 16px 20px;
+  background: #f6f8fc;
+  border-radius: 12px;
+  margin: 10px 0 22px;
+  color: #172c49;
+  width: 100%;
+}
+.noteExtra a {
+  display: block;
+  margin-top: 13px;
+  font-size: 14px;
+}
+.noteLayout aside {
+  display: grid;
+  gap: 16px;
+}
+.noteLayout .noteExtra {
+  margin: 0;
+}
+.noteLayout .nextStep a {
+  display: inline-flex;
+}
+.reviewHero {
+  padding: 19px 21px;
+  background: #eef5ff;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.reviewHero h3 {
+  margin-top: 9px;
+  font-size: 20px;
+}
+.reviewHero small {
+  color: #27509e;
+}
+.reviewHero .tools {
+  margin-top: 14px;
+}
+.creator.social {
+  grid-template-columns: minmax(260px, 1fr) minmax(310px, 1.24fr) minmax(235px, 0.95fr);
+}
+.creator.social select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.themePicker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0 18px;
+}
+.themePicker button {
+  padding: 6px 9px;
+}
+.themePicker button[aria-pressed='true'],
+.pageStrip button[aria-pressed='true'] {
+  background: #edf4ff;
+  border-color: #5085fc;
+  color: #185ace;
+}
+.pageStrip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.creator .pageStrip button {
+  display: block;
+  font-size: 11px;
+  text-align: center;
+  padding: 4px 3px;
+  min-width: 0;
+  line-height: 1.7;
+  border-radius: 6px;
+}
+.pageStrip canvas {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+  margin-bottom: 3px;
+}
+.creator .addQR {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+}
+.creator .addQR input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+}
+.creator #makeAlbum {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+}
+.social .mock canvas {
+  max-width: 365px;
+}
+.social summary {
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 11px;
+}
+.social .exportDesk .tools {
+  gap: 7px;
+}
+#albumPage,
+#albumZip {
+  font-size: 13px;
+}
+@media (max-width: 1180px) {
+  .creator.social {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 1.2fr);
+  }
+}
+@media (max-width: 790px) {
+  .noteLayout,
+  .creator.social {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .noteLayout .tools {
+    gap: 6px;
+  }
+  .notebook .btn {
+    width: 100%;
+  }
+  .social .paper {
+    grid-row: 1;
+  }
+  .social .mock canvas {
+    max-width: 245px;
+  }
+  .social .pageStrip {
+    max-width: 370px;
+    margin: 10px auto;
+  }
+  .creator .deskLine .tools {
+    gap: 6px;
+  }
+}
+
+.deskLine .tools {
+  border: 1px solid #e7eaf0;
+  background: #f5f7fa;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+  font-size: 13px;
+}
+.deskLine .tools :is(a, b) {
+  padding: 8px 13px;
+  display: block;
+  border-radius: 9px;
+}
+.deskLine .tools b {
+  box-shadow: 0 1px 4px #10224915;
+  background: white;
+  font-weight: 600;
+}
+.deskLine .tools a,
+.noteExtra a,
+.journeyLayout + .tools a,
+.notebook .tools a,
+.reviewHero a:not(.btn),
+#follow a,
+.learning a.button {
+  color: #1453ac;
+}
+.deskLine a:hover,
+.noteExtra a:hover,
+#follow a:hover,
+.learning a.button:hover {
+  text-decoration: underline;
+}
+.noteExtra button {
+  margin-top: 14px;
+}
+.notebook .meta {
+  margin-bottom: 14px;
+}
+.nextStep .btn {
+  color: #162744 !important;
+}
+#goBack,
+#goNext {
+  min-height: 36px;
+}
+#pageNum {
+  font-variant-numeric: tabular-nums;
+}
+.reviewHero .tools {
+  gap: 16px;
+}
+.reviewHero h3 {
+  font-size: 21px;
+}
+.creator .tools #albumPage {
+  color: #1554ad;
+}
+@media (max-width: 580px) {
+  .deskLine .tools :is(a, b) {
+    padding: 7px 8px;
+  }
+  .deskLine select {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .creator .exportDesk {
+    margin-bottom: 30px;
+  }
+  .noteExtra .btn {
+    width: 100%;
+  }
+  .lessonPick {
+    max-width: 100%;
+  }
+}

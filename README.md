@@ -6,6 +6,16 @@
 
 17 个可演示场景，包含本站的 10 个交互演示和 7 个已有公开作品入口。全部示例均为虚构数据，场景数量不代表客户或交付项目数量。9 年为开发者软件外包从业经验。
 
+## 向唯课堂 · 一节课的三种用法
+
+| 谁在用 | 现场操作 |
+| --- | --- |
+| 学员 | 在[示范微课](https://isbenny.github.io/xiangwei-showcase/?v=1.2#learn/0)问「为什么不是 20%」，跳到 00:15 回看。做一道练习，再到[学习记录](https://isbenny.github.io/xiangwei-showcase/?v=1.2#growth/0)看具体建议和已存笔记。 |
+| 老师 | 在[直播教室](https://isbenny.github.io/xiangwei-showcase/?v=1.2#live/0)翻页、提问并结束。系统从讲义、提问匹配和测验中整理重点。[审阅总结](https://isbenny.github.io/xiangwei-showcase/?v=1.2#notes/0/teacher)，在本浏览器发放给[学员](https://isbenny.github.io/xiangwei-showcase/?v=1.2#notes/0)。学员可自行整理、保存或下载。 |
+| 课程运营 | 在[课堂创作室](https://isbenny.github.io/xiangwei-showcase/?v=1.2#clips/0)按关键词选示范片段，或选本机录制，按事件定位。导出竖屏短片、知识卡，或在[小红书图文工坊](https://isbenny.github.io/xiangwei-showcase/?v=1.2#clips/0/xhs)选择 11 种模板之一，生成 6 张 1080 × 1440 PNG 和一份配文。 |
+
+可直接使用内置示范课。无需先开课，也无需配置模型密钥。推荐桌面版 Chrome，生成短片时保持窗口可见。[体验包和导出样例](https://github.com/isbenny/xiangwei-showcase/releases/tag/v1.2.0)
+
 ## 哪个问题最接近你的业务？
 
 | 现场想验证的事 | 打开演示 |
@@ -21,6 +31,8 @@
 
 - 在同一个浏览器中开两个窗口同步课件、批注、互动与测试画面，也可单页切换角色。只提供一个共享学员席位。未接入跨设备音视频、真实会员鉴权、支付或云录制。
 - 可录制最多 5 分钟无声课件，浏览器支持时用 IndexedDB 保存。另附 3 段原创示范微课。学员、作业和反馈存在当前浏览器。课堂过程日志可导出，离开课堂前请先保存。业务台账只在本页暂存。
+- 随课答疑基于三门课九个知识点的本地字符 n-gram 检索，低置信度问题不作答。课后总结对翻页、提问和答题事件加权，提取讲义内容。不会转写人声，也不读取任意外部视频。学习建议根据答题、作业与批改状态变化。每人每课留存最近 100 条活动，同一段回看不重复计入覆盖。
+- 每课保留最新草稿与最近发放版，同一浏览器可以切换角色。课堂剪辑支持 0.5–30 秒的无声片段，依浏览器导出 MP4 或 WebM。套图使用示范讲义和微课画面，不导入个人笔记、原始讨论或学员成绩。二维码默认指向免费公开课，套图可关闭。分享前须核对权限与文案，系统不自动发帖。
 - 关键词检查、练习判定和指标计算在本地运行。AI 助教、陪练与招生助手提供任务指令，需人工检查并自行提交。未连接模型时仍能演示全部规则与人工批改。请勿输入真实学员或客户资料。
 - 离线文件通过浏览器打开，使用单页角色切换。7 个公开作品和外部客户端需联网或另行安装。浏览器对本地文件的存储和录制支持有差异。
 
@@ -29,15 +41,16 @@
 已提交打包好的 BoardUI 前端资源，直接运行静态服务即可预览。用 Node.js 20+ 运行测试和打包，Python 3 可启动静态服务。
 
 ```sh
-node --test business.test.js
+npm test
 node build.mjs
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-打开 http://127.0.0.1:8080/ 。离线文件写到仓库上一级的 `xiangwei-demo.html`。如需重制微课，用 Pillow、FFmpeg 和可用的中文字体运行 `lessons.py`，通过 `XW_FONT` 指定字体路径。
+打开 http://127.0.0.1:8080/ 。离线文件写到仓库根目录的 `xiangwei-demo.html`。如需重制微课，用 Pillow、FFmpeg 和可用的中文字体运行 `lessons.py`，通过 `XW_FONT` 指定字体路径。
 
 - `studio.js` 与 `studio.css` 负责案例目录和独立字符画布，支持减少动态效果。主视觉为本项目生成的匿名人物艺术图，未使用客户照片。动效研究参考 [Motion Prompt](https://showheyohtaki.github.io/motion-prompt/) 的胶片颗粒与字符变换分类。
 - `classroom.js`、`school.js` 和 `stream.js` 负责课堂事件、录播、学习记录和教师复核。
+- `mentor.js`、`journey.js` 和 `recap.js` 负责随课检索、复习建议和课后笔记。`creation.js` 在本地重绘选段。`social.js`、`layouts.js` 和 `pack.js` 负责六页图文、模板和压缩包。
 - `operations.js` 提供业务操作视图，`business.js` 计算逐行异常和汇总数。用 `business.test.js` 复现计算边界。
 
 ## BoardUI 工作区

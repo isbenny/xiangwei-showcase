@@ -90,6 +90,9 @@ const Academy = (() => {
       ['education', '课程中心'],
       ['live', '直播教室'],
       ['learn', '录播学习'],
+      ['notes', '课后笔记'],
+      ['growth', '学习记录'],
+      ['clips', '课堂创作室'],
       ['review', '作业批改'],
       ['people', '学员管理'],
     ]
@@ -111,15 +114,19 @@ const Academy = (() => {
   function view(route, id) {
     load();
     let url,
+      tracker,
+      closeRecap,
       alive = true;
     const who = db.active,
       i = Number.isInteger(id) && courses[id] ? id : 0;
-    const teacher = ['people', 'review'].includes(route);
+    const editor = route === 'notes' && location.hash.endsWith('/teacher');
+    const teacher = editor || ['people', 'review', 'clips'].includes(route);
     app.innerHTML =
       header(route) +
-      `<div class="line subTitle"><h1>${{ education: '在线教育课程中心', learn: '录播与课后作业', people: '学员管理', review: '作业批改' }[route]}</h1>${teacher ? '<span class="badge">教师工作区 · 模拟身份</span>' : select()}</div>`;
+      `<div class="line subTitle"><h1>${{ education: '在线教育课程中心', learn: '录播与课后作业', growth: '我的学习记录', notes: editor ? 'AI 课后总结' : '课后笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${teacher ? '<span class="badge">教师工作区 · 模拟身份</span>' : select()}</div>`;
     if (route === 'education') {
       app.innerHTML += `<p class="subtitle">湖南向唯科技有限公司　/　选择学员身份，体验免费公开课和会员课程。</p>
+ <div class="aiLaunch"><a href="#learn/0"><b>随课答疑</b><span>提问后定位到讲解原片</span><i>↗</i></a><a href="#notes/0/teacher"><b>AI 课后总结</b><span>审阅笔记，发放给本课学员</span><i>↗</i></a><a href="#growth/0"><b>学习记录</b><span>错题、订正和下一步建议</span><i>↗</i></a><a href="#clips/0"><b>课堂创作室</b><span>剪视频，生成小红书套图</span><i>↗</i></a></div>
  <div class="eduGrid">${courses.map((c, j) => `<section class="courseCard"><div class="cover cover${j}">${courseArt(j)}<small>${titles[j]}</small><strong>${c.topic}</strong><span>${['BUSINESS ANALYTICS', 'CUSTOMER CARE', 'MATHEMATICS'][j]}</span></div><div class="cardBody"><h3>${c.title}</h3><p>${allowed(j) ? '已开放学习' : '会员可参加直播、回看和交作业'}　·　${db.work[key(j)]?.status || '未交作业'}</p><div class="tools"><a class="btn" href="#live/${j}">进入直播</a><a class="button" href="#learn/${j}">录播与作业 →</a></div></div></section>`).join('')}</div>
  <section class="surface eduGuide"><div><h2>教学管理</h2><p>查看到课情况，核对作业要点，让老师决定评分和反馈。</p></div><div class="tools"><a href="#review">作业批改 →</a><a href="#people">学员管理 →</a></div></section>`;
     } else if (route === 'people') {
@@ -150,10 +157,29 @@ const Academy = (() => {
             renderRoute();
           }),
       );
+    } else if (route === 'clips') {
+      return Creation.mount(i);
+    } else if (route === 'notes') {
+      app.innerHTML += `<div class="line level">${coursePicker(i)}<span class="badge">${titles[i]}</span></div>`;
+      if (!editor && !allowed(i)) app.innerHTML += gate(i);
+      else closeRecap = Recap.mount(i, who, editor, db.work[key(i)]);
+    } else if (route === 'growth') {
+      app.innerHTML += `<div class="line level">${coursePicker(i)}<span class="badge">${titles[i]}</span></div>`;
+      if (!allowed(i)) app.innerHTML += gate(i);
+      else {
+        app.innerHTML += Journey.panel(who, i, db.work[key(i)]);
+        Journey.bindReport(who, i);
+      }
     } else if (route === 'learn') {
       app.innerHTML += `<div class="line level">${coursePicker(i)}<span class="badge">${titles[i]}</span></div>`;
       if (!allowed(i)) app.innerHTML += gate(i);
       else {
+        const count = Journey.read(who, i).events.filter((e) => e.kind === 'drill').length,
+          extra = Recap.exercises[i];
+        const drill =
+          location.hash.endsWith('/selftest') || count % 2
+            ? [extra.save, extra.options, extra.answer, extra.solution]
+            : drills.at(i);
         const w = db.work[key(i)],
           q = questions[i],
           locked = w && w.status !== '已退回';
@@ -161,22 +187,25 @@ const Academy = (() => {
  <div class="line"><h2>${courses[i].topic}</h2><small id="watchState">${db.watched[key(i)] ? '已看完' : '待学习'}</small></div>
  <select id="clip" aria-label="录播来源"><option>示范微课 · 21 秒</option></select>
  <video id="playback" src="${window.offlineClips?.[i] || 'lesson' + i + '.mp4'}" aria-label="录播播放器" playsinline controls preload="metadata"></video>
- <div class="line"><small>课件与字幕录播 · 无音轨</small><button id="rate">倍速 1×</button></div>
- <details><summary>本课知识点</summary><p>${courses[i].formula}。${courses[i].explain}</p></details>
- <details id="drill"><summary>换一道题练习</summary><p>${drills[i][0]}</p><div class="tools">${drills[i][1].map((opt, j) => `<button data-drill="${j}">${opt}</button>`).join('')}</div><p id="explainDrill" role="status"></p></details>
+ <div class="line"><small id="covered">已看 0%</small><button id="resume" hidden>继续</button><small>无音轨</small><button id="rate">倍速 1×</button></div>
+ <div id="coach"></div><div class="tools"><a class="button" href="#notes/${i}">领取课后笔记 →</a></div><details><summary>本课知识点</summary><p>${courses[i].formula}。${courses[i].explain}</p></details>
+ <details id="drill"><summary>换一道题练习</summary><p>${drill[0]}</p><div class="tools">${drill[1].map((opt, j) => `<button data-drill="${j}">${opt}</button>`).join('')}</div><p id="explainDrill" role="status"></p></details>
  <button id="tutor">生成 AI 陪练指令 ↗</button></section>
- <section class="surface"><div class="line"><h2>课后作业</h2><span class="badge">${w?.status || '待提交'}</span></div><p class="tip">${esc(db.tasks[i] || q[0])}</p>
+ <section class="surface"><div id="follow"></div><div class="line"><h2>课后作业</h2><span class="badge">${w?.status || '待提交'}</span></div><p class="tip">${esc(db.tasks[i] || q[0])}</p>
  ${w ? `<p>第 ${w.round} 次提交</p>${w.feedback ? `<div class="response"><b>${w.status === '已批改' ? w.grade + ' 分' : '请修改后再交'}</b><p>${esc(w.feedback)}</p></div>` : ''}` : ''}
  <textarea id="answer" rows="5" maxlength="1200" aria-label="作业答案" placeholder="写出你的解题过程" ${locked ? 'readonly' : ''}>${esc(w?.answer || '')}</textarea>
  <div class="tools">${!locked ? '<button class="btn" id="submitWork">提交作业</button><button id="exampleAnswer">填入演示答案</button>' : ''}<a href="#review">老师批改 →</a></div>
  <p class="footnote">作业与昵称保存在本浏览器，请用虚构内容演示。</p></section></div>`;
+        tracker = Journey.mount(who, i, w);
         let choice = null;
         app.querySelectorAll('[data-drill]').forEach(
           (b) =>
             (b.onclick = () => {
               choice = Number(b.dataset.drill);
+              Journey.attempt(who, i, 'drill', choice, drill[1], drill[2], drill[3]);
+              tracker.advice();
               $('explainDrill').textContent =
-                (choice === drills[i][2] ? '答对了。' : '再想想。') + drills[i][3];
+                (choice === drill[2] ? '答对了。' : '再想想。') + drill[3];
             }),
         );
         $('tutor').onclick = () =>
@@ -185,13 +214,14 @@ const Academy = (() => {
               JSON.stringify({
                 课程: courses[i].title,
                 依据: courses[i].explain,
-                练习: drills[i][0],
-                选择: choice === null ? '未作答' : drills[i][1][choice],
-                解析: drills[i][3],
+                练习: drill[0],
+                选择: choice === null ? '未作答' : drill[1][choice],
+                解析: drill[3],
                 教师反馈: w?.feedback || '暂无',
               }),
           );
         const video = $('playback');
+        $('watchState').textContent = tracker.coverage() >= 95 ? '已看完' : '待学习';
         let speed = 1;
         $('rate').onclick = () => {
           speed = speed === 2 ? 1 : speed + 0.5;
@@ -199,10 +229,17 @@ const Academy = (() => {
           $('rate').textContent = '倍速 ' + speed + '×';
         };
         video.onended = () => {
+          tracker.persist();
+          Journey.log(who, i, 'watch', {
+            value: $('clip').selectedIndex ? '课堂录制' : '示范微课',
+          });
           load();
-          db.watched[key(i, who)] = true;
-          save();
-          $('watchState').textContent = '播放结束';
+          const done = tracker.coverage() >= 95;
+          if (done) {
+            db.watched[key(i, who)] = true;
+            save();
+          }
+          $('watchState').textContent = done ? '已看完' : '播放结束 · 仍有未看片段';
         };
         readClips(i).then((list) => {
           if (!alive || !list.length) return;
@@ -217,14 +254,20 @@ const Academy = (() => {
           );
           const sample = video.getAttribute('src');
           picker.onchange = () => {
+            tracker.persist();
+            const recording = picker.selectedIndex ? list[picker.selectedIndex - 1] : null;
+            tracker.source(recording ? 'local-' + recording.time : 'sample', recording?.duration);
+            $('watchState').textContent = tracker.coverage() >= 95 ? '已看完' : '待学习';
             if (url) URL.revokeObjectURL(url);
             video.src = picker.selectedIndex
               ? (url = URL.createObjectURL(list[picker.selectedIndex - 1].blob))
               : sample;
             video.playbackRate = speed;
           };
-          picker.selectedIndex = 1;
-          picker.onchange();
+          if (!location.hash.split('/')[2] && video.paused && !video.currentTime) {
+            picker.selectedIndex = 1;
+            picker.onchange();
+          }
         });
         if (!locked) {
           $('exampleAnswer').onclick = () => {
@@ -243,6 +286,7 @@ const Academy = (() => {
               history: w ? [...(w.history || []), { answer: w.answer, feedback: w.feedback }] : [],
             };
             save();
+            Journey.log(who, i, 'submit', { value: '第 ' + db.work[key(i)].round + ' 次' });
             renderRoute();
             note('已交给老师批改。');
           };
@@ -277,9 +321,12 @@ const Academy = (() => {
         renderRoute();
       };
     if ($('lessonPick'))
-      $('lessonPick').onchange = (e) => (location.hash = 'learn/' + e.target.value);
+      $('lessonPick').onchange = (e) =>
+        (location.hash = route + '/' + e.target.value + (editor ? '/teacher' : ''));
     vipClick(renderRoute);
     return () => {
+      closeRecap?.();
+      tracker?.stop();
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
@@ -345,6 +392,7 @@ const Academy = (() => {
         grade: back ? undefined : grade,
       };
       save();
+      Journey.log(p, n, back ? 'returned' : 'graded', { value: '第 ' + w.round + ' 次提交' });
       $('modal').close();
       renderRoute();
     }

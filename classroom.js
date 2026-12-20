@@ -121,6 +121,7 @@ function classroom(student) {
         $('capture').disabled = false;
         $('capture').textContent = '录制课件';
         stopRecording = null;
+        if (ended()) render();
       });
       $('capture').textContent = '停止录制';
       $('recordState').textContent = '课件与批注 · 最长 5 分钟';
@@ -132,6 +133,7 @@ function classroom(student) {
   function event(type, value, from) {
     const c = lesson();
     if (type === 'start' && state.stage === 'ready' && from === '讲师') {
+      state.firstPage = state.page;
       state.stage = 'live';
       state.start = Date.now();
       log('开课');
@@ -140,12 +142,16 @@ function classroom(student) {
       state.stop = Date.now();
       state.stage = 'end';
       if (state.quiz === 'on') state.quiz = 'done';
+      if (state.picked >= 0)
+        Journey.attempt(person, state.course, 'quiz', state.picked, c.options, c.answer);
       log('结课');
+      state.focus = Recap.finish(state);
       playback = 0;
     } else if (!running()) return;
     else if (type === 'join' && !state.joined) {
       state.joined = true;
       Academy.attend(state.course, person);
+      Journey.log(person, state.course, 'attend');
       log('学员签到');
     } else if (type === 'hand' && state.joined) {
       state.hand = !state.hand;
@@ -178,6 +184,7 @@ function classroom(student) {
       log('公布答案');
     } else return;
     render();
+    if (type === 'finish') $('review').scrollIntoView({ block: 'center' });
     sync();
   }
   function act(type, value) {
@@ -275,6 +282,7 @@ function classroom(student) {
     state.course = target;
     state.page = 0;
     render();
+    if (type === 'finish') $('review').scrollIntoView({ block: 'center' });
     sync();
   };
   $('chat').onsubmit = (e) => {
@@ -421,7 +429,7 @@ function classroom(student) {
         ['讨论消息', state.chat.length + ' 条'],
       ];
       $('review').innerHTML =
-        `<div class="line"><h2>课后报告</h2><button id="saveClass">导出 CSV ↓</button></div><p>授课 ${elapsed()}　·　签到 ${Number(joined)} 人　·　答题${stat()}　·　讨论 ${state.chat.length} 条</p><p>${stat() === '正确' ? '建议让学员复述思路，迁移到新题。' : '建议复习「' + c.unit + '」并补做随堂测验。'}</p><button id="assistant">生成 AI 助教指令 ↗</button>　<a class="btn" href="#learn/${state.course}">看录播与交作业 →</a>`;
+        `<div class="reviewHero"><small>AI 课后总结　/　讲义与互动提取</small><h3>${Mentor.units[state.course][state.focus ?? 1][0]}</h3><p>${Mentor.units[state.course][state.focus ?? 1][2]}</p><div class="tools">${student ? `<a class="btn" href="#notes/${state.course}">领取课后笔记</a>` : `<a class="btn" href="#notes/${state.course}/teacher">审阅并发放笔记</a>${stopRecording ? '正在保存录播…' : `<a href="#clips/${state.course}/recent">剪辑本课</a>`}<a href="#clips/${state.course}/xhs">生成小红书图文</a>`}</div></div><div class="line"><h2>课后报告</h2><button id="saveClass">导出 CSV ↓</button></div><p>授课 ${elapsed()}　·　签到 ${Number(joined)} 人　·　答题${stat()}　·　讨论 ${state.chat.length} 条</p><p>${stat() === '正确' ? '建议让学员复述思路，迁移到新题。' : '建议复习「' + c.unit + '」并补做随堂测验。'}</p><button id="assistant">生成 AI 助教指令 ↗</button>　<a class="btn" href="#learn/${state.course}">看录播与交作业 →</a> <a href="#growth/${state.course}">学习记录</a>`;
       $('saveClass').onclick = () =>
         download(
           'class-report.csv',

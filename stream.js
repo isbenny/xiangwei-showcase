@@ -120,7 +120,26 @@ function recorder(s, c, done) {
   if (!canvas.captureStream || !window.MediaRecorder)
     throw Error('浏览器不支持课件录制，请改用 Chrome。');
   const ctx = canvas.getContext('2d');
+  const markers = [];
+  let previous = '';
+  const began = performance.now();
   function draw() {
+    const event = s.page + '/' + s.quiz;
+    if (event !== previous) {
+      previous = event;
+      const cue =
+        s.quiz === 'done'
+          ? ['测验解析', 4]
+          : s.quiz === 'on'
+            ? ['随堂提问', 3]
+            : [
+                ['开场', 0],
+                ['示例讲解', 1],
+                ['重点解析', 2],
+              ][s.page];
+      markers.push({ time: (performance.now() - began) / 1000, label: cue[0], rank: cue[1] });
+    }
+
     ctx.fillStyle = '#14285c';
     ctx.fillRect(0, 0, 960, 540);
     const text = (v, x, y, size, color = '#fff') => {
@@ -161,14 +180,22 @@ function recorder(s, c, done) {
   mr.onstop = async () => {
     stream.getTracks().forEach((t) => t.stop());
     if (!chunks.length) return note('本次未产生有效视频，请重新录制。');
-    const record = { course: s.course, time, blob: new Blob(chunks, { type: mr.mimeType }) };
+    const record = {
+      course: s.course,
+      time,
+      markers,
+      duration: (stopped - began) / 1000,
+      blob: new Blob(chunks, { type: mr.mimeType }),
+    };
     await persistClip(time, record);
     done(record);
   };
   mr.start(1000);
   const pulse = setInterval(draw, 200);
   const max = setTimeout(stop, 300000);
+  let stopped;
   function stop() {
+    stopped ??= performance.now();
     clearInterval(pulse);
     clearTimeout(max);
     if (mr.state === 'recording') mr.stop();
