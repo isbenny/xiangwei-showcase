@@ -6,6 +6,7 @@ const data = (name, type) => 'data:' + type + ';base64,' + read(name).toString('
 const assets = [0, 1, 2].map((i) => data('lesson' + i + '.mp4', 'video/mp4'));
 const html = read('index.html')
   .toString()
+  .replace(/\?v=[a-f0-9]+(?=")/g, '')
   .replace(
     /<link rel="stylesheet" href="design.css"\s*\/?>/,
     () =>
