@@ -26,7 +26,7 @@
 
 ## 本地开发
 
-无需前端依赖。用 Node.js 20+ 运行测试和打包，Python 3 可启动静态服务。
+已提交打包好的 BoardUI 前端资源，直接运行静态服务即可预览。用 Node.js 20+ 运行测试和打包，Python 3 可启动静态服务。
 
 ```sh
 node --test business.test.js
@@ -40,3 +40,8 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - `classroom.js`、`school.js` 和 `stream.js` 负责课堂事件、录播、学习记录和教师复核。
 - `operations.js` 提供业务操作视图，`business.js` 计算逐行异常和汇总数。用 `business.test.js` 复现计算边界。
 
+## BoardUI 工作区
+
+使用 [BoardUI 官方 MIT 仓库](https://github.com/BoardUI/boardui/tree/8190cb4318307e7c3ed193e2a6bc6c18fcc73517) 的仪表盘组件。侧栏和指标卡按业务裁剪，计数器、状态点、标签、主题与排版来自免费源码。React 与 Tailwind CSS 在本地构建，静态站和单文件版共用同一份组件。第三方授权见 [NOTICE.txt](NOTICE.txt)。
+
+按 ⌘ K 或 Ctrl K 搜索案例或直达批改、回放和学员名册。教育工作区只显示教学与招生，经营工作区只显示企业和电商业务。小屏请点击左上角菜单。若需修改 UI 源码，先执行 `npm ci`，再运行 `npm run ui` 构建 `board.js`，最后运行 `npm test` 和 `npm run offline`。

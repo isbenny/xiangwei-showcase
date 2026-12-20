@@ -100,13 +100,13 @@ function classroom(student) {
  <div class="line"><h3>课堂讨论</h3><button id="ask" class="lite"></button></div><div id="feed" aria-live="polite"></div><form id="chat"><input id="msg" aria-label="课堂消息" placeholder="输入课堂消息" maxlength="100" autocomplete="off"><button class="btn">发送</button></form></aside></div>`;
   if (!student) {
     $('twin').href = '#student/' + token;
-    if (!bc || location.protocol === 'file:') $('twin').hidden = true;
+    if (!bc || window.offlineClips || location.protocol === 'file:') $('twin').hidden = true;
   }
   const media = mediaRoom({
     student,
     send,
     live: running,
-    enabled: !!bc && location.protocol !== 'file:',
+    enabled: !!bc && !window.offlineClips && location.protocol !== 'file:',
   });
   $('capture').onclick = () => {
     if (stopRecording) {
@@ -313,7 +313,7 @@ function classroom(student) {
         ? '与讲师端同步讲义、批注和互动。共用一个演示学员席位。'
         : '请从同一浏览器的讲师窗口打开学员端，保持讲师窗口在线。'
       : '同一浏览器双窗口演示，或在开课后切换学员视角。讲义和互动实时同步。视频演示传输测试图，课件录制不采集人声。';
-    if (location.protocol === 'file:')
+    if (window.offlineClips || location.protocol === 'file:')
       $('hint').textContent = '离线版 · 开课后切换讲师和学员视角。双窗口与视频传输请使用在线版。';
     $('course').value = state.course;
     $('course').disabled = student || live || end;

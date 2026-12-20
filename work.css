@@ -491,3 +491,118 @@ body.workspace.repair {
   object-fit: cover;
   width: 100%;
 }
+
+/* BoardUI's dashboard owns top-level navigation. Content remains usable if its bundle is unavailable. */
+body.board-view {
+  padding: 64px 0 1px var(--rail);
+  background: white;
+  --blue: #1574ed;
+  --line: #e7e7e7;
+  --muted: #737373;
+  color: #141414;
+}
+body.board-view > header,
+.board-view .opsNav,
+.board-view .eduBar,
+.board-view .crumb {
+  display: none;
+}
+.board-view main.wrap,
+.board-view footer.wrap {
+  width: min(1320px, 94%);
+}
+.board-view .pageTitle,
+.board-view .subTitle {
+  margin: 28px 0 15px;
+}
+.board-view .subtitle,
+.board-view p:where(:not(.slideText p, .tip)) {
+  color: #555e6b;
+}
+.board-view .eduStats {
+  margin: 18px 0 24px;
+}
+.board-view .stats {
+  display: block;
+  border: none;
+}
+.board-view #ops,
+.board-view .surface,
+.board-view .courseCard,
+.board-view #ledger {
+  border-radius: 18px;
+  box-shadow: none;
+}
+.board-view .courseCard .cover {
+  height: 190px;
+}
+.board-view .cover strong {
+  margin-top: 44px;
+}
+.board-view .eduGuide {
+  background: none;
+  border-top: 1px solid #ddd;
+}
+.board-view button,
+.board-view .btn {
+  border-radius: 10px !important;
+}
+.board-view .classLayout {
+  grid-template-columns: minmax(0, 2.35fr) minmax(282px, 1fr);
+}
+.board-view .classTop {
+  padding: 12px;
+}
+.board-view .classTop select {
+  max-width: min(100%, 260px);
+}
+.board-view .activity {
+  padding: 16px;
+}
+.board-view #ops {
+  margin-top: 16px;
+}
+.board-view #ledger {
+  margin-bottom: 25px;
+}
+.portfolio #screen {
+  margin-left: auto;
+  order: 3;
+}
+.portfolio .head > div:last-child {
+  position: absolute;
+  right: 122px;
+}
+@media (max-width: 1050px) {
+  .board-view .classLayout {
+    grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr);
+  }
+}
+@media (max-width: 810px) {
+  .board-view .classLayout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .portfolio .head > div:last-child {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  body.board-view main.wrap {
+    width: 92%;
+  }
+  .board-view .pageTitle,
+  .board-view .subTitle {
+    margin-top: 18px;
+  }
+  .board-view .classTop select {
+    max-width: 100%;
+  }
+  .board-view .classTop .tools {
+    width: 100%;
+  }
+}
+.board-view .slideText p {
+  color: #d6e6ff;
+}

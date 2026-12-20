@@ -363,5 +363,15 @@ const Academy = (() => {
     db.attendance[key(i, p)] = true;
     save();
   }
-  return { view, authorize, attend, titles, header, allowed, active: () => db.active };
+  function overview() {
+    load();
+    return {
+      education: courses.length,
+      people: db.people.length,
+      review: Object.values(db.work).filter((w) => w.status === '待批改').length,
+      watched: Object.values(db.watched).filter(Boolean).length,
+      vip: db.people.filter((p) => p.vip).length,
+    };
+  }
+  return { overview, view, authorize, attend, titles, header, allowed, active: () => db.active };
 })();

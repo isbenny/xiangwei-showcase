@@ -143,12 +143,18 @@ function gridDemo(d) {
       $('error').textContent = e.message;
       $('csv').disabled = true;
     }
-    app.querySelector('.stats').innerHTML = metrics
-      .map(
-        (k, i) =>
-          `<div>${k}<strong>${summary ? summary.values[i].toLocaleString('zh-CN') : '—'}</strong></div>`,
-      )
-      .join('');
+    if (window.XWBoard)
+      XWBoard.cards(
+        app.querySelector('.stats'),
+        metrics.map((k, i) => [k, summary ? summary.values[i].toLocaleString('zh-CN') : '—']),
+      );
+    else
+      app.querySelector('.stats').innerHTML = metrics
+        .map(
+          (k, i) =>
+            `<div>${k}<strong>${summary ? summary.values[i].toLocaleString('zh-CN') : '—'}</strong></div>`,
+        )
+        .join('');
     dashboard(summary);
     app.querySelectorAll('.alert').forEach((el, i) => (el.textContent = summary?.result[i] || '—'));
   }
@@ -244,6 +250,50 @@ function renderRoute() {
   else if (route === 'agent') agentDemo();
   else if (route === 'live' || route === 'student') cleanup = classroom(route === 'student');
   else cleanup = gallery(route === 'agents');
+  if (window.XWBoard) {
+    const stats = Academy.overview();
+    const projectList = all.map((d) => ({
+      link: link(d),
+      label: d[1],
+      group: d[2],
+      text: d.slice(1, 4).join(' '),
+    }));
+    for (const [key, label] of [
+      ['live/0', '免费直播'],
+      ['live/1', '会员直播'],
+      ['learn/0', '录播学习与课后作业'],
+      ['review', '作业批改'],
+      ['people', '学员管理'],
+    ]) {
+      projectList.push({
+        link: '#' + key,
+        label,
+        group: '向唯课堂',
+        text: '教育培训 向唯课堂 ' + label,
+      });
+    }
+    const unmount = XWBoard.mount(route, projectList, stats);
+    const stop = cleanup;
+    cleanup = () => {
+      unmount();
+      stop();
+    };
+    if (route === 'education') {
+      const row = document.createElement('div');
+      row.className = 'eduStats';
+      app.querySelector('.eduGrid').before(row);
+      XWBoard.cards(
+        row,
+        [
+          ['课程总数', stats.education, '公开 1 · 会员 2'],
+          ['在册学员', stats.people, '会员 ' + stats.vip],
+          ['待批作业', stats.review],
+          ['录播完成记录', stats.watched],
+        ],
+        true,
+      );
+    }
+  }
   document.title =
     (app.querySelector('h1')?.textContent && route !== 'home' && route !== 'agents'
       ? app.querySelector('h1').textContent
