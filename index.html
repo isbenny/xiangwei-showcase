@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>企业软件与 AI 开发案例 · 湖南向唯科技有限公司</title>
+    <meta
+      name="description"
+      content="湖南向唯科技有限公司企业开发案例。在线体验互动直播课堂、教育教务、企业运营与 AI 智能体方案。"
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="#home"
+          ><img src="mark.svg" width="40" height="40" alt="" /><span
+            >向唯科技<small>XIANGWEI TECH</small></span
+          ></a
+        >
+        <nav>
+          <a href="#home">案例中心</a><a href="#education">向唯课堂</a><a href="#agents">AI 应用</a>
+        </nav>
+        <button id="screen">全屏演示</button>
+      </div>
+    </header>
+    <main class="wrap" id="app"></main>
+    <footer class="wrap">
+      <b>湖南向唯科技有限公司</b><span>软件定制开发　/　AI 智能体　/　系统集成</span>
+    </footer>
+    <dialog id="modal">
+      <div class="line">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="notice" hidden role="status"></div>
+    <script src="business.js"></script>
+    <script src="stream.js"></script>
+    <script src="classroom.js"></script>
+    <script src="school.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
