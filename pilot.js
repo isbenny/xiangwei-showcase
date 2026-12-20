@@ -5,7 +5,7 @@ const Pilot = (() => {
       name: '发现没跟上的学员',
       title: '一次答错之后，谁负责跟进？',
       sample: '从错题安排复练',
-      route: 'notes/0',
+      route: 'education',
       flow: '学员答错 → 教务核对错因 → 老师指定讲解片段 → 学员换题复练 → 教务核对结果',
       test: '用两名测试学员答同一道题。只给答错的人安排复练。另一人收不到任务，首次错答、重试和最终结果都能追溯。',
       metric:
@@ -132,7 +132,7 @@ const Pilot = (() => {
  <fieldset><legend>实测对照 · 可选</legend><p id="pilotUnit"></p><div><label>原流程 / 分钟<input id="pilotBefore" inputmode="decimal" type="number" min="0" max="100000" step="0.01" placeholder="待测"></label><label>试点 / 分钟<input id="pilotAfter" inputmode="decimal" type="number" min="0" max="100000" step="0.01" placeholder="待测"></label></div></fieldset>
  <a id="tryPilot"></a><small>只在本页计算。离开前请保存方案。</small></section>
  <section class="nbCard pilotResult"><article id="pilotPaper"></article>
- <div class="tools"><button class="btn" id="printPilot">打印 / 存为 PDF</button><button id="savePilot">下载方案</button><a href="#education">返回课程中心 →</a></div></section>`;
+ <div class="tools"><button class="btn" id="printPilot">打印 / 存为 PDF</button><button id="savePilot">下载方案</button><a href="#education">返回课堂体验 →</a></div></section>`;
     let text = '';
     const samples = new Map();
     let lastAim = 0;

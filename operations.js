@@ -195,31 +195,3 @@ function addInbox() {
       }),
   );
 }
-function courseArt(i) {
-  const seq = (n, fn) => Array.from({ length: n }, (_, j) => fn(j)).join('');
-  const shapes = [
-    () =>
-      seq(
-        32,
-        (j) =>
-          `<path d="M ${168 + j * 9} 205 v-${8 + Math.pow(j / 32, 2) * 193 + Math.sin(j * 0.5) * 20}" stroke="#81dafa" stroke-width="6" opacity="${0.12 + j * 0.02}"/>`,
-      ),
-    () =>
-      seq(
-        52,
-        (j) =>
-          `<path d="M${154 + j * 5} 108 v${-8 - (Math.sin(j * 0.27) + 1) * 32} M${154 + j * 5} 114 v${8 + (Math.sin(j * 0.27) + 1) * 32}" stroke="#8deed0" stroke-width="2.4" opacity="${0.12 + j * 0.014}"/>`,
-      ),
-    () =>
-      seq(
-        16,
-        (j) => `<path d="M${j * 26} 0v216 M0 ${j * 26}h400" stroke="#dba9e8" opacity=".13"/>`,
-      ) +
-      seq(
-        18,
-        (j) =>
-          `<path d="M160 218 Q${335 + j * 6} ${180 - j * 6} 380 -15" fill="none" stroke="#eec1ff" opacity=".56"/>`,
-      ),
-  ];
-  return `<svg viewBox="0 0 400 216" aria-hidden="true" preserveAspectRatio="none">${shapes[i]()}</svg>`;
-}

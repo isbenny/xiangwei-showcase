@@ -1,5 +1,4 @@
 /* The learning journey and creator share the BoardUI workspace. */
-.aiLaunch,
 .journeyStats,
 .journeyLayout,
 .creator,
@@ -7,49 +6,12 @@
   display: grid;
   gap: 16px;
 }
-.aiLaunch {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 0 22px;
-}
-.aiLaunch a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 2px;
-  padding: 12px 16px;
-  border: 1px solid #e0e6ee;
-  border-radius: 14px;
-  background: white;
-}
-.aiLaunch a:hover {
-  border-color: #3482ee;
-  background: #f4f9ff;
-}
-.aiLaunch b {
-  font-weight: 600;
-  font-size: 15px;
-}
-.aiLaunch i {
-  grid-column: 2;
-  grid-row: 1/3;
-  color: #2372dc;
-  font: 22px system-ui;
-}
-.aiLaunch span,
 .creator label,
 .creator small,
 .creator #reason,
 .creator #resultCut {
   font-size: 13px;
   color: #536479;
-}
-.aiLaunch a:last-child {
-  background: #11284d;
-  border-color: #11284d;
-  color: white;
-}
-.aiLaunch a:last-child :is(i, span) {
-  color: #c7dfff;
 }
 #coach,
 #follow {
@@ -358,15 +320,8 @@
   }
 }
 @media (max-width: 770px) {
-  .journeyLayout,
-  .aiLaunch {
+  .journeyLayout {
     grid-template-columns: 1fr;
-  }
-  .aiLaunch {
-    gap: 7px;
-  }
-  .aiLaunch a {
-    padding: 10px 14px;
   }
   .journeyStats {
     grid-template-columns: 1fr 1fr;
@@ -398,16 +353,6 @@
   }
 }
 
-@media (max-width: 1260px) {
-  .aiLaunch {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 580px) {
-  .aiLaunch {
-    grid-template-columns: 1fr;
-  }
-}
 .meta {
   font-size: 13px;
   color: #536479;
@@ -596,8 +541,7 @@
 }
 
 /* Classroom notes and follow-up workspace */
-.nb,
-.brief {
+.nb {
   display: grid;
   gap: 20px;
   grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr);
@@ -608,8 +552,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
 }
 .nbPaper,
-.nbCard,
-.briefSide {
+.nbCard {
   background: white;
   border: 1px solid #e1e6ee;
   border-radius: 18px;
@@ -619,8 +562,7 @@
 .nbPaper {
   overflow: hidden;
 }
-.nbCard,
-.briefSide {
+.nbCard {
   padding: clamp(17px, 1.5vw, 25px);
 }
 .nbHero {
@@ -646,8 +588,7 @@
   font-size: 13px;
   font-weight: 600;
 }
-.nb h2,
-.brief h2 {
+.nb h2 {
   letter-spacing: -0.03em;
   font-size: 25px;
   font-weight: 650;
@@ -658,7 +599,6 @@
   font-size: 28px;
 }
 .nb h3,
-.brief h3,
 .careList h3 {
   font-size: 16px;
   font-weight: 630;
@@ -670,7 +610,6 @@
   color: #687689;
 }
 .nb p,
-.briefSide p,
 .careList p {
   font-size: 14px;
   line-height: 1.75;
@@ -963,7 +902,6 @@
 }
 .nbMark a,
 .nbCard a,
-.brief a:not(.btn),
 .pinLine a {
   color: #2156a9;
   font-size: 14px;
@@ -1003,64 +941,6 @@
   color: #8e5712;
   background: #fff7e6;
   border-color: #f1ddb0;
-}
-.brief {
-  align-items: stretch;
-}
-.briefMain {
-  border-radius: 18px;
-  background: linear-gradient(120deg, #112854, #194f99);
-  position: relative;
-  color: white;
-  padding: 25px 28px;
-  overflow: hidden;
-}
-.briefMain svg {
-  height: 100%;
-  width: 49%;
-  position: absolute;
-  right: -4%;
-  bottom: -3%;
-  pointer-events: none;
-  opacity: 0.68;
-}
-.briefMain > *:not(svg) {
-  position: relative;
-  z-index: 1;
-}
-.briefMain small {
-  color: #b9d8ff;
-}
-.briefMain h2 {
-  font-size: 28px;
-  margin: 11px 0 4px;
-}
-.board-view .briefMain p,
-.briefMain p {
-  color: #d2e3fa;
-  font-size: 14px;
-  margin-bottom: 19px;
-}
-.briefMain .btn {
-  background: white;
-  color: #19498b;
-  border-color: white;
-}
-.brief .briefMain a:not(.btn) {
-  color: white;
-  margin-left: 10px;
-}
-.briefSide p {
-  margin: 18px 0 16px;
-}
-.briefTask {
-  font-size: 14px;
-  padding: 12px 0 2px;
-  margin-top: 9px;
-  border-top: 1px solid #e7ebf3;
-}
-.briefTask span {
-  color: #955808;
 }
 .careList {
   margin-top: 18px;
@@ -1103,8 +983,7 @@
   display: none;
 }
 @media (max-width: 1150px) {
-  .nb,
-  .brief {
+  .nb {
     grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
     gap: 15px;
   }
@@ -1123,8 +1002,7 @@
 }
 @media (max-width: 885px) {
   .nb,
-  .nb:has(#sourceText),
-  .brief {
+  .nb:has(#sourceText) {
     grid-template-columns: minmax(0, 1fr);
   }
   .nbAside {
@@ -1142,8 +1020,7 @@
   .nbAside {
     grid-template-columns: minmax(0, 1fr);
   }
-  .nbHero,
-  .briefMain {
+  .nbHero {
     padding: 18px;
   }
   .nbDiagram div {
@@ -1189,9 +1066,6 @@
   }
   .nbRow h3 {
     font-size: 15px;
-  }
-  .briefMain svg {
-    opacity: 0.23;
   }
   .nbRow em {
     font-size: 11px;
@@ -1359,4 +1233,597 @@
   .nbPrint.pilotSheet h2 {
     font-size: 18pt;
   }
+}
+
+/* The classroom tour has one active task and a diagram, separate from staff navigation. */
+body.education {
+  background: #f6f8fc;
+  min-height: 100vh;
+  color: #132746;
+}
+.education > header,
+.education > footer {
+  display: none;
+}
+.education main.wrap {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.tourTop,
+.tourBrand,
+.tourTitle,
+.tourTop nav,
+.tourFoot,
+.gardenTitle,
+.tourMinor,
+.tipField,
+.tourResult div,
+#tourSteps,
+#tourSteps li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tourTop {
+  background: white;
+  min-height: 72px;
+  padding: 0 max(4%, calc((100% - 1152px) / 2));
+  border-bottom: 1px solid #e4e8f0;
+}
+.tourBrand {
+  font-weight: 700;
+  font-size: 20px;
+  gap: 11px;
+}
+.tourTop nav {
+  height: 72px;
+  gap: 35px;
+}
+body.education .tourTop nav a {
+  color: #475c79;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+body.education .tourTop nav a[aria-current],
+body.education .tourTop nav a:hover {
+  border-color: #274eda;
+  color: #2148c9;
+  font-weight: 600;
+}
+.tourExit,
+.tourFoot {
+  font-size: 13px;
+  color: #57687f;
+}
+.tourMain {
+  width: min(1152px, 92%);
+  margin: clamp(28px, 5.7vh, 75px) auto 0;
+}
+.tourTitle {
+  align-items: flex-end;
+  margin-bottom: 26px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.tourTitle h1 {
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.3;
+}
+.tourTitle p,
+.tourRole {
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  color: #3356bf;
+  margin: 0 0 9px;
+}
+#tourSteps {
+  list-style: none;
+  gap: 16px;
+  margin: 0 0 5px;
+  padding: 0;
+}
+#tourSteps li {
+  gap: 8px;
+  font-size: 14px;
+  color: #63718b;
+  position: relative;
+}
+#tourSteps li:not(:first-child):before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-right: 7px;
+  background: #cbd5e3;
+}
+#tourSteps li span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #e6ebf4;
+  color: #4b607b;
+  font: 600 13px system-ui;
+}
+#tourSteps [aria-current] {
+  font-weight: 650;
+  color: #1e49cf;
+}
+#tourSteps [aria-current] span {
+  background: #234ce2;
+  color: white;
+}
+#tourSteps .passed span {
+  background: #deeee8;
+  color: #17654f;
+}
+.tourLesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1.37fr) minmax(400px, 1fr);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 14px 50px #1633670d,
+    0 0 0 1px #142e5c10;
+  background: #fff;
+}
+.gardenBoard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 30px 26px;
+  color: #fff;
+  background-color: #10294d;
+  background-image:
+    linear-gradient(#91b6e30d 1px, transparent 1px),
+    linear-gradient(90deg, #91b6e30d 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 48%, #254b73, #10294d 80%);
+  background-size:
+    28px 28px,
+    28px 28px,
+    auto;
+}
+.gardenTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #d3e5fe;
+  min-height: 40px;
+}
+.gardenTitle div {
+  border-radius: 10px;
+  background: #071b376e;
+  padding: 4px;
+  display: flex;
+  gap: 2px;
+}
+.gardenTitle button {
+  padding: 7px 15px;
+  border: none;
+  background: none;
+  color: #d2ddf3;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.gardenTitle button[aria-pressed='true'],
+.gardenTitle button:hover:not(:disabled) {
+  background: white;
+  color: #1a3960;
+}
+.gardenPicture {
+  width: 100%;
+  max-height: min(44vh, 386px);
+  min-height: 270px;
+  display: block;
+  margin: 12px auto 5px;
+}
+.gardenLine {
+  border-top: 1px solid #d7ebff35;
+  text-align: center;
+  padding-top: 19px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff3d2;
+}
+.fenceTrail {
+  animation: traceGarden 2.3s ease-in-out;
+}
+.tileIn {
+  animation: fillGarden 0.22s both;
+}
+@keyframes traceGarden {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fillGarden {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.tourSheet {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(27px, 3.7vw, 58px);
+}
+.tourRole {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 15px;
+  color: #2954c3;
+}
+.tourRole:before {
+  content: '';
+  display: block;
+  border-radius: 2px;
+  width: 4px;
+  height: 13px;
+  background: #2954c3;
+}
+.tourSheet h2 {
+  font-size: clamp(25px, 2vw, 30px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  outline: none;
+  font-weight: 660;
+}
+.tourSheet h2:has(br) {
+  font-size: clamp(32px, 2.9vw, 42px);
+  line-height: 1.28;
+}
+.tourSheet p,
+.tourSheet blockquote {
+  font-size: 16px;
+  color: #50617b;
+  line-height: 1.84;
+  margin: 18px 0 27px;
+}
+.tourGo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 21px;
+  background: #254ee0;
+  color: white;
+  border: none;
+  border-radius: 11px;
+  font-size: 16px;
+  font-weight: 560;
+  line-height: 1.5;
+}
+.tourGo:hover:not(:disabled) {
+  background: #173dc5;
+  color: white;
+}
+.tourGo span {
+  font-size: 21px;
+  line-height: 1;
+}
+.tourMinor {
+  margin-top: 21px;
+  gap: 8px;
+}
+.tourMinor a,
+.tourMinor button,
+.tipField button {
+  font-size: 14px;
+  color: #35548a;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 500;
+}
+.tourMinor a:hover,
+.tourFoot a:hover,
+.tourExit:hover,
+.deskTools a:hover,
+.deskLesson a:not(.btn):hover {
+  text-decoration: underline;
+}
+.tourAnswers {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+.tourAnswers button {
+  border-color: #d7dfeb;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 12px 17px;
+  border-radius: 11px;
+  font-size: 17px;
+}
+.tourAnswers button span {
+  font-size: 13px;
+  color: #4765af;
+  border-radius: 6px;
+  background: #eef3ff;
+  min-width: 27px;
+  line-height: 27px;
+}
+.tourSheet p.tourCaption,
+.tourSheet small {
+  font-size: 13px;
+  margin: 14px 0 0;
+  color: #64738b;
+}
+.tourAnswers .tryAgain {
+  background: #fdf3ec;
+  color: #943909;
+  opacity: 0.86;
+}
+.tourSheet #tryHint {
+  color: #924315;
+}
+.tipField {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 0 9px;
+}
+.tipField button {
+  color: #224ccc;
+}
+.tourSheet textarea {
+  font-size: 15px;
+  resize: vertical;
+  line-height: 1.6;
+  width: 100%;
+  padding: 12px 14px;
+}
+.tourSheet #tipStatus {
+  margin: 8px 0 18px;
+}
+.tourSheet blockquote {
+  margin: 0 0 20px;
+  background: #f1f5fd;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 12px 15px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.tourSheet blockquote strong {
+  display: block;
+  color: #244581;
+  margin-bottom: 2px;
+}
+.tourResult {
+  margin: 18px 0 0;
+}
+.tourResult div {
+  padding: 9px 0;
+  border-bottom: 1px solid #e6ebf4;
+}
+.tourResult div:last-child dd {
+  color: #17694b;
+  font-weight: 600;
+}
+.tourFoot {
+  padding: 21px 0 32px;
+}
+.deskList {
+  border: 1px solid #e1e7ee;
+  border-radius: 15px;
+  margin: 22px 0;
+  overflow: hidden;
+  background: white;
+}
+.deskLesson {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 28px;
+  flex-wrap: wrap;
+}
+.deskLesson + .deskLesson {
+  border-top: 1px solid #e6ebf3;
+}
+.deskLesson small {
+  color: #5c708c;
+  font-size: 14px;
+}
+.deskLesson h2,
+.deskTools h2 {
+  font-size: 20px;
+  margin-top: 5px;
+}
+.deskTools div,
+.deskLesson .tools {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  color: #28529e;
+  font-size: 14px;
+}
+.deskTools div {
+  margin-top: 12px;
+}
+@media (max-width: 1020px) {
+  .tourLesson {
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, 1fr);
+  }
+  .tourTitle {
+    align-items: start;
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+  .gardenBoard {
+    padding: 20px;
+  }
+  #tourSteps {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .tourTop {
+    min-height: auto;
+    flex-wrap: wrap;
+    padding-top: 13px;
+  }
+  .tourTop nav {
+    display: flex;
+    order: 3;
+    height: 48px;
+    width: 100%;
+    gap: 15px;
+    justify-content: space-between;
+  }
+  .tourBrand {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .tourBrand img {
+    width: 27px;
+    height: 27px;
+  }
+  .tourMain {
+    margin-top: 20px;
+  }
+  .tourTitle {
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+  .tourTitle h1 {
+    font-size: 23px;
+  }
+  .tourTitle p {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  #tourSteps {
+    gap: 6px;
+    width: 100%;
+  }
+  #tourSteps li {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #tourSteps li span {
+    height: 19px;
+    width: 19px;
+    font-size: 11px;
+  }
+  #tourSteps li:not(:first-child):before {
+    display: none;
+  }
+  .tourLesson {
+    display: block;
+    border-radius: 16px;
+  }
+  .gardenBoard {
+    padding: 10px 16px 13px;
+  }
+  .gardenPicture {
+    height: clamp(168px, 48vw, 246px);
+    min-height: 0;
+    margin: 4px auto;
+  }
+  .gardenTitle {
+    font-size: 12px;
+    min-height: 33px;
+  }
+  .gardenTitle button {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .gardenLine {
+    font-size: 15px;
+    padding-top: 10px;
+  }
+  .tourSheet {
+    padding: 20px;
+  }
+  .tourSheet h2,
+  .tourSheet h2:has(br) {
+    font-size: 21px;
+  }
+  .tourSheet br {
+    display: none;
+  }
+  .tourSheet p {
+    font-size: 14px;
+    margin: 10px 0 16px;
+    line-height: 1.65;
+  }
+  .tourRole {
+    margin-bottom: 7px;
+  }
+  .tourGo {
+    font-size: 15px;
+    padding: 12px 15px;
+  }
+  .tourAnswers {
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tourAnswers button {
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+  .tourMinor {
+    margin-top: 14px;
+  }
+  .tourMinor a,
+  .tourFoot {
+    font-size: 12px;
+  }
+  .tourFoot {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .deskLesson {
+    padding: 19px 16px;
+  }
+  .deskLesson .tools,
+  .deskTools div {
+    gap: 13px;
+  }
+}
+@media (max-width: 366px) {
+  #tourSteps li {
+    flex-direction: column;
+  }
+  .tourSheet h2:has(br) {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fenceTrail,
+  .tileIn {
+    animation: none;
+  }
+}
+
+.deskList details {
+  border-top: 1px solid #e7eaf1;
+}
+.deskList summary {
+  color: #476079;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 17px 28px;
+}
+.deskList details[open] .deskLesson {
+  padding-top: 5px;
+}
+.tourTop nav a:focus-visible,
+.tourSheet :is(a, button):focus-visible {
+  outline: 3px solid #2785e3;
+  outline-offset: 2px;
 }

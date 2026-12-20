@@ -2,12 +2,12 @@ const Academy = (() => {
   const titles = ['免费公开课', '会员专享', '会员专享'];
   const questions = [
     [
-      '直播间有 800 位访客、160 次咨询、40 人购买。求全站访客成交率，写出计算过程，并解释为何不以咨询人数作分母。',
-      '40 ÷ 800 = 5%。以所有访客为分母，咨询人数只对应咨询到成交的转化。',
+      '学校要布置一块长 9 米、宽 4 米的长方形花圃。四周需要多少米围栏？铺满需要多少平方米草皮？请分别列式说明。',
+      '围栏按周长算，（9 ＋ 4）× 2 ＝ 26 米。草皮按面积算，9 × 4 ＝ 36 平方米。',
       [
-        [/5\s*%|百分之五/, '计算成交率'],
-        [/800|八百/, '列出访客数'],
-        [/咨询/, '解释咨询与访客的区别'],
+        [/26\s*米|二十六米/, '写出围栏长度和单位'],
+        [/36\s*(平方米|㎡|m²)|三十六平方米/, '写出草皮面积和单位'],
+        [/周长[\s\S]*面积|面积[\s\S]*周长/, '区分周长与面积'],
       ],
     ],
     [
@@ -31,10 +31,10 @@ const Academy = (() => {
   ];
   const drills = [
     [
-      '另一场直播有 500 位访客、100 人咨询、25 人下单。全站成交率是多少？',
-      ['25%', '5%', '20%'],
+      '长 7 米、宽 3 米的花坛要装一圈围栏，一共需要多少米？',
+      ['21 米', '20 米', '10 米'],
       1,
-      '25 ÷ 500 = 5%。若选了 25%，你用的是咨询人数。',
+      '（7 ＋ 3）× 2 ＝ 20 米。长乘宽算的是面积。',
     ],
     [
       '客户已发来序列号和购买凭证。接下来做什么？',
@@ -49,7 +49,17 @@ const Academy = (() => {
       'y 从 7 变为 11，增加了 4。',
     ],
   ];
-  const storage = 'xw-demo-school-v1';
+  // Retain the previous demo under its original key. Keep unrelated courses and the roster.
+  const storage = 'xw-demo-school-garden-v1';
+  function carryOver(old) {
+    const db = { ...old, tasks: { 1: old.tasks?.[1], 2: old.tasks?.[2] } };
+    for (const part of ['attendance', 'work', 'watched']) {
+      db[part] = Object.fromEntries(
+        Object.entries(old[part] || {}).filter(([id]) => /-(1|2)$/.test(id)),
+      );
+    }
+    return db;
+  }
   let db = {
     people: [
       { name: '体验学员', vip: false },
@@ -64,7 +74,14 @@ const Academy = (() => {
   };
   function load() {
     try {
-      let value = localStorage.getItem(storage);
+      const value = localStorage.getItem(storage);
+      if (!value) {
+        const legacy = JSON.parse(localStorage.getItem('xw-demo-school-v1') || 'null');
+        if (legacy?.people?.[legacy.active]) {
+          db = carryOver(legacy);
+          save();
+        }
+      }
       if (value) {
         const parsed = JSON.parse(value);
         if (Array.isArray(parsed.people) && parsed.people[parsed.active]) db = parsed;
@@ -87,7 +104,8 @@ const Academy = (() => {
     `<section class="surface lock"><span class="badge">会员专享</span><h2>${courses[i].title}</h2><p>当前体验账号尚未开通会员。使用演示会员体验课程，或进入学员管理调整权限。</p><div class="tools"><button class="btn" id="useVip">切换到演示会员</button><a href="#people">学员管理 →</a></div><small>演示权限仅用于说明业务流程，不发生支付。</small></section>`;
   const header = (route) =>
     `<div class="eduBar"><div><a href="#home">← 案例中心</a>　<b>向唯课堂</b></div><div class="eduTabs">${[
-      ['education', '课程中心'],
+      ['education', '课堂体验'],
+      ['courses', '教学工作台'],
       ['live', '直播教室'],
       ['learn', '录播学习'],
       ['notes', '课堂笔记'],
@@ -121,15 +139,19 @@ const Academy = (() => {
       alive = true;
     const who = db.active,
       i = Number.isInteger(id) && courses[id] ? id : 0;
+    if (route === 'education') return Tour.mount(who, db.people[who].name);
     const editor = route === 'notes' && location.hash.endsWith('/teacher');
     const teacher = editor || ['people', 'review', 'clips', 'care', 'pilot'].includes(route);
     app.innerHTML =
       header(route) +
-      `<div class="line subTitle"><h1>${{ education: '课程中心', pilot: '试点方案', learn: '录播与课后作业', care: '学情跟进', growth: '我的学习记录', notes: editor ? '课堂笔记 · 教师工作区' : '课堂笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${route === 'pilot' ? '<a href="#education">← 课程中心</a>' : teacher ? '<span class="badge">教师工作区 · 模拟身份</span>' : route === 'education' ? '<div class="tools pilotEntry"><a href="#pilot">定制试点方案 ↗</a>' + select() + '</div>' : select()}</div>`;
-    if (route === 'education') {
-      app.innerHTML += `${Care.welcome(db)}
- <div class="eduGrid">${courses.map((c, j) => `<section class="courseCard"><div class="cover cover${j}">${courseArt(j)}<small>${titles[j]}</small><strong>${c.topic}</strong><span>${['BUSINESS ANALYTICS', 'CUSTOMER CARE', 'MATHEMATICS'][j]}</span></div><div class="cardBody"><h3>${c.title}</h3><p>${allowed(j) ? '已开放学习' : '会员可参加直播、回看和交作业'}　·　${db.work[key(j)]?.status || '未交作业'}</p><div class="tools"><a class="btn" href="#live/${j}">进入直播</a><a class="button" href="#learn/${j}">录播与作业 →</a></div></div></section>`).join('')}</div>
- <section class="surface eduGuide"><div><h2>教学管理</h2><p>查看到课情况，核对作业要点，让老师决定评分和反馈。</p></div><div class="tools"><a href="#review">作业批改 →</a><a href="#people">学员管理 →</a></div></section>`;
+      `<div class="line subTitle"><h1>${{ courses: '教学工作台', pilot: '试点方案', learn: '录播与课后作业', care: '学情跟进', growth: '我的学习记录', notes: editor ? '课堂笔记 · 教师工作区' : '课堂笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${route === 'pilot' ? '<a href="#education">← 课堂体验</a>' : teacher ? '<span class="badge">教师工作区 · 模拟身份</span>' : select()}</div>`;
+    if (route === 'courses') {
+      const row = (j) => {
+        const c = courses[j];
+        return `<div class="deskLesson"><div><small>${titles[j]}　·　${c.title}</small><h2>${c.topic}</h2></div><div class="tools"><a class="btn" href="#live/${j}">进入直播</a><a href="#learn/${j}">录播与作业</a><a href="#notes/${j}">课堂笔记</a></div></div>`;
+      };
+      app.innerHTML += `<section class="deskList">${row(0)}${row(2)}<details><summary>其他课程 · 企业培训</summary>${row(1)}</details></section>
+      <div class="deskTools"><h2>课后处理</h2><div><a href="#notes/0/teacher">整理课堂讲义 ↗</a><a href="#care/0">跟进错题 ↗</a><a href="#review">批改作业 ↗</a><a href="#clips/0/xhs">制作课程图文 ↗</a></div></div>`;
     } else if (route === 'people') {
       app.innerHTML += `<section class="surface"><div class="line"><h2>学员名册</h2><button id="addPerson">＋ 添加演示学员</button></div><p class="tip">仅使用虚构昵称。变更会员身份后，再进入课程可检查观看权限。记录保存在当前浏览器。</p><div class="tableScroll"><table><thead><tr><th>学员</th><th>身份</th><th>签到课程</th><th>看完录播</th><th>已交作业</th><th>操作</th></tr></thead><tbody>${db.people.map((p, n) => `<tr><td>${esc(p.name)}</td><td>${p.vip ? '会员' : '普通'}</td>${['attendance', 'watched', 'work'].map((k) => `<td>${courses.filter((_, c) => db[k][key(c, n)]).length} / 3</td>`).join('')}<td><button data-vip="${n}">${p.vip ? '切换为普通学员' : '开通演示会员'}</button></td></tr>`).join('')}</tbody></table></div></section>`;
       $('addPerson').onclick = () => {
@@ -198,7 +220,7 @@ const Academy = (() => {
         app.innerHTML += `<div class="learning"><section class="surface">
  <div class="line"><h2>${courses[i].topic}</h2><small id="watchState">${db.watched[key(i)] ? '已看完' : '待学习'}</small></div>
  <select id="clip" aria-label="录播来源"><option>示范微课 · 21 秒</option></select>
- <video id="playback" src="${window.offlineClips?.[i] || 'lesson' + i + '.mp4'}" aria-label="录播播放器" playsinline controls preload="metadata"></video>
+ <video id="playback" src="${window.offlineClips?.[i] || 'lesson' + i + '.mp4?v=140'}" aria-label="录播播放器" playsinline controls preload="metadata"></video>
  <div class="line"><small id="covered">已看 0%</small><button id="resume" hidden>继续</button><small>无音轨</small><button id="rate">倍速 1×</button></div>
  <div class="tools pinLine"><button id="recordDoubt">这里没听懂</button><a href="#notes/${i}/marks">我的标记 →</a><a href="#notes/${i}">课堂笔记 →</a></div><div id="coach"></div><details><summary>本课知识点</summary><p>${courses[i].formula}。${courses[i].explain}</p></details>
  <details id="drill"><summary>换一道题练习</summary><p>${drill[0]}</p><div class="tools">${drill[1].map((opt, j) => `<button data-drill="${j}">${opt}</button>`).join('')}</div><p id="explainDrill" role="status"></p></details>
@@ -447,12 +469,22 @@ const Academy = (() => {
   function overview() {
     load();
     return {
-      education: courses.length,
+      courses: courses.length,
       people: db.people.length,
       review: Object.values(db.work).filter((w) => w.status === '待批改').length,
       watched: Object.values(db.watched).filter(Boolean).length,
       vip: db.people.filter((p) => p.vip).length,
     };
   }
-  return { overview, view, authorize, attend, titles, header, allowed, active: () => db.active };
+  return {
+    carryOver,
+    overview,
+    view,
+    authorize,
+    attend,
+    titles,
+    header,
+    allowed,
+    active: () => db.active,
+  };
 })();

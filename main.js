@@ -100,7 +100,7 @@ const all = [
     'education',
     '在线教育直播平台',
     '教育培训',
-    '直播互动、课堂笔记、错题回看与作业批改，还能从一堂课制作短视频和图文。',
+    '从一道小学数学题开始，看看老师如何发现误区、给出提示，再检查复练结果。',
   ],
   XW.systems[0],
   extras[0],
@@ -231,6 +231,7 @@ function renderRoute() {
           '#' +
             ([
               'education',
+              'courses',
               'learn',
               'growth',
               'care',
@@ -253,6 +254,7 @@ function renderRoute() {
     ? 'workspace ' + sys[0]
     : [
           'education',
+          'courses',
           'learn',
           'growth',
           'care',
@@ -271,6 +273,7 @@ function renderRoute() {
   if (
     [
       'education',
+      'courses',
       'learn',
       'growth',
       'care',
@@ -295,6 +298,7 @@ function renderRoute() {
       text: d.slice(1, 4).join(' '),
     }));
     for (const [key, label] of [
+      ['courses', '教学工作台 · 课程管理'],
       ['live/0', '免费直播'],
       ['live/1', '会员直播'],
       ['learn/0', '录播学习与课后作业'],
@@ -321,21 +325,6 @@ function renderRoute() {
       unmount();
       stop();
     };
-    if (route === 'education') {
-      const row = document.createElement('div');
-      row.className = 'eduStats';
-      app.querySelector('.eduGrid').after(row);
-      XWBoard.cards(
-        row,
-        [
-          ['课程总数', stats.education, '公开 1 · 会员 2'],
-          ['在册学员', stats.people, '会员 ' + stats.vip],
-          ['待批作业', stats.review],
-          ['录播完成记录', stats.watched],
-        ],
-        true,
-      );
-    }
   }
   document.title =
     (app.querySelector('h1')?.textContent && route !== 'home' && route !== 'agents'

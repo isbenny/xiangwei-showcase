@@ -1,7 +1,7 @@
 // Load the very small sample into a seekable blob even on servers without byte ranges.
 async function courseVideo(i) {
   if (window.offlineClips?.[i]) return window.offlineClips[i];
-  const path = 'lesson' + i + '.mp4';
+  const path = 'lesson' + i + '.mp4?v=140';
   try {
     const r = await fetch(path);
     if (r.ok) return URL.createObjectURL(await r.blob());
@@ -10,7 +10,7 @@ async function courseVideo(i) {
 }
 // All rendering is local. Only the lesson canvas is used as a source, never the roster or chat.
 const Creation = (() => {
-  const trial = 'https://isbenny.github.io/xiangwei-showcase/?v=1.3#learn/0/0';
+  const trial = 'https://isbenny.github.io/xiangwei-showcase/?v=1.4#education';
   const palettes = [
     ['#101e43', '#9fe2ff', '#3268df'],
     ['#062e34', '#a2f6ce', '#197c76'],

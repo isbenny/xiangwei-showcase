@@ -23,9 +23,9 @@ for (const [i, course] of courses.entries()) {
 }
 test('接受不同问法，拒答无关内容、跨课问题和不支持的百分数', () => {
   for (const [q, k] of [
-    ['为什么不是20％', 2],
-    ['老师，为什么分母不用咨询人数？', 1],
-    ['分母怎么选', 1],
+    ['为什么不是24米', 2],
+    ['老师，算周长为什么要乘 2？', 1],
+    ['周长怎么算', 1],
     ['25%', -1],
     ['为什么不是 25％', -1],
     ['哪天能补课', -1],
@@ -56,12 +56,12 @@ test('回看只累计不同区间，不能通过跳到结尾提高覆盖率', ()
   assert.equal(M.pct(), 0);
 });
 test('建议优先处理老师退回的作业，其次才是最近一道错题', () => {
-  const error = { kind: 'drill', value: '40%', chapter: 2, ok: false, reason: '先确认分母' };
+  const error = { kind: 'drill', value: '15 米', chapter: 2, ok: false, reason: '先数四条边' };
   assert.equal(
     M.recommend(0, [error], { status: '已退回', feedback: '补充计算过程' })[1],
     '补充计算过程',
   );
-  assert.match(M.recommend(0, [error])[1], /先确认分母/);
+  assert.match(M.recommend(0, [error])[1], /先数四条边/);
   assert.match(M.recommend(0, [{ ...error, ok: true }, error])[0], /答对了/);
   assert.match(M.recommend(0, [])[0], /例题/);
 });
@@ -69,7 +69,7 @@ test('结课摘要使用事件、错误知识点和匹配到的讲义，过滤�
   const sample = {
     events: [['00:03', '讲义第 2 页']],
     chat: [
-      { from: '学员', t: '为什么不是 20%？' },
+      { from: '学员', t: '围栏为什么不能用长乘宽？' },
       { from: '讲师', t: '不公开标记' },
       { from: '学员', t: '不公开标记' },
     ],

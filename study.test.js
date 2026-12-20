@@ -8,7 +8,7 @@ const { readFileSync } = require('node:fs');
 
 test('课堂字幕清除时间轴，提取的每一条能返回对应原句', () => {
   const source = Study.lines(
-    'WEBVTT\r\n1\r\n00:00:00.000 --> 00:00:05.000\r\n首先确认到访人数。注意要选对分母！\n2\n00:00:05,000 --> 00:00:06,000\n成交人数除以访客数。',
+    'WEBVTT\r\n1\r\n00:00:00.000 --> 00:00:05.000\r\n先观察花圃。注意要分清面积和周长！\n2\n00:00:05,000 --> 00:00:06,000\n四条边相加得到周长。',
   );
   assert.equal(source.length, 3);
   const points = Study.extract(source);
@@ -17,12 +17,12 @@ test('课堂字幕清除时间轴，提取的每一条能返回对应原句', ()
   assert.deepEqual(Study.extract([]), []);
 });
 test('按批准的材料检索，不用错误的数字拼出答案', () => {
-  const refs = ['访客人数共 1,200 人。', '检查序列号和购买凭证。', '全站成交率为 5%。'];
+  const refs = ['操场跑道长 1,200 米。', '检查序列号和购买凭证。', '作业完成率为 5%。'];
   assert.equal(Study.match('为什么要购买凭证', refs), 1);
   assert.equal(Study.match('今天的天气', refs), -1);
-  assert.equal(Study.match('请问全站成交率为什么是 25%？', refs), -1);
-  assert.equal(Study.match('请问全站成交率为什么是 25 ％？', refs), -1);
-  assert.ok(Study.supported('1200人', refs[0]));
+  assert.equal(Study.match('请问作业完成率为什么是 25%？', refs), -1);
+  assert.equal(Study.match('请问作业完成率为什么是 25 ％？', refs), -1);
+  assert.ok(Study.supported('1200米', refs[0]));
   assert.equal(Study.supported('2', refs[0]), false);
 });
 test('课堂问题可以换一种问法，但要有讲义依据', () => {
@@ -108,13 +108,13 @@ test('录播复练只能更新当前学员和课程，重复标记合并', () =>
 });
 test('本机模型返回无效来源、新增数字或篡改算式时拒绝使用', async () => {
   const { checkOutput, infer } = await import('./classroom-local.mjs');
-  const lines = ['60 ÷ 300 = 20% 是咨询后成交率。'];
+  const lines = ['6 × 4 = 24 平方米。'];
   const note = (body, source = 1) =>
-    checkOutput({ items: [{ source, title: '分母', body }] }, lines);
+    checkOutput({ items: [{ source, title: '面积', body }] }, lines);
   assert.throws(() => note('缺少依据', 2), /reference/);
   assert.throws(() => note('30:00人'), /number/);
-  assert.throws(() => note('300 ÷ 60 = 20%'), /number/);
-  assert.equal(note('先确认分母')[0].source, 1);
+  assert.throws(() => note('24 × 4 = 6'), /number/);
+  assert.equal(note('先观察长方形')[0].source, 1);
   assert.equal(note(lines[0])[0].body, lines[0]);
   await assert.rejects(infer({ lines: Array(61).fill('超长') }), /input/);
 });
@@ -136,4 +136,63 @@ test('四种客户目标和不同对接方式生成独立的验收建议', () =>
         goals.add(r.验收动作);
       }
   assert.equal(goals.size, 4);
+});
+
+const Tour = require('./tour');
+test('两道花圃题的图示、答案与讲评一致', () => {
+  const first = vm.runInNewContext(readFileSync('classroom.js', 'utf8') + ';courses[0]');
+  const second = vm.runInNewContext(readFileSync('notebook.js', 'utf8') + ';Notebook.practice(0)');
+  for (const [cols, rows, question] of [
+    [6, 4, first],
+    [8, 3, second],
+  ]) {
+    const length = (cols + rows) * 2;
+    assert.equal(question.options[question.answer], length + ' 米');
+    assert.equal(
+      (Tour.diagram(cols, rows, 'area').match(/class="tileIn"/g) || []).length,
+      cols * rows,
+    );
+    assert.equal((Tour.diagram(cols, rows, 'edge').match(/r="4.1"/g) || []).length, length);
+  }
+  assert.match(Tour.result(0, []).feedback[0], /另外两条边/);
+  assert.match(Tour.result(2, []).feedback[0], /面积/);
+  assert.equal(Tour.result(first.answer, []).ok, true);
+  assert.equal(Tour.result(first.answer, []).done, false);
+  assert.equal(Tour.result(0, [2]).done, false);
+  const retry = Tour.result(2, [0, 2, second.answer]);
+  assert.equal(retry.tries, 3);
+  assert.equal(retry.done, true);
+});
+test('只对照本次复练的原题与新题，后续答题不会误报为复练', () => {
+  const events = [
+    { kind: 'drill', task: 'latest', ok: true, value: '22 米', at: 5 },
+    { kind: 'plan', id: 'latest', from: '24 米', at: 4 },
+    { kind: 'drill', task: 'old', ok: true, value: '22 米', at: 3 },
+    { kind: 'plan', id: 'old', from: '10 米', at: 2 },
+  ];
+  assert.equal(Study.progress(events).reason, '原题 24 米 → 新题 22 米');
+  events.unshift({ kind: 'quiz', ok: true, at: 6 });
+  assert.equal(Study.progress(events).code, 'ok');
+});
+test('新示范课沿用学员及其他课程记录，保留旧数据原件', () => {
+  const legacy = {
+    people: [{ name: '测试', vip: true }],
+    active: 0,
+    tasks: { 0: '旧题', 1: '其他课' },
+    work: { '0-0': '旧解答', '0-2': '保留' },
+    attendance: { '0-0': true, '0-1': true },
+    watched: { '0-0': 15, '0-2': 7 },
+  };
+  const snapshot = JSON.stringify(legacy);
+  const store = new Map([['xw-demo-school-v1', snapshot]]);
+  vm.runInNewContext(readFileSync('school.js', 'utf8'), {
+    localStorage: { getItem: (k) => store.get(k), setItem: (k, v) => store.set(k, v) },
+  });
+  assert.equal(store.get('xw-demo-school-v1'), snapshot);
+  const saved = JSON.parse(store.get('xw-demo-school-garden-v1'));
+  assert.deepEqual(saved.people, legacy.people);
+  assert.deepEqual(saved.tasks, { 1: '其他课' });
+  assert.deepEqual(saved.work, { '0-2': '保留' });
+  assert.deepEqual(saved.attendance, { '0-1': true });
+  assert.deepEqual(saved.watched, { '0-2': 7 });
 });

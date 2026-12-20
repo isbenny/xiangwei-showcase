@@ -13,7 +13,7 @@ body:not(.portfolio) header {
   border: none;
 }
 body:not(.portfolio) .brand small,
-body:not(.portfolio) nav a {
+body:not(.portfolio) header nav a {
   color: #c6d1e0;
 }
 body:not(.portfolio) .head {
@@ -26,11 +26,11 @@ body:not(.portfolio) .brand img {
   width: 32px;
   height: 32px;
 }
-body:not(.portfolio) nav a {
+body:not(.portfolio) header nav a {
   font-size: 14px;
 }
-body:not(.portfolio) nav a.active,
-body:not(.portfolio) nav a:hover {
+body:not(.portfolio) header nav a.active,
+body:not(.portfolio) header nav a:hover {
   color: white;
   border-color: #8bbcff;
 }

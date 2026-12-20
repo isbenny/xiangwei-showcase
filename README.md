@@ -2,21 +2,25 @@
 
 [![湖南向唯科技有限公司 · 进入演示中心](banner.svg)](https://isbenny.github.io/xiangwei-showcase/)
 
-**[打开演示中心](https://isbenny.github.io/xiangwei-showcase/)　 ·　 [向唯课堂](https://isbenny.github.io/xiangwei-showcase/?v=1.3#education)　 ·　 [演示与需求确认单](MEETING.md)　 ·　 [单文件离线版](https://github.com/isbenny/xiangwei-showcase/releases/latest/download/xiangwei-demo.html)**
+**[打开演示中心](https://isbenny.github.io/xiangwei-showcase/)　 ·　 [向唯课堂](https://isbenny.github.io/xiangwei-showcase/?v=1.4#education)　 ·　 [演示与需求确认单](MEETING.md)　 ·　 [单文件离线版](https://github.com/isbenny/xiangwei-showcase/releases/latest/download/xiangwei-demo.html)**
 
 17 个可演示场景，包含本站的 10 个交互演示和 7 个已有公开作品入口。全部示例均为虚构数据，场景数量不代表客户或交付项目数量。9 年为开发者软件外包从业经验。
 
-## 向唯课堂 · 一次答错之后，谁来跟进？
+## 向唯课堂 · 校园花圃里的周长与面积
 
-[打开课程中心](https://isbenny.github.io/xiangwei-showcase/?v=1.3#education)　·　[定制一页试点方案](https://isbenny.github.io/xiangwei-showcase/?v=1.3#pilot)　·　[下载 Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.3.0/xiangwei-classroom-mac.zip)
+[体验一节课](https://isbenny.github.io/xiangwei-showcase/?v=1.4#education)　·　[定制一页试点方案](https://isbenny.github.io/xiangwei-showcase/?v=1.4#pilot)　·　[下载 Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.4.0/xiangwei-classroom-mac.zip)
+
+**第一次来，先试一题。** 选择「围一圈」和「铺一面」，对比花圃的边线与方格。回答围栏题后，系统按选项给出不同讲评。老师可修改提示，学员换题复练。最后查看同一学员的两次答案。
+
+[教学工作台](https://isbenny.github.io/xiangwei-showcase/?v=1.4#courses)保留直播、会员课、录播作业和课堂创作。演示中的提示与作答保存在当前浏览器。教师改写在公开版使用预设讲法，在本机版可调用千问。
 
 | 谁在用 | 现场可以验证什么 |
 | --- | --- |
-| 学员 | 在直播或[录播](https://isbenny.github.io/xiangwei-showcase/?v=1.3#learn/0/2)点「这里没听懂」，从[课堂笔记](https://isbenny.github.io/xiangwei-showcase/?v=1.3#notes/0)回到当时的位置。问「为什么不是 20%？」核对原文，做一道随堂练习。 |
-| 教务 | 在[学情跟进](https://isbenny.github.io/xiangwei-showcase/?v=1.3#care/0)查看刚才的错答，指定讲解和提示。学员换题练习，再查复练结果。教务表不展示私人标记。 |
-| 老师 | [导入课堂文字或字幕](https://isbenny.github.io/xiangwei-showcase/?v=1.3#notes/0/teacher)，逐条核对来源，编辑后发放到本浏览器。学员可下载、打印或[保存到学习记录](https://isbenny.github.io/xiangwei-showcase/?v=1.3#growth/0)。 |
-| 课程运营 | 在[创作室](https://isbenny.github.io/xiangwei-showcase/?v=1.3#clips/0)选片段，导出无声竖屏短片。用[图文工坊](https://isbenny.github.io/xiangwei-showcase/?v=1.3#clips/0/xhs)的 11 种模板生成六页示范课图文与配文。[导出样例](https://github.com/isbenny/xiangwei-showcase/releases/tag/v1.2.0) |
-| 机构负责人 | 在[试点方案](https://isbenny.github.io/xiangwei-showcase/?v=1.3#pilot)选择目标、现有平台和授课方式，核对一期范围、所需样本与验收步骤。可用同口径工时对照或留空。打印或下载讨论稿，不含学员记录。 |
+| 学员 | 在直播或[录播](https://isbenny.github.io/xiangwei-showcase/?v=1.4#learn/0/2)点「这里没听懂」，从[课堂笔记](https://isbenny.github.io/xiangwei-showcase/?v=1.4#notes/0)回到当时的位置。问「算周长为什么要乘 2？」核对原文，做一道随堂练习。 |
+| 教务 | 在[学情跟进](https://isbenny.github.io/xiangwei-showcase/?v=1.4#care/0)查看刚才的错答，指定讲解和提示。学员换题练习，再查复练结果。教务表不展示私人标记。 |
+| 老师 | [导入课堂文字或字幕](https://isbenny.github.io/xiangwei-showcase/?v=1.4#notes/0/teacher)，逐条核对来源，编辑后发放到本浏览器。学员可下载、打印或[保存到学习记录](https://isbenny.github.io/xiangwei-showcase/?v=1.4#growth/0)。 |
+| 课程运营 | 在[创作室](https://isbenny.github.io/xiangwei-showcase/?v=1.4#clips/0)选片段，导出无声竖屏短片。用[图文工坊](https://isbenny.github.io/xiangwei-showcase/?v=1.4#clips/0/xhs)的 11 种模板生成六页示范课图文与配文。 |
+| 机构负责人 | 在[试点方案](https://isbenny.github.io/xiangwei-showcase/?v=1.4#pilot)选择目标、现有平台和授课方式，核对一期范围、所需样本与验收步骤。可用同口径工时对照或留空。打印或下载讨论稿，不含学员记录。 |
 
 ### 可以在会议室运行的两种模式
 
@@ -57,7 +61,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 - `studio.js` 与 `studio.css` 负责案例目录和独立字符画布，支持减少动态效果。主视觉为本项目生成的匿名人物艺术图，未使用客户照片。动效研究参考 [Motion Prompt](https://showheyohtaki.github.io/motion-prompt/) 的胶片颗粒与字符变换分类。
 - `classroom.js`、`school.js` 和 `stream.js` 负责课堂事件、录播、学习记录和教师复核。
-- `mentor.js`、`journey.js`、`recap.js` 和 `study.js` 负责课堂检索与学习事件。`notebook.js`、`care.js` 与 `pilot.js` 分别提供课堂笔记、教务跟进和试点方案。`creation.js` 在本地重绘选段。`social.js`、`layouts.js` 和 `pack.js` 负责六页图文、模板和压缩包。
+- `mentor.js`、`journey.js`、`recap.js` 和 `study.js` 负责课堂检索与学习事件。`tour.js` 管理互动课堂。`notebook.js`、`care.js` 与 `pilot.js` 分别提供课堂笔记、教务跟进和试点方案。`creation.js` 在本地重绘选段。`social.js`、`layouts.js` 和 `pack.js` 负责六页图文、模板和压缩包。
 - `operations.js` 提供业务操作视图，`business.js` 计算逐行异常和汇总数。用 `business.test.js` 复现计算边界。
 
 ## BoardUI 工作区

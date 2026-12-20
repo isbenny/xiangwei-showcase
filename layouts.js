@@ -108,7 +108,7 @@ function paintLessonCard(c, id, f, s, frame, qr) {
               if (left > 1 && /[，。！：？、；｜]$/.test(token)) cost -= 0.24;
               if (
                 left > 1 &&
-                /(全部|访客|成交|咨询|分母|增加|序列号|全站|函数|设备|为什么|什么|需要|资料|区别|变化)/.test(
+                /(花圃|周长|围栏|面积|长方形|增加|序列号|铺满|函数|设备|为什么|什么|需要|资料|区别|变化)/.test(
                   token.slice(-1) + rest.slice(0, 1),
                 )
               )

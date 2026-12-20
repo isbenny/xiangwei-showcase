@@ -2,7 +2,7 @@
 // Never persist names, raw questions, grades or free-form discussion in the lesson digest.
 const Recap = (() => {
   const storage = new Map();
-  const key = (i) => 'xw-classnotes-v1-' + i;
+  const key = (i) => 'xw-classnotes-v1-' + (i === 0 ? 'garden' : i);
   function read(i) {
     const k = key(i);
     if (storage.has(k)) return storage.get(k);
@@ -74,7 +74,7 @@ const Recap = (() => {
         lines.push(
           '易错提醒　' +
             [
-              '先确认要统计全部访客，还是只统计咨询者。',
+              '先看问题问的是围一圈的长度，还是铺满一面的大小。',
               '核实凭证和故障类型后再判断如何处理。',
               '用算出的函数值核对代入过程，注意最后的常数项。',
             ][i],
@@ -91,10 +91,10 @@ const Recap = (() => {
   }
   const exercises = [
     {
-      save: '400 人访问，80 人咨询，32 人购买。全站成交率是多少？',
-      hint: '先写出分母，再计算百分比。',
-      solution: '32 ÷ 400 = 8%。分母是全部访客。',
-      options: ['40%', '8%', '20%'],
+      save: '小菜园长 5 米、宽 3 米。沿四边围一圈，要多少米围栏？',
+      hint: '沿着四条边走一遍，看看长和宽各走了几次。',
+      solution: '（5 ＋ 3）× 2 ＝ 16 米。5 × 3 算出的是面积。',
+      options: ['15 米', '16 米', '8 米'],
       answer: 1,
     },
     {

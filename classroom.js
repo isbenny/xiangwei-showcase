@@ -1,16 +1,16 @@
 const courses = [
   {
-    title: '商业数据分析',
-    topic: '从访客到成交',
-    unit: '转化漏斗',
-    labels: ['访客', '咨询', '成交'],
-    values: ['1,200 人', '300 人', '60 人'],
-    formula: '60 ÷ 1,200 = 5%',
-    question: '全站访客成交率是多少？',
-    options: ['2%', '5%', '20%'],
+    title: '小学数学',
+    topic: '校园花圃里的周长与面积',
+    unit: '围一圈与铺一面',
+    labels: ['长', '宽', '面积'],
+    values: ['6 米', '4 米', '24 平方米'],
+    formula: '（6 ＋ 4）× 2 ＝ 20 米',
+    question: '长 6 米、宽 4 米的花圃，围一圈要多长的围栏？',
+    options: ['10 米', '20 米', '24 米'],
     answer: 1,
-    explain: '全站转化以全部访客为分母。20% 对应咨询用户的成交率。',
-    ask: '为什么分母不用咨询人数？',
+    explain: '围栏沿四条边走一圈，长和宽各有两条。面积才用长乘宽。',
+    ask: '围栏为什么不能用长乘宽？',
   },
   {
     title: '一线服务培训',
@@ -277,7 +277,7 @@ function classroom(student) {
     if (state.stage !== 'ready' || student) return;
     const target = +$('course').value;
     if (!Academy.allowed(target)) {
-      note('当前学员无权限，请在课程中心切换到演示会员。');
+      note('当前学员无权限，请在教学工作台切换到演示会员。');
       $('course').value = state.course;
       return;
     }

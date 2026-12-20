@@ -46,15 +46,19 @@ import {
 const groups = [
   [
     '教学工作区',
-    ['education', '课程中心', RiGraduationCapLine],
+    ['education', '课堂体验', RiPlayCircleLine],
+    ['courses', '教学工作台', RiGraduationCapLine],
     ['live', '直播教室', RiVideoLine],
-    ['learn', '录播学习', RiPlayCircleLine],
+    ['learn', '录播与作业', RiPlayCircleLine],
     ['notes', '课堂笔记', RiBookOpenLine],
     ['growth', '学习记录', RiBarChartLine],
+  ],
+  [
+    '教学管理',
     ['care', '学情跟进', RiCheckDoubleLine],
-    ['clips', '课堂创作室', RiSlideshow3Line],
     ['review', '作业批改', RiFileList3Line],
     ['people', '学员管理', RiGroupLine],
+    ['clips', '课堂创作室', RiSlideshow3Line],
     ['pilot', '试点方案', RiListCheck3],
   ],
   [
@@ -156,10 +160,12 @@ function Shell({ page, projects, counts }) {
     [open, show] = useState(false),
     [search, find] = useState(false);
   const mini = !mobile && slim;
-  const education = ['教学工作区', '招生与教务'].includes(page.title);
+  const education = ['教学工作区', '教学管理', '招生与教务'].includes(page.title);
   const sections = groups.filter(([name]) =>
     education
-      ? ['教学工作区', '招生与教务'].includes(name)
+      ? ['教学工作区', '教学管理', ...(page.title === '招生与教务' ? ['招生与教务'] : [])].includes(
+          name,
+        )
       : ['企业运营', '电商分析'].includes(name),
   );
   useEffect(() => {
@@ -252,7 +258,7 @@ function Shell({ page, projects, counts }) {
                     collapsed={mini}
                     icon={icon}
                     badge={
-                      counts[key] != null ? (
+                      key !== 'courses' && counts[key] > 0 ? (
                         <Counter color={page.key === key ? 'primary' : 'neutral'}>
                           {counts[key]}
                         </Counter>
@@ -291,7 +297,7 @@ function Shell({ page, projects, counts }) {
           {!mobile && (
             <>
               <StatusDot color="green" />
-              本机演示
+              {education ? '同浏览器演示' : '本机演示'}
             </>
           )}
         </span>
@@ -350,6 +356,7 @@ export function cards(el, items, edu = false) {
   );
 }
 export function mount(route, projects, counts) {
+  if (route === 'education') return () => {};
   const page = lookup.find((p) => p.key === route);
   if (!page) {
     if (!document.body.classList.contains('portfolio')) return () => {};

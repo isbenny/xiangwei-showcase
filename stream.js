@@ -110,7 +110,7 @@ async function readClips(course) {
     db.close();
   } catch {}
   return [...recordings.values()]
-    .filter((r) => r.course === course)
+    .filter((r) => r.course === course && (course !== 0 || r.topic === courses[0].topic))
     .sort((a, b) => b.time - a.time);
 }
 function recorder(s, c, done) {
@@ -182,6 +182,7 @@ function recorder(s, c, done) {
     if (!chunks.length) return note('本次未产生有效视频，请重新录制。');
     const record = {
       course: s.course,
+      topic: c.topic,
       session: s.start,
       time,
       markers,

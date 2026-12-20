@@ -90,12 +90,12 @@ const Study = (() => {
       .sort((a, b) => a.k - b.k)
       .map(({ text, k }) => ({ source: k + 1, title: '要点 ' + (k + 1), body: text }));
   }
-  async function ai(records, question, signal) {
+  async function ai(records, question, signal, mode = 'notes') {
     if (!window.localNotebook) throw Error('static');
     const r = await fetch('/note', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Lesson': 'notebook' },
-      body: JSON.stringify({ lines: records, question }),
+      body: JSON.stringify({ lines: records, question, mode }),
       signal,
     });
     if (!r.ok) throw Error('model');
@@ -135,8 +135,13 @@ const Study = (() => {
       };
     if (task && !answer?.ok)
       return { code: 'sent', label: '待复练', reason: task.value, chapter: task.chapter };
-    if (answer?.ok)
-      return { code: 'done', label: '复练通过', reason: task.value, chapter: task.chapter };
+    if (answer?.ok && last === answer)
+      return {
+        code: 'done',
+        label: '复练通过',
+        reason: task.from ? '原题 ' + task.from + ' → 新题 ' + answer.value : task.value,
+        chapter: task.chapter,
+      };
     if (last?.ok)
       return {
         code: 'ok',

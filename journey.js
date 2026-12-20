@@ -1,7 +1,7 @@
 const Journey = (() => {
   // One key per learner and lesson keeps the two live tabs independent of roster edits.
   const memory = new Map();
-  const key = (p, i) => 'xw-progress-v1-' + p + '-' + i;
+  const key = (p, i) => 'xw-progress-v1-' + p + '-' + (i === 0 ? 'garden' : i);
   const read = (p, i) => {
     const k = key(p, i);
     let saved;
