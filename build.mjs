@@ -19,6 +19,11 @@ const html = read('index.html')
     /<script src="([a-z]+\.js)"><\/script>/g,
     (_, name) => '<script>' + read(name) + '\n</script>',
   )
+  .replace(
+    /<link rel="stylesheet" href="(studio|work)\.css"\s*\/?>/g,
+    (_, name) => '<style>' + read(name + '.css') + '</style>',
+  )
+  .replaceAll('portrait.webp', data('portrait.webp', 'image/webp'))
   .replaceAll('mark.svg', data('mark.svg', 'image/svg+xml'));
 if (
   html.includes('<script src') ||

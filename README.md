@@ -1,0 +1,42 @@
+# 向唯科技 · 企业软件与 AI 应用案例中心
+
+[![湖南向唯科技有限公司 · 进入演示中心](banner.svg)](https://isbenny.github.io/xiangwei-showcase/)
+
+**[打开演示中心](https://isbenny.github.io/xiangwei-showcase/)　 ·　 [向唯课堂](https://isbenny.github.io/xiangwei-showcase/#education)　 ·　 [演示与需求确认单](MEETING.md)　 ·　 [单文件离线版](https://github.com/isbenny/xiangwei-showcase/releases/latest/download/xiangwei-demo.html)**
+
+17 个可演示场景，包含本站的 10 个交互演示和 7 个已有公开作品入口。全部示例均为虚构数据，场景数量不代表客户或交付项目数量。9 年为开发者软件外包从业经验。
+
+## 哪个问题最接近你的业务？
+
+| 现场想验证的事 | 打开演示 |
+| --- | --- |
+| 缺席直播后，能否看回放、交作业、按反馈重交？ | [公开课](https://isbenny.github.io/xiangwei-showcase/#live/0) · [会员课](https://isbenny.github.io/xiangwei-showcase/#live/1) · [录播与作业](https://isbenny.github.io/xiangwei-showcase/#learn/0) · [教师批改](https://isbenny.github.io/xiangwei-showcase/#review) · [学员管理](https://isbenny.github.io/xiangwei-showcase/#people) |
+| 课程顾问怎样接住一条有多个问题的咨询？ | [招生咨询助手](https://isbenny.github.io/xiangwei-showcase/#agent) · [招生 CRM](https://isbenny.github.io/xiangwei-showcase/#enroll) · [班级与课时](https://isbenny.github.io/xiangwei-showcase/#school) |
+| 总库存充足，为什么还有商品要补？ | [分仓补货](https://isbenny.github.io/xiangwei-showcase/#stock) · [售后工单](https://isbenny.github.io/xiangwei-showcase/#repair) |
+| 怎么发现交付延期和未收尾款？ | [交付里程碑](https://isbenny.github.io/xiangwei-showcase/#schedule) · [应收管理](https://isbenny.github.io/xiangwei-showcase/#finance) |
+| 哪个单品的退款率异常，哪些投放计划回报偏低？ | [退款分析](https://isbenny.github.io/xiangwei-showcase/#retail) · [投放分析](https://isbenny.github.io/xiangwei-showcase/#ads) |
+| 如何搭工作台、核对字段、测算算力成本？ | [AI 作品索引](https://isbenny.github.io/xiangwei-showcase/#agents) · [PoC Studio](https://isbenny.github.io/ai-poc-studio/) |
+
+## 演示边界
+
+- 在同一个浏览器中开两个窗口同步课件、批注、互动与测试画面，也可单页切换角色。只提供一个共享学员席位。未接入跨设备音视频、真实会员鉴权、支付或云录制。
+- 可录制最多 5 分钟无声课件，浏览器支持时用 IndexedDB 保存。另附 3 段原创示范微课。学员、作业和反馈存在当前浏览器。课堂过程日志可导出，离开课堂前请先保存。业务台账只在本页暂存。
+- 关键词检查、练习判定和指标计算在本地运行。AI 助教、陪练与招生助手提供任务指令，需人工检查并自行提交。未连接模型时仍能演示全部规则与人工批改。请勿输入真实学员或客户资料。
+- 离线文件通过浏览器打开，使用单页角色切换。7 个公开作品和外部客户端需联网或另行安装。浏览器对本地文件的存储和录制支持有差异。
+
+## 本地开发
+
+无需前端依赖。用 Node.js 20+ 运行测试和打包，Python 3 可启动静态服务。
+
+```sh
+node --test business.test.js
+node build.mjs
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+打开 http://127.0.0.1:8080/ 。离线文件写到仓库上一级的 `xiangwei-demo.html`。如需重制微课，用 Pillow、FFmpeg 和可用的中文字体运行 `lessons.py`，通过 `XW_FONT` 指定字体路径。
+
+- `studio.js` 与 `studio.css` 负责案例目录和独立字符画布，支持减少动态效果。主视觉为本项目生成的匿名人物艺术图，未使用客户照片。动效研究参考 [Motion Prompt](https://showheyohtaki.github.io/motion-prompt/) 的胶片颗粒与字符变换分类。
+- `classroom.js`、`school.js` 和 `stream.js` 负责课堂事件、录播、学习记录和教师复核。
+- `operations.js` 提供业务操作视图，`business.js` 计算逐行异常和汇总数。用 `business.test.js` 复现计算边界。
+
