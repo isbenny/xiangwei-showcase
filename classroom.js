@@ -94,19 +94,21 @@ function classroom(student) {
     `<p class="subtitle" id="hint"></p>
  <div class="classTop surface"><div class="tools"><select id="course" aria-label="选择课程">${courses.map((v, i) => `<option value="${i}">${v.title} · ${Academy.titles[i]}</option>`).join('')}</select><span id="status"></span><b id="clock">00:00</b></div><div class="tools"><button id="capture" hidden>录制课件</button><span id="recordState"></span><div class="tools" id="session"></div></div></div>
  <div class="classLayout"><div><section class="board"><div id="slide"></div><canvas id="ink" width="1280" height="720" aria-label="讲师批注层"></canvas></section>
- <div class="surface slideNav"><div class="tools"><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div><div class="tools" id="chalk"></div></div>
+ <div class="surface slideNav"><div class="tools"><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div><button id="liveMark" hidden>这里没听懂</button><div class="tools" id="chalk"></div></div>
  <section class="surface review" id="review" hidden></section></div>
  <aside class="surface activity"><div id="videoTools" hidden><button id="testStream">视频演示</button></div><div id="mediaBox" hidden><img id="frameImage" alt="实时测试画面"><div class="line"><small id="streamState"></small><button id="stopStream">停止视频</button></div></div><div class="line"><h2>课堂互动</h2><small id="attendance"></small></div><div id="quiz"></div>
  <div class="line"><h3>课堂讨论</h3><button id="ask" class="lite"></button></div><div id="feed" aria-live="polite"></div><form id="chat"><input id="msg" aria-label="课堂消息" placeholder="输入课堂消息" maxlength="100" autocomplete="off"><button class="btn">发送</button></form></aside></div>`;
   if (!student) {
     $('twin').href = '#student/' + token;
-    if (!bc || window.offlineClips || location.protocol === 'file:') $('twin').hidden = true;
+    if (!bc || (window.offlineClips && !window.localNotebook) || location.protocol === 'file:')
+      $('twin').hidden = true;
   }
   const media = mediaRoom({
     student,
     send,
     live: running,
-    enabled: !!bc && !window.offlineClips && location.protocol !== 'file:',
+    enabled:
+      !!bc && (!window.offlineClips || window.localNotebook) && location.protocol !== 'file:',
   });
   $('capture').onclick = () => {
     if (stopRecording) {
@@ -282,7 +284,6 @@ function classroom(student) {
     state.course = target;
     state.page = 0;
     render();
-    if (type === 'finish') $('review').scrollIntoView({ block: 'center' });
     sync();
   };
   $('chat').onsubmit = (e) => {
@@ -312,6 +313,19 @@ function classroom(student) {
       live = running(),
       end = ended(),
       asLearner = student || role === '学员';
+    $('liveMark').hidden = !(asLearner && live && state.joined);
+    Study.capture(
+      $('liveMark'),
+      person,
+      () => state.course,
+      () => ({
+        source: 'live',
+        session: state.start,
+        pos: (Date.now() - state.start) / 1000,
+        chapter: null,
+        label: '直播疑问 · 讲义第 ' + (state.page + 1) + ' 页',
+      }),
+    );
     $('videoTools').hidden = !live || asLearner || !media.ready;
     if (end) media.stop();
     $('testStream').hidden = !media.ready || asLearner || !live;
@@ -321,7 +335,7 @@ function classroom(student) {
         ? '与讲师端同步讲义、批注和互动。共用一个演示学员席位。'
         : '请从同一浏览器的讲师窗口打开学员端，保持讲师窗口在线。'
       : '同一浏览器双窗口演示，或在开课后切换学员视角。讲义和互动实时同步。视频演示传输测试图，课件录制不采集人声。';
-    if (window.offlineClips || location.protocol === 'file:')
+    if ((window.offlineClips && !window.localNotebook) || location.protocol === 'file:')
       $('hint').textContent = '离线版 · 开课后切换讲师和学员视角。双窗口与视频传输请使用在线版。';
     $('course').value = state.course;
     $('course').disabled = student || live || end;
@@ -429,7 +443,7 @@ function classroom(student) {
         ['讨论消息', state.chat.length + ' 条'],
       ];
       $('review').innerHTML =
-        `<div class="reviewHero"><small>AI 课后总结　/　讲义与互动提取</small><h3>${Mentor.units[state.course][state.focus ?? 1][0]}</h3><p>${Mentor.units[state.course][state.focus ?? 1][2]}</p><div class="tools">${student ? `<a class="btn" href="#notes/${state.course}">领取课后笔记</a>` : `<a class="btn" href="#notes/${state.course}/teacher">审阅并发放笔记</a>${stopRecording ? '正在保存录播…' : `<a href="#clips/${state.course}/recent">剪辑本课</a>`}<a href="#clips/${state.course}/xhs">生成小红书图文</a>`}</div></div><div class="line"><h2>课后报告</h2><button id="saveClass">导出 CSV ↓</button></div><p>授课 ${elapsed()}　·　签到 ${Number(joined)} 人　·　答题${stat()}　·　讨论 ${state.chat.length} 条</p><p>${stat() === '正确' ? '建议让学员复述思路，迁移到新题。' : '建议复习「' + c.unit + '」并补做随堂测验。'}</p><button id="assistant">生成 AI 助教指令 ↗</button>　<a class="btn" href="#learn/${state.course}">看录播与交作业 →</a> <a href="#growth/${state.course}">学习记录</a>`;
+        `<div class="reviewHero"><small>AI 课堂笔记　/　讲义与互动提取</small><h3>${Mentor.units[state.course][state.focus ?? 1][0]}</h3><p>${Mentor.units[state.course][state.focus ?? 1][2]}</p><div class="tools">${student ? `<a class="btn" href="#notes/${state.course}">打开课堂笔记</a>` : `<a class="btn" href="#notes/${state.course}/teacher">审阅并发放笔记</a>${stopRecording ? '正在保存录播…' : `<a href="#clips/${state.course}/recent">剪辑本课</a>`}<a href="#clips/${state.course}/xhs">生成小红书图文</a>`}</div></div><div class="line"><h2>课后报告</h2><button id="saveClass">导出 CSV ↓</button></div><p>授课 ${elapsed()}　·　签到 ${Number(joined)} 人　·　答题${stat()}　·　讨论 ${state.chat.length} 条</p><p>${stat() === '正确' ? '建议让学员复述思路，迁移到新题。' : '建议复习「' + c.unit + '」并补做随堂测验。'}</p><button id="assistant">生成 AI 助教指令 ↗</button>　<a class="btn" href="#learn/${state.course}">看录播与交作业 →</a> <a href="#growth/${state.course}">学习记录</a>`;
       $('saveClass').onclick = () =>
         download(
           'class-report.csv',

@@ -100,7 +100,7 @@ const all = [
     'education',
     '在线教育直播平台',
     '教育培训',
-    '直播互动、课后笔记、错题回看与作业批改，还能从一堂课制作短视频和图文。',
+    '直播互动、课堂笔记、错题回看与作业批改，还能从一堂课制作短视频和图文。',
   ],
   XW.systems[0],
   extras[0],
@@ -233,6 +233,8 @@ function renderRoute() {
               'education',
               'learn',
               'growth',
+              'care',
+              'pilot',
               'notes',
               'clips',
               'review',
@@ -253,6 +255,8 @@ function renderRoute() {
           'education',
           'learn',
           'growth',
+          'care',
+          'pilot',
           'notes',
           'clips',
           'review',
@@ -264,7 +268,19 @@ function renderRoute() {
       : route === 'agent'
         ? 'advisor'
         : 'portfolio';
-  if (['education', 'learn', 'growth', 'notes', 'clips', 'review', 'people'].includes(route))
+  if (
+    [
+      'education',
+      'learn',
+      'growth',
+      'care',
+      'pilot',
+      'notes',
+      'clips',
+      'review',
+      'people',
+    ].includes(route)
+  )
     cleanup = Academy.view(route, Number(location.hash.split('/')[1]));
   else if (sys) gridDemo(sys);
   else if (route === 'agent') agentDemo();
@@ -282,9 +298,12 @@ function renderRoute() {
       ['live/0', '免费直播'],
       ['live/1', '会员直播'],
       ['learn/0', '录播学习与课后作业'],
-      ['notes/0', '课后笔记 · AI 总结'],
+      ['notes/0', '课堂笔记 · 知识点与自测'],
       ['clips/0/xhs', '小红书六页图文'],
       ['growth/0', '学习记录'],
+      ['care/0', '学情跟进 · 布置复练'],
+      ['pilot', '定制试点方案 · 一页验收单'],
+      ['notes/0/teacher', '教师整理课堂笔记'],
       ['clips/0', '课堂创作室 · 录播剪辑与图文'],
       ['review', '作业批改'],
       ['people', '学员管理'],
@@ -305,7 +324,7 @@ function renderRoute() {
     if (route === 'education') {
       const row = document.createElement('div');
       row.className = 'eduStats';
-      app.querySelector('.eduGrid').before(row);
+      app.querySelector('.eduGrid').after(row);
       XWBoard.cards(
         row,
         [

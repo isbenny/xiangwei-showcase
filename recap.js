@@ -120,123 +120,15 @@ const Recap = (() => {
     write(i, { ...old, draft: doc });
     return doc.focus;
   }
-  function mount(i, p, teacher, work) {
-    const c = courses[i],
-      el = document.createElement('div');
-    app.append(el);
-    const newer = (obj) => obj.published && obj.draft && obj.published.at < obj.draft.at;
-    function lesson(obj, own = false) {
-      if (teacher) return obj.draft || sample(i);
-      if (!own && obj.published) return obj.published;
-      return summarizeSafe(i, obj.draft);
-    }
-    function summarizeSafe(id, draft) {
-      // A learner can always get the extracted version, never the teacher's unpublished edits.
-      return draft ? { ...draft, text: draft.original ?? draft.text } : sample(id);
-    }
-    const initial = read(i);
-    let personal = !!newer(initial),
-      doc = lesson(initial, personal);
-    const docName = '向唯课堂 · ' + c.topic;
-    const heading = () =>
-      teacher
-        ? '教师审阅'
-        : personal
-          ? '自助整理'
-          : read(i).published
-            ? '老师已发放'
-            : doc.at
-              ? '自助整理'
-              : '示范笔记';
-    const when = (ms) =>
-      ms ? new Date(ms).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }) : '';
-    function show() {
-      const obj = read(i),
-        published = !teacher && !personal && obj.published;
-      const [title, why, k] = Mentor.recommend(i, Journey.read(p, i).events, work);
-      const focus = doc.focus;
-      const dates = doc.at ? when(doc.at) + ' 结课 · ' : '';
-      el.innerHTML = `<div class="noteLayout"><section class="notebook">
- <div class="line"><small>向唯课堂　 /　 ${c.title}</small><span class="badge">${heading()}</span></div>
- <h2>${c.topic}</h2><p class="meta">${dates}${esc(doc.sources)}</p>
- ${teacher ? `<label for="classDraft">AI 总结草稿 · 可编辑</label><textarea rows="12" maxlength="2000" id="classDraft">${esc(doc.text)}</textarea>` : `<div class="reading">${esc(doc.text)}</div>`}
- <div class="tools">${teacher ? '<button id="issue" class="btn">发放到本课学员端</button>' : '<button class="btn" id="takeNotes">保存到我的学习记录</button>'}
- <button id="mdNote">下载笔记</button><button id="copyNote">复制笔记</button></div>
- <p class="meta" id="noteStatus" role="status">${teacher ? '本地提取课堂事件并匹配讲义，未识别人声。请核对内容后发放，仅限此浏览器内有课程权限的演示学员。' : published ? '老师于 ' + when(published.issued) + ' 发放。' : '根据课堂事件和示范讲义生成，供自己复习。'}</p>
- </section><aside>
- <section class="nextStep"><small>${teacher ? '讲义依据' : '我的复习建议'}</small><h2>${teacher ? Mentor.units[i][focus][0] : esc(title)}</h2>
- <p>${teacher ? Mentor.units[i][focus][2] : esc(why)}</p>
- <a class="btn" href="#learn/${i}/${teacher ? focus : k}">回看微课 ${Journey.time(Mentor.chapters[teacher ? focus : k])}　↗</a></section>
- <section class="surface noteExtra"><h3>${teacher ? '学员收到什么？' : '复习清单'}</h3>
- ${
-   teacher
-     ? `<p>学员打开课后笔记即可领取。课堂讨论只保留讲义中匹配到的知识点。个人成绩和复习建议单独展示。</p>
- <a href="#notes/${i}">查看学员端 →</a><a href="#clips/${i}/xhs">用示范讲义制作小红书图文 →</a>`
-     : `<a href="#learn/${i}/selftest">回答笔记中的自测题 →</a><a href="#growth/${i}">查看学习记录 →</a>${obj.published ? `<button id="ownNotes">${personal ? (newer(obj) ? '查看上节课发放版' : '查看老师发放版') : '自己整理一份'}</button>` : ''}
- <a href="#notes/${i}/teacher">演示教师审阅 →</a>`
- }</section>
- <section class="surface noteExtra"><h3>示范微课章节</h3>${Mentor.units[i].map((u, j) => `<a href="#learn/${i}/${j}">${Journey.time(Mentor.chapters[j])}　${u[0]} ↗</a>`).join('')}</section>
- </aside></div>`;
-      const say = (s) => ($('noteStatus').textContent = s);
-      const current = () => (teacher ? $('classDraft').value.trim() : doc.text);
-      const full = () =>
-        [docName, current(), ...(!teacher ? ['个人复习建议', title, why] : [])].join('\n\n');
-      $('mdNote').onclick = () => download('lesson-' + (i + 1) + '-notes.md', '# ' + full());
-      $('copyNote').onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(full());
-          say('笔记已复制。');
-        } catch {
-          say('复制受限，可下载笔记。');
-        }
-      };
-      if (teacher) {
-        const publish = $('issue');
-        $('classDraft').oninput = () => {
-          publish.disabled = false;
-          say('已修改，请先复核。修改仅在发放后保存。');
-        };
-        publish.onclick = () => {
-          const text = current(),
-            latest = read(i);
-          if (!text) return say('请填写课堂笔记。');
-          if (
-            (latest.draft?.at || 0) !== doc.at ||
-            latest.published?.issued !== obj.published?.issued
-          )
-            return say('本课已有新内容，请复制修改并重新打开核对。');
-          const next = { ...doc, original: doc.original ?? doc.text, text };
-          const done = write(i, { draft: next, published: { ...next, issued: Date.now() } });
-          publish.disabled = true;
-          say(
-            done ? '已发放 · 学员可在本浏览器的「课后笔记」领取。' : '存储受限，仅当前窗口可领取。',
-          );
-        };
-      } else {
-        if ($('ownNotes'))
-          $('ownNotes').onclick = () => {
-            personal = !personal;
-            doc = lesson(read(i), personal);
-            show();
-          };
-        $('takeNotes').onclick = () => {
-          Journey.log(p, i, 'notes', { value: c.topic + ' · ' + heading(), record: full() });
-          $('takeNotes').disabled = true;
-          say('已保存，可在「学习记录」重新下载这份笔记。');
-        };
-      }
-    }
-    function refresh(e) {
-      if (!teacher && e.key === key(i) && el.isConnected) {
-        personal = !!newer(read(i));
-        doc = lesson(read(i), personal);
-        show();
-      }
-    }
-    window.addEventListener('storage', refresh);
-    show();
-    return () => window.removeEventListener('storage', refresh);
-  }
-  return { finish, mount, summarize, exercises, focus: (i) => read(i).draft?.focus };
+  return {
+    finish,
+    read,
+    write,
+    key,
+    sample,
+    summarize,
+    exercises,
+    focus: (i) => read(i).draft?.focus,
+  };
 })();
 if (typeof module !== 'undefined') module.exports = Recap;

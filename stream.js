@@ -182,6 +182,7 @@ function recorder(s, c, done) {
     if (!chunks.length) return note('本次未产生有效视频，请重新录制。');
     const record = {
       course: s.course,
+      session: s.start,
       time,
       markers,
       duration: (stopped - began) / 1000,

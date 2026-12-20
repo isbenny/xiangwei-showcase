@@ -10,7 +10,7 @@ async function courseVideo(i) {
 }
 // All rendering is local. Only the lesson canvas is used as a source, never the roster or chat.
 const Creation = (() => {
-  const trial = 'https://isbenny.github.io/xiangwei-showcase/?v=1.2#learn/0/0';
+  const trial = 'https://isbenny.github.io/xiangwei-showcase/?v=1.3#learn/0/0';
   const palettes = [
     ['#101e43', '#9fe2ff', '#3268df'],
     ['#062e34', '#a2f6ce', '#197c76'],

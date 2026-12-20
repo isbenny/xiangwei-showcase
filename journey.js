@@ -30,7 +30,14 @@ const Journey = (() => {
   }
   function attempt(p, i, kind, choice, labels, correct, reason) {
     const chapter = (kind === 'quiz' ? Mentor.shifts : Mentor.drillChapters)[i][choice];
-    log(p, i, kind, { ok: choice === correct, value: labels[choice], chapter, reason });
+    const plan = kind === 'drill' && Study.pendingPlan(read(p, i).events);
+    log(p, i, kind, {
+      ok: choice === correct,
+      value: labels[choice],
+      chapter,
+      reason,
+      ...(plan ? { task: plan.id } : {}),
+    });
   }
   const time = (t) =>
     String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0');
@@ -44,7 +51,10 @@ const Journey = (() => {
       hour12: false,
     });
   const labels = {
-    notes: '领取笔记',
+    notes: '保存课堂笔记',
+    plan: '收到复习任务',
+    pin: '课堂标记',
+    resolved: '解决疑问',
     quiz: '随堂测验',
     drill: '课后练习',
     question: '知识点提问',
@@ -63,7 +73,10 @@ const Journey = (() => {
   function panel(p, i, work) {
     const state = read(p, i),
       tests = state.events.filter((e) => e.kind === 'drill' || e.kind === 'quiz');
-    const [title, why, j] = Mentor.recommend(i, state.events, work);
+    const plan = Study.pendingPlan(state.events);
+    const [title, why, j] = plan
+      ? ['完成老师布置的复练', plan.value, plan.chapter]
+      : Mentor.recommend(i, state.events, work);
     const lines = state.events
       .slice(0, 8)
       .map(
@@ -71,7 +84,7 @@ const Journey = (() => {
           `<li><time>${stamp(e.at)}</time><div><b>${labels[e.kind]}</b>　${esc(describe(e))}</div></li>`,
       )
       .join('');
-    return `<div class="tools"><a href="#notes/${i}">领取课后笔记 →</a>${state.events.some((e) => e.record) ? '<button id="myNote">下载已存笔记</button>' : ''}</div><div class="journeyLayout"><section class="nextStep"><small>下一步　 /　 ${courses[i].title}</small><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="tools"><a class="btn" href="#learn/${i}/${j}">回看 ${time(Mentor.chapters[j])}　↗</a><a href="#learn/${i}/practice">再练一道 →</a></div></section>
+    return `<div class="tools"><a href="#notes/${i}">打开课堂笔记 →</a>${state.events.some((e) => e.record) ? '<button id="myNote">下载已存笔记</button>' : ''}</div><div class="journeyLayout"><section class="nextStep"><small>下一步　 /　 ${courses[i].title}</small><h2>${esc(title)}</h2><p>${esc(why)}</p><div class="tools"><a class="btn" href="#learn/${i}/${j}">回看 ${time(Mentor.chapters[j])}　↗</a><a href="${plan ? '#notes/' + i : '#learn/' + i + '/practice'}">${plan ? '开始复练' : '再练一道'} →</a></div></section>
  <section class="history"><div class="line"><h2>学习足迹</h2><small>最近 ${Math.min(state.events.length, 8)} 条 · 北京时间</small></div><ol>${lines || '<li>完成一次练习后，这里会记录你的选择和订正。</li>'}</ol></section></div>
  <section class="surface"><div class="line"><h2>本课记录</h2><button id="journeyCSV">导出学习记录</button></div><div class="journeyStats"><div>微课观看覆盖<strong>${Mentor.pct(state.videos.sample)}%</strong></div><div>答题记录<strong>${tests.length} 次</strong></div><div>最近一次作答<strong>${!tests.length ? '未作答' : tests[0].ok ? '正确' : '待订正'}</strong></div><div>作业进度<strong>${work?.status || '未提交'}</strong></div></div><small>观看覆盖按实际播放区间去重，拖动跳过的部分不计入，播放结束且覆盖至少 95% 才记为看完。每门课保留最近 100 条事件。</small></section>`;
   }
@@ -148,6 +161,14 @@ const Journey = (() => {
       if (play) v.play().catch(() => note('已定位，请点击播放。'));
       v.scrollIntoView({ block: 'center' });
     }
+    Study.capture($('recordDoubt'), p, i, () => ({
+      source: source === 'sample' ? 'sample' : 'replay',
+      session: source === 'sample' ? 0 : Number(source.slice(6)),
+      pos: v.currentTime,
+      chapter:
+        source === 'sample' ? Mentor.chapters.findLastIndex((sec) => sec <= v.currentTime) : null,
+      label: '回放疑问',
+    }));
     $('resume').onclick = () => {
       v.currentTime = tracked().last || 0;
       v.play().catch(() => note('请点击播放器继续。'));
@@ -173,7 +194,11 @@ const Journey = (() => {
         }),
     );
     function advice() {
-      const [title, why, j] = Mentor.recommend(i, read(p, i).events, work);
+      const events = read(p, i).events,
+        plan = Study.pendingPlan(events);
+      const [title, why, j] = plan
+        ? ['老师布置了复练', plan.value, plan.chapter]
+        : Mentor.recommend(i, events, work);
       $('follow').innerHTML =
         `<small>根据本课记录推荐</small><h3>${esc(title)}</h3><p>${esc(why)}</p><div class="tools"><button id="seekPoint">回看 ${time(Mentor.chapters[j])}</button><button id="openPractice">换题练习</button><a href="#growth/${i}">学习记录 →</a></div>`;
       $('seekPoint').onclick = () => seek(j);
@@ -199,8 +224,17 @@ const Journey = (() => {
       requestAnimationFrame(() => {
         if (root.isConnected) practice();
       });
-    if (/^[0-2]$/.test(deep))
-      v.addEventListener('loadedmetadata', () => seek(+deep, false), { once: true });
+    if (/^[0-2]$/.test(deep)) {
+      if (v.readyState >= 1) seek(+deep, false);
+      else
+        v.addEventListener(
+          'loadedmetadata',
+          () => {
+            if (!closed) seek(+deep, false);
+          },
+          { once: true },
+        );
+    }
     return {
       advice,
       coverage: () => Mentor.pct(tracked()),
@@ -220,5 +254,5 @@ const Journey = (() => {
       },
     };
   }
-  return { read, log, attempt, mount, panel, bindReport, time };
+  return { key, read, edit, log, attempt, mount, panel, bindReport, time };
 })();

@@ -4,7 +4,8 @@
   "scripts": {
     "ui": "tailwindcss -i ui/tokens.css -o ui/compiled.css --minify && node ui/bundle.mjs",
     "test": "node --test *.test.js",
-    "offline": "node build.mjs"
+    "offline": "node build.mjs",
+    "classroom": "node build.mjs && node classroom-local.mjs"
   },
   "dependencies": {
     "@remixicon/react": "4.9.0",

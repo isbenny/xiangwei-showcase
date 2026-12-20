@@ -90,8 +90,10 @@ const Academy = (() => {
       ['education', '课程中心'],
       ['live', '直播教室'],
       ['learn', '录播学习'],
-      ['notes', '课后笔记'],
+      ['notes', '课堂笔记'],
       ['growth', '学习记录'],
+      ['care', '学情跟进'],
+      ['pilot', '试点方案'],
       ['clips', '课堂创作室'],
       ['review', '作业批改'],
       ['people', '学员管理'],
@@ -120,13 +122,12 @@ const Academy = (() => {
     const who = db.active,
       i = Number.isInteger(id) && courses[id] ? id : 0;
     const editor = route === 'notes' && location.hash.endsWith('/teacher');
-    const teacher = editor || ['people', 'review', 'clips'].includes(route);
+    const teacher = editor || ['people', 'review', 'clips', 'care', 'pilot'].includes(route);
     app.innerHTML =
       header(route) +
-      `<div class="line subTitle"><h1>${{ education: '在线教育课程中心', learn: '录播与课后作业', growth: '我的学习记录', notes: editor ? 'AI 课后总结' : '课后笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${teacher ? '<span class="badge">教师工作区 · 模拟身份</span>' : select()}</div>`;
+      `<div class="line subTitle"><h1>${{ education: '课程中心', pilot: '试点方案', learn: '录播与课后作业', care: '学情跟进', growth: '我的学习记录', notes: editor ? '课堂笔记 · 教师工作区' : '课堂笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${route === 'pilot' ? '<a href="#education">← 课程中心</a>' : teacher ? '<span class="badge">教师工作区 · 模拟身份</span>' : route === 'education' ? '<div class="tools pilotEntry"><a href="#pilot">定制试点方案 ↗</a>' + select() + '</div>' : select()}</div>`;
     if (route === 'education') {
-      app.innerHTML += `<p class="subtitle">湖南向唯科技有限公司　/　选择学员身份，体验免费公开课和会员课程。</p>
- <div class="aiLaunch"><a href="#learn/0"><b>随课答疑</b><span>提问后定位到讲解原片</span><i>↗</i></a><a href="#notes/0/teacher"><b>AI 课后总结</b><span>审阅笔记，发放给本课学员</span><i>↗</i></a><a href="#growth/0"><b>学习记录</b><span>错题、订正和下一步建议</span><i>↗</i></a><a href="#clips/0"><b>课堂创作室</b><span>剪视频，生成小红书套图</span><i>↗</i></a></div>
+      app.innerHTML += `${Care.welcome(db)}
  <div class="eduGrid">${courses.map((c, j) => `<section class="courseCard"><div class="cover cover${j}">${courseArt(j)}<small>${titles[j]}</small><strong>${c.topic}</strong><span>${['BUSINESS ANALYTICS', 'CUSTOMER CARE', 'MATHEMATICS'][j]}</span></div><div class="cardBody"><h3>${c.title}</h3><p>${allowed(j) ? '已开放学习' : '会员可参加直播、回看和交作业'}　·　${db.work[key(j)]?.status || '未交作业'}</p><div class="tools"><a class="btn" href="#live/${j}">进入直播</a><a class="button" href="#learn/${j}">录播与作业 →</a></div></div></section>`).join('')}</div>
  <section class="surface eduGuide"><div><h2>教学管理</h2><p>查看到课情况，核对作业要点，让老师决定评分和反馈。</p></div><div class="tools"><a href="#review">作业批改 →</a><a href="#people">学员管理 →</a></div></section>`;
     } else if (route === 'people') {
@@ -157,12 +158,23 @@ const Academy = (() => {
             renderRoute();
           }),
       );
+    } else if (route === 'pilot') {
+      Pilot.mount();
+    } else if (route === 'care') {
+      app.innerHTML += `<div class="line level">${coursePicker(i)}<a href="#people">学员管理 →</a></div>`;
+      closeRecap = Care.mount(i, db, (person) => {
+        load();
+        if (!allowed(i, person)) return note('请先开通演示会员。');
+        db.active = person;
+        save();
+        location.hash = 'notes/' + i;
+      });
     } else if (route === 'clips') {
       return Creation.mount(i);
     } else if (route === 'notes') {
       app.innerHTML += `<div class="line level">${coursePicker(i)}<span class="badge">${titles[i]}</span></div>`;
       if (!editor && !allowed(i)) app.innerHTML += gate(i);
-      else closeRecap = Recap.mount(i, who, editor, db.work[key(i)]);
+      else closeRecap = Notebook.mount(i, who, editor, db.work[key(i)]);
     } else if (route === 'growth') {
       app.innerHTML += `<div class="line level">${coursePicker(i)}<span class="badge">${titles[i]}</span></div>`;
       if (!allowed(i)) app.innerHTML += gate(i);
@@ -188,7 +200,7 @@ const Academy = (() => {
  <select id="clip" aria-label="录播来源"><option>示范微课 · 21 秒</option></select>
  <video id="playback" src="${window.offlineClips?.[i] || 'lesson' + i + '.mp4'}" aria-label="录播播放器" playsinline controls preload="metadata"></video>
  <div class="line"><small id="covered">已看 0%</small><button id="resume" hidden>继续</button><small>无音轨</small><button id="rate">倍速 1×</button></div>
- <div id="coach"></div><div class="tools"><a class="button" href="#notes/${i}">领取课后笔记 →</a></div><details><summary>本课知识点</summary><p>${courses[i].formula}。${courses[i].explain}</p></details>
+ <div class="tools pinLine"><button id="recordDoubt">这里没听懂</button><a href="#notes/${i}/marks">我的标记 →</a><a href="#notes/${i}">课堂笔记 →</a></div><div id="coach"></div><details><summary>本课知识点</summary><p>${courses[i].formula}。${courses[i].explain}</p></details>
  <details id="drill"><summary>换一道题练习</summary><p>${drill[0]}</p><div class="tools">${drill[1].map((opt, j) => `<button data-drill="${j}">${opt}</button>`).join('')}</div><p id="explainDrill" role="status"></p></details>
  <button id="tutor">生成 AI 陪练指令 ↗</button></section>
  <section class="surface"><div id="follow"></div><div class="line"><h2>课后作业</h2><span class="badge">${w?.status || '待提交'}</span></div><p class="tip">${esc(db.tasks[i] || q[0])}</p>
@@ -242,7 +254,11 @@ const Academy = (() => {
           $('watchState').textContent = done ? '已看完' : '播放结束 · 仍有未看片段';
         };
         readClips(i).then((list) => {
-          if (!alive || !list.length) return;
+          if (!alive) return;
+          const target = location.hash.split('/')[2];
+          const mark =
+            target?.startsWith('pin-') &&
+            Journey.read(who, i).marks?.find((x) => x.id === target.slice(4));
           const picker = $('clip');
           list.forEach((rec) =>
             picker.add(
@@ -264,7 +280,24 @@ const Academy = (() => {
               : sample;
             video.playbackRate = speed;
           };
-          if (!location.hash.split('/')[2] && video.paused && !video.currentTime) {
+          if (mark) {
+            const dest = Study.playback(mark, list);
+            if (!dest) {
+              note('这一刻没有对应的录制，当前提供示范微课。');
+              return;
+            }
+            if (dest.index) {
+              picker.selectedIndex = dest.index;
+              picker.onchange();
+            }
+            const locate = () => {
+              if (!alive) return;
+              video.currentTime = dest.time;
+              note('已定位到标记 ' + Journey.time(dest.time));
+            };
+            if (video.readyState >= 1) locate();
+            else video.addEventListener('loadedmetadata', locate, { once: true });
+          } else if (!location.hash.split('/')[2] && video.paused && !video.currentTime) {
             picker.selectedIndex = 1;
             picker.onchange();
           }
