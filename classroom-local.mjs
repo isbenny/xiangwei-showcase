@@ -182,7 +182,7 @@ export function createClassroom(port = 17924) {
     };
     if (req.headers.host !== host) return send(403);
     if (req.method === 'GET' && req.url === '/status')
-      return send(200, { service: 'xiangwei-classroom-1.4' });
+      return send(200, { service: 'xiangwei-classroom-1.5' });
     if (req.method === 'GET' && req.url === '/') return send(200, html, 'text/html');
     if (req.method !== 'POST' || req.url !== '/note') return send(404);
     if (

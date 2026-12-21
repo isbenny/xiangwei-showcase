@@ -109,7 +109,7 @@ const Journey = (() => {
         ]),
       );
   }
-  function mount(p, i, work) {
+  function mount(p, i, work, makeupSent) {
     const v = $('playback'),
       picker = $('clip'),
       root = $('coach'),
@@ -133,6 +133,13 @@ const Journey = (() => {
         v.played.start(j),
         v.played.end(j),
       ]);
+      if (
+        makeupSent &&
+        source === 'sample' &&
+        SchoolFlow.credit(i, p, makeupSent, list, duration)
+      ) {
+        if ($('makeupTip')) $('makeupTip').textContent = '已完成补课 · 平台已记录本次观看。';
+      }
       edit(p, i, (s) => {
         const old = s.videos[source];
         s.videos[source] = {

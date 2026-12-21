@@ -185,7 +185,7 @@ const Notebook = (() => {
  <form id="nbAsk"><input aria-label="向笔记提问" maxlength="120" placeholder="问讲义里的内容…" required><button class="btn">提问</button></form>
  <div id="nbAnswer" aria-live="polite"></div></section>
  <section class="nbCard" id="nbQuiz"></section>
- <div class="nbLinks"><a href="#growth/${i}">学习记录 ↗</a><a href="#notes/${i}/teacher">教师备课 ↗</a></div>
+ <div class="nbLinks"><a href="#growth/${i}">学习记录 ↗</a><a href="#student/${i}">我的课堂 ↗</a></div>
  </aside>`;
     const feedback = (msg) => ($('nbState').textContent = msg);
     bindTools(p, i, full, feedback);

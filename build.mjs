@@ -21,13 +21,15 @@ const html = read('index.html')
     (_, name) => '<script>' + read(name) + '\n</script>',
   )
   .replace(
-    /<link rel="stylesheet" href="(studio|work|teaching)\.css"\s*\/?>/g,
+    /<link rel="stylesheet" href="(studio|work|teaching|campus)\.css"\s*\/?>/g,
     (_, name) => '<style>' + read(name + '.css') + '</style>',
   )
   .replaceAll('portrait.webp', data('portrait.webp', 'image/webp'))
   .replaceAll('mark.svg', data('mark.svg', 'image/svg+xml'));
 if (
   html.includes('<script src') ||
+  html.includes('<link rel="stylesheet"') ||
+  !html.includes('const Campus =') ||
   !html.includes('window.offlineClips=[') ||
   !html.includes('function renderRoute')
 )

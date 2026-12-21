@@ -45,21 +45,26 @@ import {
 } from '@remixicon/react';
 const groups = [
   [
-    '教学工作区',
-    ['education', '课堂体验', RiPlayCircleLine],
-    ['courses', '教学工作台', RiGraduationCapLine],
+    '平台端',
+    ['platform', '教务总览', RiDashboardLine],
+    ['people', '学员与会员', RiGroupLine],
+    ['pilot', '试点方案', RiListCheck3],
+  ],
+  [
+    '教师端',
+    ['teacher', '授课工作台', RiGraduationCapLine],
     ['live', '直播教室', RiVideoLine],
+    ['editorNotes', '讲义与发放', RiBookOpenLine],
+    ['review', '作业批改', RiFileList3Line],
+    ['care', '学情跟进', RiCheckDoubleLine],
+    ['clips', '课堂创作室', RiSlideshow3Line],
+  ],
+  [
+    '学生端',
+    ['student', '我的课堂', RiGraduationCapLine],
     ['learn', '录播与作业', RiPlayCircleLine],
     ['notes', '课堂笔记', RiBookOpenLine],
     ['growth', '学习记录', RiBarChartLine],
-  ],
-  [
-    '教学管理',
-    ['care', '学情跟进', RiCheckDoubleLine],
-    ['review', '作业批改', RiFileList3Line],
-    ['people', '学员管理', RiGroupLine],
-    ['clips', '课堂创作室', RiSlideshow3Line],
-    ['pilot', '试点方案', RiListCheck3],
   ],
   [
     '招生与教务',
@@ -118,7 +123,7 @@ function Search({ close, projects }) {
           <input
             className="min-w-0 grow text-body-medium outline-none"
             aria-label="搜索项目"
-            placeholder="输入课程、库存、工单…"
+            placeholder="输入功能名称…"
             value={query}
             onChange={(e) => set(e.target.value)}
             onKeyDown={(e) => {
@@ -160,14 +165,40 @@ function Shell({ page, projects, counts }) {
     [open, show] = useState(false),
     [search, find] = useState(false);
   const mini = !mobile && slim;
-  const education = ['教学工作区', '教学管理', '招生与教务'].includes(page.title);
+  const desks = [
+    ['platform', '平台端'],
+    ['teacher', '教师端'],
+    ['student', '学生端'],
+  ];
+  const education = desks.some(([, name]) => page.title === name);
   const sections = groups.filter(([name]) =>
-    education
-      ? ['教学工作区', '教学管理', ...(page.title === '招生与教务' ? ['招生与教务'] : [])].includes(
-          name,
-        )
+    education || page.title === '招生与教务'
+      ? name === page.title
       : ['企业运营', '电商分析'].includes(name),
   );
+  const k = Number(location.hash.split('/')[1]);
+  const course = [0, 1, 2].includes(k) ? k : 0;
+  const to = (key: string) =>
+    key === 'editorNotes'
+      ? '#notes/' + course + '/teacher'
+      : [
+            'platform',
+            'teacher',
+            'student',
+            'live',
+            'care',
+            'learn',
+            'notes',
+            'growth',
+            'clips',
+          ].includes(key)
+        ? '#' + key + '/' + course
+        : '#' + key;
+  const localChoices = education
+    ? sections.flatMap(([name, ...rows]) =>
+        rows.map(([key, label]) => ({ text: name + label, link: to(key), label, group: name })),
+      )
+    : projects;
   useEffect(() => {
     function onResize() {
       resize(narrow.matches);
@@ -212,7 +243,7 @@ function Shell({ page, projects, counts }) {
           className="fixed inset-y-0 start-0 z-40 flex flex-col border-e border-border-table bg-background-primary-default px-3"
         >
           <div className="flex h-16 shrink-0 items-center gap-3 px-1.5">
-            <a className="flex items-center gap-3" href="#home">
+            <a className="flex items-center gap-3" href={education ? '#education' : '#home'}>
               <img src="mark.svg" alt={mini ? '向唯科技' : ''} className="size-8" />
               {!mini && (
                 <strong className="text-headline-semibold text-text-primary">
@@ -239,7 +270,8 @@ function Shell({ page, projects, counts }) {
             <RiSearchLine size={16} />
             {!mini && (
               <>
-                搜索项目<kbd className="ms-auto text-caption-1-medium">⌘ K</kbd>
+                {education ? '搜索本端' : '搜索项目'}
+                <kbd className="ms-auto text-caption-1-medium">⌘ K</kbd>
               </>
             )}
           </button>
@@ -253,7 +285,7 @@ function Shell({ page, projects, counts }) {
                   <NavItem
                     key={key}
                     label={label}
-                    href={'#' + key}
+                    href={to(key)}
                     isSelected={page.key === key}
                     collapsed={mini}
                     icon={icon}
@@ -270,6 +302,22 @@ function Shell({ page, projects, counts }) {
             ))}
           </nav>
           <div className="shrink-0 border-t border-border-table py-3 ps-1">
+            {education && (
+              <>
+                <NavItem
+                  label="三端总览"
+                  href="#education"
+                  icon={RiLayoutGridLine}
+                  collapsed={mini}
+                />
+                <NavItem
+                  label="系统架构"
+                  href="#architecture"
+                  icon={RiListCheck3}
+                  collapsed={mini}
+                />
+              </>
+            )}
             <NavItem
               label="返回案例中心"
               href="#projects"
@@ -291,8 +339,46 @@ function Shell({ page, projects, counts }) {
         >
           <Toggle size={20} />
         </button>
-        {!mobile && <span className="text-body-medium text-text-secondary">{page.title}　/</span>}
-        <span className="text-body-medium text-text-primary">{page.label}</span>
+        {education ? (
+          mobile ? (
+            <select
+              aria-label="切换演示端"
+              className="h-9 rounded-lg bg-background-secondary-default px-2 text-body-medium text-text-primary"
+              value={page.title}
+              onChange={(e) => {
+                const target = to(desks.find(([, name]) => name === e.currentTarget.value)[0]);
+                if (page.key === 'live' && document.getElementById('changeRole'))
+                  window.open(target, '_blank', 'noopener');
+                else location.hash = target;
+              }}
+            >
+              {desks.map(([id, name]) => (
+                <option key={id}>{name}</option>
+              ))}
+            </select>
+          ) : (
+            <div className="flex gap-1 rounded-2lg bg-background-secondary-default p-1">
+              {desks.map(([key, name]) => (
+                <a
+                  key={key}
+                  href={to(key)}
+                  aria-current={name === page.title ? 'page' : undefined}
+                  className={
+                    'rounded-lg px-3 py-1.5 text-body-medium ' +
+                    (name === page.title
+                      ? 'bg-background-primary-default text-text-primary shadow-sm'
+                      : 'text-text-secondary hover:bg-background-secondary-hover')
+                  }
+                >
+                  {name}
+                </a>
+              ))}
+            </div>
+          )
+        ) : (
+          !mobile && <span className="text-body-medium text-text-secondary">{page.title}　/</span>
+        )}
+        <span className="truncate text-body-medium text-text-primary">{page.label}</span>
         <span className="ms-auto flex items-center gap-2 text-caption-1-medium text-text-secondary">
           {!mobile && (
             <>
@@ -318,11 +404,16 @@ function Shell({ page, projects, counts }) {
         >
           <RiFullscreenLine size={19} />
         </button>
-        <a className={tool} href="#home" aria-label="案例中心" title="案例中心">
+        <a
+          className={tool}
+          href={education ? '#education' : '#home'}
+          aria-label={education ? '三端总览' : '案例中心'}
+          title={education ? '三端总览' : '案例中心'}
+        >
           <RiLayoutGridLine size={19} />
         </a>
       </div>
-      {search && <Search projects={projects} close={() => find(false)} />}
+      {search && <Search projects={localChoices} close={() => find(false)} />}
     </>
   );
 }
@@ -356,7 +447,8 @@ export function cards(el, items, edu = false) {
   );
 }
 export function mount(route, projects, counts) {
-  if (route === 'education') return () => {};
+  if (route === 'notes' && location.hash.endsWith('/teacher')) route = 'editorNotes';
+  if (['tour', 'education', 'architecture', 'attendee'].includes(route)) return () => {};
   const page = lookup.find((p) => p.key === route);
   if (!page) {
     if (!document.body.classList.contains('portfolio')) return () => {};

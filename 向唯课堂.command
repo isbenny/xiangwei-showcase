@@ -3,7 +3,7 @@ cd -- "${0:A:h}" || exit 1
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 base='http://127.0.0.1:17924'
 ready() {
-  curl --noproxy '*' -fs --max-time 1 "$base/status" | grep -q 'xiangwei-classroom-1.4'
+  curl --noproxy '*' -fs --max-time 1 "$base/status" | grep -q 'xiangwei-classroom-1.5'
 }
 if ready; then
   open "$base/#education"

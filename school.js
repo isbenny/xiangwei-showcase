@@ -97,27 +97,23 @@ const Academy = (() => {
   }
   load();
   const key = (course, person = db.active) => person + '-' + course;
-  const allowed = (i, person = db.active) => i === 0 || !!db.people[person]?.vip;
+  const allowed = (i, person = db.active) => SchoolFlow.access(db.people[person], i);
   const select = () =>
     `<select id="account" aria-label="模拟学员">${db.people.map((p, i) => `<option value="${i}" ${i === db.active ? 'selected' : ''}>${esc(p.name)} · ${p.vip ? '会员' : '普通'}</option>`).join('')}</select>`;
   const gate = (i) =>
-    `<section class="surface lock"><span class="badge">会员专享</span><h2>${courses[i].title}</h2><p>当前体验账号尚未开通会员。使用演示会员体验课程，或进入学员管理调整权限。</p><div class="tools"><button class="btn" id="useVip">切换到演示会员</button><a href="#people">学员管理 →</a></div><small>演示权限仅用于说明业务流程，不发生支付。</small></section>`;
-  const header = (route) =>
-    `<div class="eduBar"><div><a href="#home">← 案例中心</a>　<b>向唯课堂</b></div><div class="eduTabs">${[
-      ['education', '课堂体验'],
-      ['courses', '教学工作台'],
-      ['live', '直播教室'],
-      ['learn', '录播学习'],
-      ['notes', '课堂笔记'],
-      ['growth', '学习记录'],
-      ['care', '学情跟进'],
-      ['pilot', '试点方案'],
-      ['clips', '课堂创作室'],
-      ['review', '作业批改'],
-      ['people', '学员管理'],
-    ]
-      .map(([url, name]) => `<a class="${route === url ? 'on' : ''}" href="#${url}">${name}</a>`)
-      .join('')}</div></div>`;
+    `<section class="surface lock"><span class="badge">会员专享</span><h2>${courses[i].title}</h2><p>当前体验账号尚未开通会员。可切换演示会员体验课程。</p><div class="tools"><button class="btn" id="useVip">切换到演示会员</button><a href="#student">返回我的课堂 →</a></div><small>演示权限仅用于说明业务流程，不发生支付。</small></section>`;
+  const header = () =>
+    `<div class="eduBar"><a href="#education">← 向唯课堂</a><div class="eduTabs"><a href="#platform">平台端</a><a href="#teacher">教师端</a><a href="#student">学生端</a><a href="#architecture">系统架构</a></div></div>`;
+  function roster() {
+    load();
+    return db.people;
+  }
+  function activate(person) {
+    load();
+    if (!db.people[person]) return;
+    db.active = person;
+    save();
+  }
   const coursePicker = (i) =>
     `<select id="lessonPick" aria-label="录播课程">${courses.map((c, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${c.title} · ${titles[k]}</option>`).join('')}</select>`;
   function vipClick(callback) {
@@ -139,19 +135,15 @@ const Academy = (() => {
       alive = true;
     const who = db.active,
       i = Number.isInteger(id) && courses[id] ? id : 0;
-    if (route === 'education') return Tour.mount(who, db.people[who].name);
+    if (route === 'tour') return Tour.mount(who, db.people[who].name);
     const editor = route === 'notes' && location.hash.endsWith('/teacher');
     const teacher = editor || ['people', 'review', 'clips', 'care', 'pilot'].includes(route);
-    app.innerHTML =
-      header(route) +
-      `<div class="line subTitle"><h1>${{ courses: '教学工作台', pilot: '试点方案', learn: '录播与课后作业', care: '学情跟进', growth: '我的学习记录', notes: editor ? '课堂笔记 · 教师工作区' : '课堂笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${route === 'pilot' ? '<a href="#education">← 课堂体验</a>' : teacher ? '<span class="badge">教师工作区 · 模拟身份</span>' : select()}</div>`;
-    if (route === 'courses') {
-      const row = (j) => {
-        const c = courses[j];
-        return `<div class="deskLesson"><div><small>${titles[j]}　·　${c.title}</small><h2>${c.topic}</h2></div><div class="tools"><a class="btn" href="#live/${j}">进入直播</a><a href="#learn/${j}">录播与作业</a><a href="#notes/${j}">课堂笔记</a></div></div>`;
-      };
-      app.innerHTML += `<section class="deskList">${row(0)}${row(2)}<details><summary>其他课程 · 企业培训</summary>${row(1)}</details></section>
-      <div class="deskTools"><h2>课后处理</h2><div><a href="#notes/0/teacher">整理课堂讲义 ↗</a><a href="#care/0">跟进错题 ↗</a><a href="#review">批改作业 ↗</a><a href="#clips/0/xhs">制作课程图文 ↗</a></div></div>`;
+    const desk = ['platform', 'teacher', 'student'].includes(route);
+    app.innerHTML = header(route);
+    if (!desk)
+      app.innerHTML += `<div class="line subTitle"><h1>${{ pilot: '试点方案', learn: '录播与课后作业', care: '学情跟进', growth: '我的学习记录', notes: editor ? '课堂笔记 · 教师工作区' : '课堂笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${route === 'pilot' ? '<a href="#education">← 三端总览</a>' : teacher ? (route === 'people' ? '<a href="#platform">返回教务总览 →</a>' : `<a href="#teacher/${i}">返回授课工作台 →</a>`) : select()}</div>`;
+    if (desk) {
+      closeRecap = Campus.mount(route, i, db, select, gate, activate);
     } else if (route === 'people') {
       app.innerHTML += `<section class="surface"><div class="line"><h2>学员名册</h2><button id="addPerson">＋ 添加演示学员</button></div><p class="tip">仅使用虚构昵称。变更会员身份后，再进入课程可检查观看权限。记录保存在当前浏览器。</p><div class="tableScroll"><table><thead><tr><th>学员</th><th>身份</th><th>签到课程</th><th>看完录播</th><th>已交作业</th><th>操作</th></tr></thead><tbody>${db.people.map((p, n) => `<tr><td>${esc(p.name)}</td><td>${p.vip ? '会员' : '普通'}</td>${['attendance', 'watched', 'work'].map((k) => `<td>${courses.filter((_, c) => db[k][key(c, n)]).length} / 3</td>`).join('')}<td><button data-vip="${n}">${p.vip ? '切换为普通学员' : '开通演示会员'}</button></td></tr>`).join('')}</tbody></table></div></section>`;
       $('addPerson').onclick = () => {
@@ -181,9 +173,18 @@ const Academy = (() => {
           }),
       );
     } else if (route === 'pilot') {
-      Pilot.mount();
+      const v = SchoolFlow.read(i);
+      Pilot.mount(
+        location.hash.endsWith('/session') && v.phase === 'end'
+          ? {
+              i,
+              topic: courses[i].title + ' · ' + SchoolFlow.beijing(v.started).replace('T', ' '),
+              metrics: SchoolFlow.metrics(v, db.people, i),
+            }
+          : null,
+      );
     } else if (route === 'care') {
-      app.innerHTML += `<div class="line level">${coursePicker(i)}<a href="#people">学员管理 →</a></div>`;
+      app.innerHTML += `<div class="line level">${coursePicker(i)}<a href="#review/${i}">批改作业 →</a></div>`;
       closeRecap = Care.mount(i, db, (person) => {
         load();
         if (!allowed(i, person)) return note('请先开通演示会员。');
@@ -228,9 +229,17 @@ const Academy = (() => {
  <section class="surface"><div id="follow"></div><div class="line"><h2>课后作业</h2><span class="badge">${w?.status || '待提交'}</span></div><p class="tip">${esc(db.tasks[i] || q[0])}</p>
  ${w ? `<p>第 ${w.round} 次提交</p>${w.feedback ? `<div class="response"><b>${w.status === '已批改' ? w.grade + ' 分' : '请修改后再交'}</b><p>${esc(w.feedback)}</p></div>` : ''}` : ''}
  <textarea id="answer" rows="5" maxlength="1200" aria-label="作业答案" placeholder="写出你的解题过程" ${locked ? 'readonly' : ''}>${esc(w?.answer || '')}</textarea>
- <div class="tools">${!locked ? '<button class="btn" id="submitWork">提交作业</button><button id="exampleAnswer">填入演示答案</button>' : ''}<a href="#review">老师批改 →</a></div>
+ <div class="tools">${!locked ? '<button class="btn" id="submitWork">提交作业</button><button id="exampleAnswer">填入演示答案</button>' : ''}<a href="#student/${i}">返回我的课堂 →</a></div>
  <p class="footnote">作业与昵称保存在本浏览器，请用虚构内容演示。</p></section></div>`;
-        tracker = Journey.mount(who, i, w);
+        const makeup = SchoolFlow.task(i, who);
+        if (makeup) {
+          const tip = document.createElement('p');
+          tip.id = 'makeupTip';
+          tip.className = 'campInfo';
+          tip.textContent = '补课任务 · 请观看示范微课，覆盖 95% 后自动完成。';
+          $('playback').before(tip);
+        }
+        tracker = Journey.mount(who, i, w, makeup?.sent);
         let choice = null;
         app.querySelectorAll('[data-drill]').forEach(
           (b) =>
@@ -348,10 +357,13 @@ const Academy = (() => {
         }
       }
     } else {
-      const ids = Object.keys(db.work).sort(
-        (a, b) => Number(db.work[b].status === '待批改') - Number(db.work[a].status === '待批改'),
-      );
-      app.innerHTML += `<section class="surface"><div class="line"><h2>作业收件箱</h2><small>待批改 ${ids.filter((k) => db.work[k].status === '待批改').length} 份</small></div>
+      const scoped = Number.isInteger(id) && !!courses[id];
+      const ids = Object.keys(db.work)
+        .filter((k) => !scoped || k.endsWith('-' + i))
+        .sort(
+          (a, b) => Number(db.work[b].status === '待批改') - Number(db.work[a].status === '待批改'),
+        );
+      app.innerHTML += `<section class="surface"><div class="line"><h2>${scoped ? courses[i].title + ' · ' : ''}作业收件箱</h2>${scoped ? '<a href="#review">查看全部课程 →</a>' : ''}<small>待批改 ${ids.filter((k) => db.work[k].status === '待批改').length} 份</small></div>
  ${
    ids.length
      ? ids
@@ -361,9 +373,9 @@ const Academy = (() => {
            return `<div class="workline"><div><b>${esc(db.people[p].name)}　/　${courses[n].title}</b><p>${esc(w.answer.slice(0, 90))}</p></div><div class="tools"><span class="badge">${w.status}</span><button data-grade="${k}">${w.status === '待批改' ? '开始批改' : '查看反馈'}</button></div></div>`;
          })
          .join('')
-     : '<p class="tip">尚无作业。可先在录播学习页提交一份答案。</p>'
+     : '<p class="tip">尚无作业。学生在录播页提交后，答案会出现在这里。</p>'
  }
- <a href="#learn/0">去录播学习页 →</a></section>`;
+ <a href="#teacher/${i}">返回授课工作台 →</a></section>`;
       app
         .querySelectorAll('[data-grade]')
         .forEach((b) => (b.onclick = () => grade(b.dataset.grade)));
@@ -454,13 +466,6 @@ const Academy = (() => {
     $('returnWork').onclick = () => review(true);
     $('confirmWork').onclick = () => review(false);
   }
-  function authorize(i) {
-    load();
-    if (allowed(i)) return true;
-    app.innerHTML = header('live') + gate(i);
-    vipClick(renderRoute);
-    return false;
-  }
   function attend(i, p) {
     load();
     db.attendance[key(i, p)] = true;
@@ -480,7 +485,8 @@ const Academy = (() => {
     carryOver,
     overview,
     view,
-    authorize,
+    roster,
+    activate,
     attend,
     titles,
     header,

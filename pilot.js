@@ -5,8 +5,8 @@ const Pilot = (() => {
       name: '发现没跟上的学员',
       title: '一次答错之后，谁负责跟进？',
       sample: '从错题安排复练',
-      route: 'education',
-      flow: '学员答错 → 教务核对错因 → 老师指定讲解片段 → 学员换题复练 → 教务核对结果',
+      route: 'tour',
+      flow: '学员答错 → 教师核对错因 → 指定讲解片段 → 学员换题复练 → 教师核对结果',
       test: '用两名测试学员答同一道题。只给答错的人安排复练。另一人收不到任务，首次错答、重试和最终结果都能追溯。',
       metric:
         '统计已布置人数、完成复练人数、复练答对人数。对照同一知识点的两道题，单次答对不代表掌握。',
@@ -55,6 +55,21 @@ const Pilot = (() => {
       asset: '一段获准对外展示的课程、品牌规范、试听入口与素材授权说明',
       lead: '运营和教研负责人',
       proof: '内置微课可导出无声短片和图文包。示范图文来自预设讲义，未自动发帖。',
+    },
+    {
+      name: '核对排课、到课与补课',
+      title: '课表发布后，缺席学生有人跟进吗？',
+      sample: '打开教务总览',
+      route: 'platform',
+      flow: '教务发布课表 → 老师开课 → 学生签到 → 教务指派补课 → 学生回看 → 平台核对',
+      test: '用两名测试学生参加同一课次。一人签到，一人缺席。只给缺席者安排补课，跳到片尾不能算完成。补课后保留直播缺席，名单与导出结果一致。',
+      metric:
+        '分别核对应到、签到、已安排补课、已完成补课的人数。记录教务整理名单和逐一跟进的时间。覆盖率只反映播放，不代表学会。',
+      unit: '核对一节课的到课与补课',
+      asset: '一份脱敏课表、演示名单和机构的补课完成规则',
+      lead: '教务负责人和授课老师',
+      proof:
+        '单席位模拟签到。补课使用示范微课，覆盖 95% 计为完成。跨设备同步、账号隔离、云回放与外部通知待接入。',
     },
   ];
   const contexts = [
@@ -107,7 +122,10 @@ const Pilot = (() => {
       ['待确认', '正式环境、授权与数据留存、系统接口、并发与验收目标、排期和费用。'],
     ];
   }
-  function mount() {
+  function attendanceLine(metrics) {
+    return `本节应到 ${metrics.rows.length} 人，直播签到 ${metrics.arrived} 人，未到 ${metrics.rows.length - metrics.arrived} 人。已安排补课 ${metrics.waiting + metrics.recovered} 人，已完成 ${metrics.recovered} 人。仅为本机演示，不代表教学效果。`;
+  }
+  function mount(evidence) {
     const options = (items, selected) =>
       items
         .map((x, k) => `<option value="${k}" ${k === selected ? 'selected' : ''}>${x}</option>`)
@@ -119,7 +137,7 @@ const Pilot = (() => {
  <p>选一件最费力的事，和教研负责人一起定下怎么验收。</p>
  <label>最想解决的问题<select id="pilotAim">${options(
    aims.map((x) => x.name),
-   0,
+   aims.length - 1,
  )}</select></label>
  <label>现有教学方式<select id="pilotContext">${options(
    contexts.map((x) => x[0]),
@@ -132,10 +150,10 @@ const Pilot = (() => {
  <fieldset><legend>实测对照 · 可选</legend><p id="pilotUnit"></p><div><label>原流程 / 分钟<input id="pilotBefore" inputmode="decimal" type="number" min="0" max="100000" step="0.01" placeholder="待测"></label><label>试点 / 分钟<input id="pilotAfter" inputmode="decimal" type="number" min="0" max="100000" step="0.01" placeholder="待测"></label></div></fieldset>
  <a id="tryPilot"></a><small>只在本页计算。离开前请保存方案。</small></section>
  <section class="nbCard pilotResult"><article id="pilotPaper"></article>
- <div class="tools"><button class="btn" id="printPilot">打印 / 存为 PDF</button><button id="savePilot">下载方案</button><a href="#education">返回课堂体验 →</a></div></section>`;
+ <div class="tools"><button class="btn" id="printPilot">打印 / 存为 PDF</button><button id="savePilot">下载方案</button><a href="#education">返回三端总览 →</a></div></section>`;
     let text = '';
     const samples = new Map();
-    let lastAim = 0;
+    let lastAim = aims.length - 1;
     const draw = () => {
       const aim = +$('pilotAim').value,
         goal = aims[aim];
@@ -153,8 +171,11 @@ const Pilot = (() => {
         before: a.value,
         after: b.value,
       });
+      const useSession = evidence && aim === aims.length - 1;
+      if (useSession)
+        rows.splice(1, 0, ['演示记录', evidence.topic + '　' + attendanceLine(evidence.metrics)]);
       $('pilotUnit').textContent = goal.unit + '，包含人工核对时间。';
-      $('tryPilot').href = '#' + goal.route;
+      $('tryPilot').href = '#' + goal.route + (useSession ? '/' + evidence.i : '');
       $('tryPilot').textContent = goal.sample + ' →';
       const brand = '湖南向唯科技有限公司',
         subtitle = '向唯课堂　/　试点讨论稿';
@@ -178,6 +199,6 @@ const Pilot = (() => {
     };
     draw();
   }
-  return { mount, delta, plan };
+  return { mount, delta, plan, attendanceLine };
 })();
 if (typeof module !== 'undefined') module.exports = Pilot;

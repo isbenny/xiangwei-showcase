@@ -1,0 +1,930 @@
+/* Shared visual hierarchy for the product overview and the three portals */
+body.campus {
+  background: #f6f8fc;
+  color: #162844;
+  --blue: #2258cf;
+}
+.campus > header,
+.campus > footer,
+.attendee > header,
+.attendee > footer {
+  display: none;
+}
+.campus main.wrap {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.campBar,
+.campBrand,
+.campBar nav,
+.campEnd,
+.campTitle,
+.campRow,
+.roleText > div,
+.roleText h2,
+.classLine,
+.classInfo p,
+.campTask,
+.archLegend,
+.archTrace,
+.archBand a,
+.campAction,
+.campSwitch,
+.archTabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.campBar {
+  background: white;
+  min-height: 72px;
+  border-bottom: 1px solid #dce4f0;
+  padding: 0 max(4%, calc((100vw - 1140px) / 2));
+}
+.campBrand {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  gap: 10px;
+}
+.campBar nav {
+  gap: 36px;
+  height: 72px;
+}
+.campBar nav a,
+.campBar > a:last-child {
+  color: #51627d;
+  font-size: 14px;
+}
+.campBar nav a[aria-current],
+.campBar nav a:hover {
+  border-color: #2558ce;
+  color: #1a4dc7;
+  font-weight: 600;
+}
+.campBar > a:last-child {
+  font-size: 13px;
+}
+.campWrap {
+  width: min(1140px, 92%);
+  margin: clamp(30px, 5.2vh, 60px) auto 0;
+}
+.campTitle {
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.campWrap .campTitle h1,
+.campDesk .campTitle h1 {
+  line-height: 1.3;
+  font-size: clamp(25px, 2.45vw, 34px);
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.campTitle p,
+.campDesk .campTitle p {
+  margin-top: 9px;
+  font-size: 15px;
+  color: #5a6d85;
+}
+.campAction {
+  display: inline-flex;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 12px 18px;
+  background: #2357d8;
+  color: white;
+  border-radius: 9px;
+  white-space: nowrap;
+  box-shadow: 0 2px 3px #112b5512;
+  transition: 0.16s;
+}
+.campAction:hover {
+  background: #163faf;
+}
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.roleCard,
+.pathLine,
+.archBoard,
+.campBlock,
+.campStats,
+.campHistory {
+  background: white;
+  border: 1px solid #dfe5ed;
+  border-radius: 16px;
+  box-shadow: 0 3px 8px #233e6705;
+}
+.tone0 {
+  --tone: #2558ca;
+  --tint: #edf4ff;
+  --fog: #dce9ff;
+}
+.tone1 {
+  --tone: #0a736b;
+  --tint: #ebf7f6;
+  --fog: #d3efeb;
+}
+.tone2 {
+  --tone: #6543bd;
+  --tint: #f4f0ff;
+  --fog: #e9e0fc;
+}
+.roleCard {
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.roleCard:hover,
+.roleCard:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px #22395c0d;
+  border-color: var(--tone);
+}
+.roleArt {
+  background:
+    radial-gradient(circle, var(--fog) 1.15px, transparent 1.3px) center/14px 14px,
+    var(--tint);
+  display: grid;
+  place-items: center;
+  height: clamp(136px, 20.5vh, 184px);
+}
+.roleArt svg {
+  width: 100%;
+  height: 100%;
+  max-height: inherit;
+  filter: drop-shadow(0 5px 5px #15356812);
+}
+.roleArt {
+  grid-template: 100%/100%;
+}
+.roleText {
+  padding: 21px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.roleText h2 {
+  font-size: 21px;
+  gap: 9px;
+}
+.roleText h2 svg {
+  width: 21px;
+  height: 21px;
+  color: var(--tone);
+}
+.roleText small,
+.campEnd {
+  color: #64748b;
+  font-size: 13px;
+}
+.roleText p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #4b607a;
+  margin: 10px 0 17px;
+}
+.roleText strong {
+  font-weight: 600;
+  color: var(--tone);
+  font-size: 14px;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin-top: auto;
+}
+.roleText strong span,
+.campLink span,
+.campAction span {
+  font-size: 18px;
+  line-height: 1;
+}
+.pathLine {
+  margin-top: 22px;
+  padding: 21px 25px 25px;
+}
+.pathLine h2,
+.campBlock h2,
+.archBand h2 {
+  font-size: 17px;
+  font-weight: 620;
+}
+.campRow a,
+.campLink,
+.campEnd a,
+.campInfo a,
+.campBlock a:not(.campTask),
+.campTask strong {
+  font-weight: 550;
+  color: #2055c5;
+  font-size: 14px;
+}
+.pathLine ol {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.pathLine li,
+.pathLine li a {
+  display: flex;
+  align-items: center;
+}
+.pathLine li:not(:last-child) {
+  flex: 1;
+}
+.pathLine li:not(:last-child):after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #d8e2f4;
+  margin: 0 clamp(9px, 2.2vw, 36px);
+}
+.pathLine li a {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 520;
+}
+.pathLine li a:hover {
+  color: #174bd7;
+}
+.pathLine i {
+  font:
+    600 12px/30px ui-monospace,
+    monospace;
+  border-radius: 50%;
+  text-align: center;
+  width: 30px;
+  color: #2155b9;
+  background: #eef4ff;
+}
+.campEnd {
+  margin: 21px 0 0;
+  padding: 0 0 26px;
+}
+.arch .campTitle {
+  margin: 0 0 20px;
+}
+.archTabs,
+.campSwitch {
+  justify-content: flex-start;
+  gap: 5px;
+}
+.archTabs {
+  margin-bottom: 15px;
+}
+body.campus .archTabs button {
+  font-size: 14px;
+  font-weight: 550;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #556b87;
+}
+body.campus .archTabs button[aria-pressed='true'] {
+  background: #e4edff;
+  border-color: #cfdefe;
+  color: #1647c2;
+}
+.archBoard {
+  padding: 0 26px;
+}
+.archLegend {
+  padding: 17px 0;
+  border-bottom: 1px solid #e7ebf2;
+}
+.archLegend b,
+.archTrace b {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.archLegend span,
+.archTrace p {
+  color: #536782;
+  font-size: 13px;
+}
+.archBand {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  margin: 20px 0;
+}
+.archBand > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.archBand > div > div {
+  position: relative;
+  padding: 12px 4px;
+  text-align: center;
+  border: 1px solid #dee6ef;
+  background: #fafbfd;
+  border-radius: 9px;
+}
+.archBand:nth-child(2) > div > div {
+  background: var(--tint);
+  border-color: var(--fog);
+}
+.archBand:not(:nth-child(2)) > div > div:before {
+  content: '';
+  position: absolute;
+  top: -21px;
+  left: calc(50% - 0.5px);
+  height: 20px;
+  width: 1px;
+  background: #adbfd6;
+}
+.archBand a {
+  justify-content: center;
+  gap: 6px;
+  color: var(--tone);
+  font-weight: 600;
+}
+.archBand b {
+  font-weight: 560;
+}
+.archBand small {
+  display: block;
+  margin-top: 3px;
+  color: #526580;
+  font-size: 13px;
+}
+.archTrace {
+  justify-content: flex-start;
+  gap: 18px;
+  border-top: 1px solid #e7ebf2;
+  padding: 16px 0;
+}
+.campDesk {
+  max-width: 1200px;
+  margin: 30px auto;
+}
+.campDesk .campTitle h1 {
+  font-size: 27px;
+}
+.campDesk .campTitle p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.campDesk .campTitle {
+  margin-bottom: 16px;
+}
+.campSwitch {
+  border-bottom: 1px solid #e6ebf2;
+  gap: 28px;
+  overflow-x: auto;
+}
+.campSwitch a {
+  font-size: 14px;
+  font-weight: 540;
+  color: #5e6c7e;
+  padding: 7px 1px 12px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.campSwitch a[aria-current],
+.campSwitch a:hover {
+  color: #2057c8;
+  border-color: currentColor;
+}
+.classLine {
+  padding: 23px 26px;
+  margin: 20px 0;
+  background: linear-gradient(110deg, var(--tint) 45%, #ffffff9c), var(--fog);
+  border: 1px solid var(--fog);
+  border-radius: 15px;
+}
+.classLine .campAction {
+  background: var(--tone);
+}
+.classLine .campAction:hover {
+  filter: brightness(0.92);
+}
+.campTag {
+  display: inline-flex;
+  font-size: 12px;
+  background: #f0f3f7;
+  color: #41536c;
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+.classInfo .campTag {
+  background: #ffffffdf;
+  color: var(--tone);
+}
+.campTag.good {
+  background: #dcf6ef;
+  color: #076655;
+}
+.classInfo h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 9px 0 7px;
+  color: #182c46;
+  font-weight: 620;
+}
+.campDesk .classInfo p {
+  justify-content: flex-start;
+  gap: 7px;
+  color: #475c74;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.campDesk .classInfo p svg {
+  width: 16px;
+  flex: none;
+}
+.campStats,
+.campColumns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.campStats {
+  padding: 19px 24px;
+  margin: 20px 0;
+}
+.campStats > div {
+  padding-left: 12px;
+  border-left: 1px solid #e5eaf0;
+}
+.campStats > div:first-child {
+  border: none;
+  padding: 0;
+}
+.campStats span {
+  font-size: 14px;
+  font-weight: 530;
+  color: #43556e;
+}
+.campStats strong {
+  font-weight: 620;
+  font-size: 28px;
+  display: block;
+  margin: 4px 0;
+  line-height: 1.2;
+}
+.campStats small,
+.campTask small,
+.campDesk .campBlock > p,
+.planForm small,
+.planForm p {
+  font-size: 13px;
+  color: #64738b;
+}
+.campColumns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.campBlock,
+.campHistory {
+  padding: 20px 24px;
+  min-width: 0;
+}
+.campHistory {
+  margin: 16px 0;
+  font-size: 14px;
+}
+.campBlock .tableScroll {
+  margin: 14px 0;
+}
+.campBlock table {
+  min-width: 560px;
+}
+.campBlock td,
+.campBlock th {
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.campBlock td:first-child {
+  overflow-wrap: anywhere;
+  max-width: 200px;
+}
+.campBlock button {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.campBlock td button {
+  border: none;
+  background: #eff5ff;
+  color: #2156c0;
+}
+.campTask {
+  padding: 17px 0;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.campTask + .campTask {
+  border-top: 1px solid #e6eaf0;
+}
+.campTask:last-child {
+  padding-bottom: 3px;
+}
+.campTask b {
+  font-weight: 550;
+  display: block;
+}
+.campTask small {
+  display: block;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.campTask strong {
+  white-space: nowrap;
+}
+.campTask:hover b {
+  color: #244dc3;
+}
+.campDesk .campInfo,
+.academy .campInfo {
+  border: 1px solid #fae3bd;
+  color: #824a12;
+  background: #fff8ec;
+  padding: 14px 18px;
+  margin: 12px 0;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.planForm,
+.planForm label {
+  display: grid;
+  gap: 14px;
+}
+.planForm label {
+  font-size: 14px;
+  gap: 6px;
+}
+.planForm input,
+.planForm select {
+  width: 100%;
+  font-size: 15px;
+}
+.planForm #planError {
+  color: #a91d30;
+}
+.planForm #planError:empty {
+  display: none;
+}
+@media (max-width: 1020px) {
+  .roleGrid {
+    gap: 13px;
+  }
+  .roleText {
+    padding: 18px;
+  }
+  .roleText h2 {
+    font-size: 19px;
+  }
+  .roleText p {
+    font-size: 14px;
+  }
+  .campColumns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .campBar {
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0 5%;
+  }
+  .campBrand {
+    height: 54px;
+    font-size: 17px;
+    gap: 8px;
+  }
+  .campBrand img {
+    width: 27px;
+    height: 27px;
+  }
+  .campBar nav {
+    width: 100%;
+    order: 3;
+    height: 45px;
+    justify-content: flex-start;
+    gap: 26px;
+  }
+  .campBar > a:last-child {
+    font-size: 12px;
+  }
+  .campWrap {
+    width: 91%;
+    margin-top: 25px;
+  }
+  .campTitle {
+    gap: 15px;
+    margin-bottom: 16px;
+  }
+  .campTitle p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .campTitle .campAction {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  .roleGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .roleCard {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    border-radius: 12px;
+  }
+  .roleText {
+    padding: 13px 14px;
+  }
+  .roleText h2 {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .roleText h2 svg {
+    width: 17px;
+    height: 17px;
+  }
+  .roleText small {
+    font-size: 11px;
+  }
+  .roleText p {
+    font-size: 13px;
+    margin: 5px 0 7px;
+    line-height: 1.6;
+  }
+  .roleText strong {
+    font-size: 13px;
+  }
+  .roleText > div {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .roleArt {
+    height: 100%;
+    overflow: hidden;
+  }
+  .roleArt svg {
+    width: 125%;
+    max-width: none;
+  }
+  .campEnd {
+    font-size: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pathLine {
+    padding: 16px 17px;
+    margin-top: 15px;
+  }
+  .pathLine ol {
+    justify-content: space-between;
+    margin: 15px 0 0;
+  }
+  .pathLine li:not(:last-child) {
+    flex: 0 1 auto;
+  }
+  .pathLine li:not(:last-child):after {
+    display: none;
+  }
+  .pathLine li a {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .pathLine h2,
+  .campRow a {
+    font-size: 14px;
+  }
+  .campDesk {
+    margin: 16px 0;
+  }
+  .campDesk .campTitle h1 {
+    font-size: 23px;
+  }
+  .campDesk .campTitle {
+    gap: 10px;
+  }
+  .campDesk .campTitle select {
+    max-width: 50%;
+    font-size: 13px;
+  }
+  .classLine,
+  .archLegend,
+  .archTrace {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .classLine {
+    padding: 17px 16px;
+    margin: 14px 0;
+  }
+  .classInfo h2 {
+    font-size: 19px;
+  }
+  .campDesk .classInfo p {
+    font-size: 13px;
+  }
+  .campAction {
+    padding: 10px 14px;
+  }
+  .campBlock,
+  .campHistory {
+    padding: 16px 14px;
+  }
+  .campStats {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 9px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .campStats > div:nth-child(3) {
+    padding: 0;
+    border: 0;
+  }
+  .campStats strong {
+    font-size: 24px;
+  }
+  .campStats small {
+    font-size: 12px;
+  }
+  .campSwitch {
+    gap: 18px;
+  }
+  .campTask {
+    gap: 7px;
+  }
+  .campColumns {
+    gap: 14px;
+  }
+  .archBoard {
+    padding: 0 12px;
+  }
+  .archLegend,
+  .archTrace {
+    gap: 5px;
+  }
+  .archBand {
+    display: block;
+    margin: 13px 0;
+  }
+  .archBand > div {
+    gap: 5px;
+  }
+  .archBand h2 {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .archBand b,
+  .archBand a {
+    font-size: 13px;
+  }
+  .archBand small {
+    font-size: 11px;
+  }
+  .archBand > div > div {
+    padding: 8px 4px;
+  }
+  .archBand a svg,
+  .archBand > div > div:before {
+    display: none;
+  }
+  .archBand a {
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roleCard {
+    transition: none;
+  }
+  .roleCard:hover {
+    transform: none;
+  }
+}
+@media print {
+  .campus .campBar,
+  .campus .archTabs,
+  .campus .campTitle button,
+  .arch .campEnd a {
+    display: none;
+  }
+  .campWrap.arch {
+    width: 100%;
+    margin: 0;
+  }
+  .archBoard {
+    break-inside: avoid;
+  }
+  .archBand {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+  }
+  .archBand a {
+    color: inherit;
+  }
+  .archLegend,
+  .archTrace {
+    flex-direction: row;
+  }
+}
+
+.trialBridge {
+  padding: 16px 0 0;
+  margin-top: 14px;
+  border-top: 1px solid #e3e9f1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #526782;
+}
+@media (min-width: 761px) {
+  .archBand:not(:nth-child(2)) > div {
+    position: relative;
+  }
+  .archBand:not(:nth-child(2)) > div:before {
+    content: '';
+    position: absolute;
+    left: calc((100% - 32px) / 6);
+    right: calc((100% - 32px) / 6);
+    top: -11px;
+    height: 1px;
+    background: #bdcbdd;
+  }
+}
+@media (max-width: 740px) {
+  #roster .tableScroll {
+    border: 0;
+    overflow: visible;
+  }
+  #roster table,
+  #roster tbody {
+    display: block;
+    min-width: 0;
+    white-space: normal;
+  }
+  #roster thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #roster tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    border-top: 1px solid #e6ebf2;
+    padding: 13px 0;
+    align-items: center;
+  }
+  #roster td {
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+  }
+  #roster td:first-child {
+    grid-column: 1/2;
+    grid-row: 1;
+    font-size: 15px;
+    font-weight: 550;
+  }
+  #roster td:last-child {
+    grid-column: 2/4;
+    grid-row: 1;
+    text-align: right;
+  }
+  #roster td[data-name] {
+    align-self: start;
+  }
+  #roster td[data-name]:before {
+    content: attr(data-name);
+    display: block;
+    color: #566982;
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+  #roster .campTag {
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  #roster td button {
+    font-size: 13px;
+  }
+}
+
+.attendee .campLink {
+  display: inline-block;
+  margin-top: 20px;
+}

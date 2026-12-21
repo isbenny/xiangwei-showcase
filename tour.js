@@ -82,8 +82,8 @@ const Tour = (() => {
       second = Notebook.practice(0);
     const next = (text) =>
       `<button class="tourGo" id="tourNext">${text} <span aria-hidden="true">→</span></button>`;
-    app.innerHTML = `<div class="tourTop"><a href="#home" class="tourBrand"><img width="32" height="32" src="mark.svg" alt="">向唯课堂</a>
- <nav aria-label="向唯课堂"><a href="#education" aria-current="page">课堂体验</a><a href="#courses">教学工作台</a><a href="#pilot">试点方案</a></nav>
+    app.innerHTML = `<div class="tourTop"><a href="#education" class="tourBrand"><img width="32" height="32" src="mark.svg" alt="">向唯课堂</a>
+ <nav aria-label="向唯课堂"><a href="#education">三端总览</a><a href="#tour" aria-current="page">互动示范课</a><a href="#architecture">系统架构</a></nav>
  <a class="tourExit" href="#projects">返回案例中心 ↗</a></div>
  <section class="tourMain"><div class="tourTitle"><div><p>小学数学　/　互动示范课</p><h1>${c.topic}</h1></div><ol id="tourSteps"></ol></div>
  <div class="tourLesson"><div class="gardenBoard" id="garden"></div>

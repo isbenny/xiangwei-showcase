@@ -100,7 +100,7 @@ const all = [
     'education',
     '在线教育直播平台',
     '教育培训',
-    '从一道小学数学题开始，看看老师如何发现误区、给出提示，再检查复练结果。',
+    '体验平台排课、教师授课和学生学习，核对出勤、补课与作业反馈。',
   ],
   XW.systems[0],
   extras[0],
@@ -221,73 +221,55 @@ function renderRoute() {
   cleanup = () => {};
   $('modal').close();
   window.scrollTo(0, 0);
-  const route = location.hash.slice(1).split('/')[0] || 'home';
+  const [, segment] = location.hash.split('/');
+  const raw = location.hash.slice(1).split('/')[0] || 'home';
+  const route =
+    raw === 'courses' ? 'teacher' : raw === 'student' && segment?.includes('-') ? 'attendee' : raw;
+  const workspace = [
+    'platform',
+    'teacher',
+    'student',
+    'learn',
+    'growth',
+    'care',
+    'pilot',
+    'notes',
+    'clips',
+    'review',
+    'people',
+  ];
+  const academy =
+    workspace.includes(route) ||
+    ['live', 'attendee', 'tour', 'education', 'architecture'].includes(route);
   document
-    .querySelectorAll('nav a')
+    .querySelectorAll('header nav a')
     .forEach((a) =>
       a.classList.toggle(
         'active',
         a.hash ===
-          '#' +
-            ([
-              'education',
-              'courses',
-              'learn',
-              'growth',
-              'care',
-              'pilot',
-              'notes',
-              'clips',
-              'review',
-              'people',
-              'live',
-              'student',
-            ].includes(route)
-              ? 'education'
-              : ['agent', 'agents'].includes(route)
-                ? 'agents'
-                : 'home'),
+          '#' + (academy ? 'education' : ['agent', 'agents'].includes(route) ? 'agents' : 'home'),
       ),
     );
   const sys = XW.systems.find((d) => d[0] === route);
   document.body.className = sys
     ? 'workspace ' + sys[0]
-    : [
-          'education',
-          'courses',
-          'learn',
-          'growth',
-          'care',
-          'pilot',
-          'notes',
-          'clips',
-          'review',
-          'people',
-          'student',
-          'live',
-        ].includes(route)
-      ? 'academy ' + route
+    : academy
+      ? 'academy ' +
+        (route === 'tour'
+          ? 'education tour'
+          : route === 'education' || route === 'architecture'
+            ? 'campus ' + route + 'Home'
+            : route)
       : route === 'agent'
         ? 'advisor'
         : 'portfolio';
-  if (
-    [
-      'education',
-      'courses',
-      'learn',
-      'growth',
-      'care',
-      'pilot',
-      'notes',
-      'clips',
-      'review',
-      'people',
-    ].includes(route)
-  )
-    cleanup = Academy.view(route, Number(location.hash.split('/')[1]));
+  if (route === 'education') Campus.home();
+  else if (route === 'architecture') Campus.architecture();
+  else if (workspace.includes(route) || route === 'tour')
+    cleanup = Academy.view(route, Number(segment));
   else if (sys) gridDemo(sys);
   else if (route === 'agent') agentDemo();
-  else if (route === 'live' || route === 'student') cleanup = classroom(route === 'student');
+  else if (route === 'live' || route === 'attendee') cleanup = classroom(route === 'attendee');
   else cleanup = gallery(route === 'agents');
   if (window.XWBoard) {
     const stats = Academy.overview();
@@ -298,7 +280,11 @@ function renderRoute() {
       text: d.slice(1, 4).join(' '),
     }));
     for (const [key, label] of [
-      ['courses', '教学工作台 · 课程管理'],
+      ['platform', '平台端 · 排课和出勤'],
+      ['teacher', '教师端 · 授课与批改'],
+      ['student', '学生端 · 我的课堂'],
+      ['tour', '互动示范课'],
+      ['architecture', '系统架构'],
       ['live/0', '免费直播'],
       ['live/1', '会员直播'],
       ['learn/0', '录播学习与课后作业'],
