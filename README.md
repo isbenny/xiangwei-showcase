@@ -2,40 +2,40 @@
 
 [![湖南向唯科技有限公司 · 进入演示中心](banner.svg)](https://isbenny.github.io/xiangwei-showcase/)
 
-**[打开演示中心](https://isbenny.github.io/xiangwei-showcase/)　 ·　 [向唯课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#education)　 ·　 [演示与需求确认单](MEETING.md)　 ·　 [单文件离线版](https://github.com/isbenny/xiangwei-showcase/releases/latest/download/xiangwei-demo.html)**
+**[打开演示中心](https://isbenny.github.io/xiangwei-showcase/)　 ·　 [向唯课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#education)　 ·　 [演示与需求确认单](MEETING.md)　 ·　 [单文件离线版](https://github.com/isbenny/xiangwei-showcase/releases/latest/download/xiangwei-demo.html)**
 
 17 个可演示场景，包含本站的 10 个交互演示和 7 个已有公开作品入口。全部示例均为虚构数据，场景数量不代表客户或交付项目数量。9 年为开发者软件外包从业经验。
 
-## 向唯课堂 1.7 · 在线教学系统
+## 向唯课堂 1.8 · 在线教学系统
 
-**[看两页试点样例](https://isbenny.github.io/xiangwei-showcase/pilot-example.html)**　·　[按机构需求编辑](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#pilot)　·　[直接评审直播与重连](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#pilot/live)
+**[五种教学场景](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#experience)**　·　[平台业务框架](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#platform)　·　[GEO 招生工作台](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#geo)　·　[下载两节课的图文、短片与账号文案](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.8.0/xiangwei-materials-sample.zip)
 
-每次选一个流程，先和机构核对范围、分工和交付物，再按第二页的三项清单记录结果与依据。支持错题复练、AI 笔记审核、会员回放与作业、招生试听、到课补课和直播重连。演示数据与待验收项分开列示。
+先体验一节课。小班可以作答，一对一可以分步回看，公开课可以选题听讲，录播可以标记进度，企业培训可以练习处理售后工单。播放时查看首帧、掉帧与缓冲，点击「模拟中断」再恢复，核对进度和之前的答案。数据来自当前设备播放示范微课，跨网直播质量与并发待实测。
 
-**[三端演示](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#education)**　·　[系统架构](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#architecture)　·　[架构与验收说明](ARCHITECTURE.md)　·　[Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.7.0/xiangwei-classroom-mac.zip)
+**[三端演示](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#education)**　·　[系统架构](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#architecture)　·　[架构与验收说明](ARCHITECTURE.md)　·　[Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.8.0/xiangwei-classroom-mac.zip)
 
-**[进入向唯课堂体验大厅](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#experience)**　·　[课前检测](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#experience/check)　·　[云端互动课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#experience/cloud)　·　[GEO 招生](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#geo)　·　[公开课问答样例](https://isbenny.github.io/xiangwei-showcase/garden.html)
+**[进入向唯课堂体验大厅](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#experience)**　·　[课前检测](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#experience/check)　·　[云端互动课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#experience/cloud)　·　[GEO 招生](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#geo)　·　[公开课问答样例](https://isbenny.github.io/xiangwei-showcase/garden.html)
 
 - **现场试课**　先播放六秒样片，保存本次首帧、掉帧和缓冲记录。创建课堂后，老师在主窗口开课，学生在同一浏览器的新窗口里输入九位课堂号。查看签到、测验和本机消息往返。
 - **云端互动**　站内可打开第三方课堂体验中心，也可以临时粘贴自己的邀请地址。需要联网，移动端优先独立打开。云端房间和出勤记录与向唯本机课表相互独立。
-- **GEO 招生**　把可公开的讲解和练习整理成课程问答，检查内容缺口，导出带结构化数据的静态网页。可手工核对公开答复的品牌提及和链接。实际收录与引用待验证。
+- **GEO 招生**　选择示范课、内容角度和投放平台，预览并编辑小红书六页笔记、知乎回答与配图、抖音竖屏和 B 站横屏短片。以两个示范账号区分每个平台的渠道文案和试听链接。支持批量下载、成片预览和模拟群发，真实账号发布待接入。原有[公开课问答编辑器](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#geo/faq)单独保留。
 
 一节课结束，哪些学生没来，老师和教务如何知道他们补上了？
 
-1. [平台端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#platform)发布课表，检查学员与会员名单。
-2. [教师端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#teacher)开课、发布测验。保留教师窗口，从「打开学生端」进入课堂并签到作答。结束后点击「查看到课与补课」。
-3. 选中一名缺席学生，安排补课，点击「查看补课任务」。在[学生端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#student)回看并交作业，教师可批改或退回。
-4. 回到平台核对直播出勤和补课进度，选择「用本节结果生成试点方案」。课堂数据仅带入汇总人数。填写验收约定后可点「客户预览」，现场确认后导出独立网页、Markdown 或用浏览器打印为 PDF。
+1. [排课与出勤演示](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#platform/0)发布课表，检查学员与会员名单。
+2. [教师端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#teacher)开课、发布测验。保留教师窗口，从「打开学生端」进入课堂并签到作答。结束后点击「查看到课与补课」。
+3. 选中一名缺席学生，安排补课，点击「查看补课任务」。在[学生端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#student)回看并交作业，教师可批改或退回。
+4. 从课后跟进入口选择制作招生素材。按需勾选平台和账号，核对后生成分发包。点一条「试听」，播放后点「想了解课程」，再回到原标签页模拟群发并查看分发记录。所有演练只用示范课件，不读取学员名单。
 
-时间有限可从[花圃互动示范课](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#tour)开始，比较两类错误和老师给出的不同讲法。三个入口模拟同一浏览器内的角色，跨设备授课与账号鉴权待接入。
+时间有限可从[花圃互动示范课](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#tour)开始，比较两类错误和老师给出的不同讲法。三个入口模拟同一浏览器内的角色，跨设备授课与账号鉴权待接入。
 
 | 谁在用 | 现场可以验证什么 |
 | --- | --- |
-| 学员 | 在直播或[录播](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#learn/0/2)点「这里没听懂」，从[课堂笔记](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#notes/0)回到当时的位置。问「算周长为什么要乘 2？」核对原文，做一道随堂练习。 |
-| 教师与助教 | 在[学情跟进](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#care/0)查看刚才的错答，指定讲解和提示。学员换题练习，再查复练结果。跟进表不展示私人标记。 |
-| 老师 | [导入课堂文字或字幕](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#notes/0/teacher)，逐条核对来源，编辑后发放到本浏览器。学员可下载、打印或[保存到学习记录](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#growth/0)。 |
-| 课程运营 | 在[创作室](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#clips/0)选片段，导出无声竖屏短片。用[图文工坊](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#clips/0/xhs)的 11 种模板生成六页示范课图文与配文。 |
-| 机构负责人 | 在[试点方案](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#pilot)选择目标、现有平台和授课方式，核对一期范围、所需样本与验收步骤。可用同口径工时对照或留空。草稿仅保存在本标签页，关闭前请导出并核对内容。请勿录入个人信息。 |
+| 学员 | 在直播或[录播](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#learn/0/2)点「这里没听懂」，从[课堂笔记](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#notes/0)回到当时的位置。问「算周长为什么要乘 2？」核对原文，做一道随堂练习。 |
+| 教师与助教 | 在[学情跟进](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#care/0)查看刚才的错答，指定讲解和提示。学员换题练习，再查复练结果。跟进表不展示私人标记。 |
+| 老师 | [导入课堂文字或字幕](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#notes/0/teacher)，逐条核对来源，编辑后发放到本浏览器。学员可下载、打印或[保存到学习记录](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#growth/0)。 |
+| 课程运营 | 在[创作室](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#clips/0)选片段，导出无声竖屏短片。用[图文工坊](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#clips/0/xhs)的 11 种模板生成六页示范课图文与配文。 |
+| 机构负责人 | 在[平台业务框架](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#platform)筛选招生运营、教学管理、学习服务和机构治理。框架展示业务范围，侧栏另有可操作的演示。 |
 
 ### 可以在会议室运行的两种模式
 
@@ -76,7 +76,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 - `studio.js` 与 `studio.css` 负责案例目录和独立字符画布，支持减少动态效果。主视觉为本项目生成的匿名人物艺术图，未使用客户照片。动效研究参考 [Motion Prompt](https://showheyohtaki.github.io/motion-prompt/) 的胶片颗粒与字符变换分类。
 - `classroom.js`、`school.js` 和 `stream.js` 负责课堂事件、录播、学习记录和教师复核。
-- `mentor.js`、`journey.js`、`recap.js` 和 `study.js` 负责课堂检索与学习事件。`tour.js` 管理互动课堂。`notebook.js`、`care.js` 与 `pilot.js` 分别提供课堂笔记、教务跟进和试点方案。`creation.js` 在本地重绘选段。`social.js`、`layouts.js` 和 `pack.js` 负责六页图文、模板和压缩包。
+- `mentor.js`、`journey.js`、`recap.js` 和 `study.js` 负责课堂检索与学习事件。`tour.js` 管理互动课堂。`notebook.js`、`care.js` 与 `pilot.js` 分别提供课堂笔记、教务跟进和内部评审资料。`creation.js` 在本地重绘选段。`social.js`、`layouts.js` 和 `pack.js` 负责六页图文、模板和压缩包。 `stage.js` 管理教学场景与播放检测，`matrix.js` 和 `material.js` 负责多平台草稿、素材制作、导出和渠道演练。
 - `operations.js` 提供业务操作视图，`business.js` 计算逐行异常和汇总数。用 `business.test.js` 复现计算边界。
 
 ## BoardUI 工作区

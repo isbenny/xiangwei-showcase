@@ -269,7 +269,10 @@ function renderRoute() {
         : 'portfolio';
   if (route === 'education') Campus.home();
   else if (route === 'experience') cleanup = Experience.view();
-  else if (route === 'geo') Geo.view();
+  else if (route === 'geo') {
+    if (segment === 'faq') Geo.view();
+    else cleanup = Matrix.mount();
+  } else if (route === 'platform' && !segment) Campus.map();
   else if (route === 'architecture') Campus.architecture();
   else if (workspace.includes(route) || route === 'tour')
     cleanup = Academy.view(route, Number(segment));
@@ -286,11 +289,12 @@ function renderRoute() {
       text: d.slice(1, 4).join(' '),
     }));
     for (const [key, label] of [
-      ['platform', '平台端 · 排课和出勤'],
+      ['platform', '平台端 · 业务框架'],
+      ['platform/0', '教务演示 · 排课和出勤'],
       ['teacher', '教师端 · 授课与批改'],
       ['student', '学生端 · 我的课堂'],
       ['experience', '创建课堂 · 入课 · 设备检测 · 向唯云课堂'],
-      ['geo', 'GEO 招生 · 课程问答页'],
+      ['geo', 'GEO 招生 · 小红书 知乎 抖音 B站 多账号分发'],
       ['tour', '互动示范课'],
       ['architecture', '系统架构'],
       ['live/0', '免费直播'],
@@ -300,7 +304,6 @@ function renderRoute() {
       ['clips/0/xhs', '小红书六页图文'],
       ['growth/0', '学习记录'],
       ['care/0', '学情跟进 · 布置复练'],
-      ['pilot', '定制试点方案 · 方案概览和验收记录'],
       ['notes/0/teacher', '教师整理课堂笔记'],
       ['clips/0', '课堂创作室 · 录播剪辑与图文'],
       ['review', '作业批改'],

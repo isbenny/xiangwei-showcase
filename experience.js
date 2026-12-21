@@ -68,47 +68,10 @@ const Experience = (() => {
       `<div class="xpPage ${style}">${homeBack}<section class="xpPanel"><h1>${title}</h1>${html}</section></div>`;
   }
   function lobby() {
-    const icon = Campus.icon;
     const slots = [0, 1, 2]
       .map((i) => SchoolFlow.read(i))
       .filter((v) => v.room && (v.phase === 'ready' || SchoolFlow.online(v)));
-    app.innerHTML =
-      Campus.shell('experience') +
-      `<div class="campWrap xpLobby">
-    <section class="xpHero"><div><div class="xpKicker"><i></i>向唯课堂　/　互动教学</div>
-    <h1>上一节互动课</h1><p>创建课堂，在同一浏览器里体验签到、举手和答题。<br>下课后，回到平台查看出勤和课堂笔记。</p>
-    <div class="tools"><a class="campAction" href="#experience/create">${icon('M12 5v14M5 12h14')} 创建课堂</a><a class="campAction" href="#experience/join">${icon('M14 4h6v16h-6M3 12h12m-5-5 5 5-5 5')} 进入课堂</a></div></div>
-    <a class="xpArt" href="#tour" aria-label="体验花圃互动示范课"><svg viewBox="0 0 420 286" aria-hidden="true"><defs><pattern id="tiles" width="42" height="42" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="40" height="40" rx="3" fill="#67bbec" fill-opacity=".32" stroke="#97e5ff" stroke-opacity=".5"/></pattern></defs>
-    <g transform="matrix(.92 -.37 .85 .48 19 143)"><path fill="#15387a" d="M0 0h252v168H0z" transform="translate(-25 27)"/><path fill="#355dac" d="M0 0h252v168H0z" transform="translate(-13 14)"/><rect width="252" height="168" fill="url(#tiles)"/><path class="xpTrace" d="M0 0H252V168H0Z" stroke="#ffe299" stroke-width="4" fill="none"/><g fill="#fff2cc"><circle r="6"/><circle cx="252" r="6"/><circle cy="168" r="6"/><circle cx="252" cy="168" r="6"/></g></g>
-    <g fill="#d5e8ff" font-size="15"><text x="106" y="88" transform="rotate(-22 106 88)">6 m</text><text x="344" y="89" transform="rotate(30 344 89)">4 m</text></g><text x="206" y="145" text-anchor="middle" font-size="28" font-weight="600" fill="white">24 m²</text></svg><span>花圃里的周长与面积　↗</span></a></section>
-    <div class="xpChoices">
-    ${[
-      [
-        'check',
-        'M3 5h18v13H3zM8 21h8M5 12h4l2-4 3 7 2-3h3',
-        '课前检测',
-        '实测样片播放、摄像头和麦克风',
-      ],
-      [
-        'cloud',
-        'M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8z',
-        '云端互动课堂',
-        '在向唯课堂体验云端建课与连麦',
-      ],
-      [
-        'invite',
-        'M10 14a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-3 3M14 10a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l3-3',
-        '已有课堂链接',
-        '粘贴云端课堂邀请，直接入课',
-      ],
-    ]
-      .map(
-        ([route, path, title, desc]) =>
-          `<a href="#experience/${route}"><b>${icon(path)}${title}</b><p>${desc}</p><span>↗</span></a>`,
-      )
-      .join('')}</div>
-    ${slots.length ? `<section class="xpRecent"><h2>本机课堂</h2>${slots.map((v) => `<a href="#experience/ready/${v.room.id}"><strong>${esc(v.room.title)}</strong><span>${split(v.room.id)}</span><span>${SchoolFlow.state(v)}　→</span></a>`).join('')}</section>` : ''}
-    <div class="campEnd"><span>湖南向唯科技有限公司</span><a class="campLink" href="#geo">把示范课整理成 GEO 招生页 →</a></div></div>`;
+    return Stage.mount(slots);
   }
   function cloudRoom(url = center, inline = false) {
     if (!inline && matchMedia('(max-width: 800px)').matches) {
@@ -188,9 +151,17 @@ const Experience = (() => {
     const v = SchoolFlow.read(i);
     const now = () => SchoolFlow.beijing(Date.now() + 5 * 60000);
     const teacher = esc(v.teacher);
+    const mode = Stage.scene(location.hash.split('/')[3]);
     stage(
       '创建课堂',
       `<form id="createRoom" class="xpForm">
+    <label class="xpFull">授课班型<select id="xpScene">${Stage.scenes
+      .filter((x) => x.id !== 'replay')
+      .map(
+        (x) =>
+          `<option value="${x.id}" ${x === mode ? 'selected' : ''}>${x.name} · ${x.tool}</option>`,
+      )
+      .join('')}</select></label>
     <label class="xpFull">示范课件<select id="xpCourse">${courses.map((c, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${c.title} · ${c.topic}（${k ? '会员' : '免费'}）</option>`).join('')}</select></label>
     <label class="xpFull">课堂名称<input id="xpTitle" required maxlength="40" value="${courses[i].topic}"></label>
     <label>教师昵称<input id="xpTeacher" required maxlength="18" value="${teacher}"></label><label>助教昵称（选填）<input id="xpAide" maxlength="18" placeholder="仅作排课备注"></label>
@@ -200,12 +171,18 @@ const Experience = (() => {
     <div class="tools xpFull"><button class="btn" ${SchoolFlow.online(v) ? 'disabled' : ''}>创建课堂</button><a class="campLink" href="#experience/check" target="_blank" rel="noopener">先检测设备 ↗</a></div></form>`,
       'xpWide',
     );
-    $('xpCourse').onchange = () => (location.hash = 'experience/create/' + $('xpCourse').value);
+    $('xpCourse').onchange = () =>
+      (location.hash = 'experience/create/' + $('xpCourse').value + '/' + $('xpScene').value);
     $('createRoom').onsubmit = (e) => {
       e.preventDefault();
       const id = String(100000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000000));
       const data = {
-        room: { title: $('xpTitle').value.trim(), assistant: $('xpAide').value.trim(), id },
+        room: {
+          scene: $('xpScene').value,
+          title: $('xpTitle').value.trim(),
+          assistant: $('xpAide').value.trim(),
+          id,
+        },
         at: Date.parse($('xpAt').value + ':00+08:00'),
         teacher: $('xpTeacher').value.trim(),
         minutes: +$('xpMinutes').value,
@@ -231,7 +208,7 @@ const Experience = (() => {
       online = SchoolFlow.online(v);
     stage(
       online ? '正在上课' : '课堂已创建',
-      `<div class="xpTicket"><h2>${esc(v.room.title)}</h2><p>${time(v)}</p><p>教师　${esc(v.teacher)}${v.room.assistant ? '　助教　' + esc(v.room.assistant) : ''}</p><div class="line"><strong>${split(id)}</strong><button id="copyCode">复制课堂号</button></div></div>
+      `<div class="xpTicket"><h2>${esc(v.room.title)}</h2><p>${Stage.scene(v.room.scene).name}　·　${time(v)}</p><p>教师　${esc(v.teacher)}${v.room.assistant ? '　助教　' + esc(v.room.assistant) : ''}</p><div class="line"><strong>${split(id)}</strong><button id="copyCode">复制课堂号</button></div></div>
     <p>${single() ? '单窗口模式，开课后切换学员视角。' : '仅限同一浏览器。教师开课后，学生可用课堂号或邀请链接进入。'}</p>
     <div class="tools">${online ? '<a class="btn" href="#experience/join/' + id + '">进入学生端</a>' : '<a class="btn" href="#live/' + i + '/' + id + '">立即进入教室 →</a>'}
     ${single() ? '' : '<button id="copyInvite">复制邀请信息</button>'}<a class="campLink" href="#experience/check/${id}">课前检测</a></div>`,
@@ -301,7 +278,7 @@ const Experience = (() => {
     <div class="line">麦克风<button id="xpMic">检测音量</button></div><meter hidden id="xpLevel" min="0" max="1" aria-label="输入电平"></meter>
     <div class="line">扬声器<button id="xpBeep">播放提示音</button></div>
     <p id="xpPermission" role="status">按需授权，仅在本机预览，不录制。离开此页或切到后台即关闭设备。</p></div></div>
-    <div class="xpBottom"><a class="campAction" href="${ticket ? '#experience/ready/' + ticket.room.id : '#experience/create'}">${ticket ? '返回课堂信息' : '创建课堂'} →</a><a class="campLink" href="#experience/cloud">体验云端课堂</a><a class="campLink" href="#pilot/live">查看直播试点方案</a></div>`,
+    <div class="xpBottom"><a class="campAction" href="${ticket ? '#experience/ready/' + ticket.room.id : '#experience/create'}">${ticket ? '返回课堂信息' : '创建课堂'} →</a><a class="campLink" href="#experience/cloud">体验云端课堂</a><a class="campLink" href="#experience">体验不同班型</a></div>`,
       'xpTest',
     );
     const player = $('sampleVideo'),
@@ -508,7 +485,7 @@ const Experience = (() => {
     if (page === 'join') return join(id);
     if (page === 'create') create(id);
     else if (page === 'ready') ready(id || '');
-    else lobby();
+    else return lobby();
     return noOp;
   }
   return { view, parseCode, split, lookup, invite, copy, providerLink, quality };

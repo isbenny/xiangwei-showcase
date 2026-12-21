@@ -1,0 +1,935 @@
+/* Management map, classroom theatre and distribution workspace */
+.hubPage {
+  max-width: 1240px;
+  margin: 28px auto;
+}
+.hubHead,
+.mxSplit,
+.mapLine,
+.castBar,
+.castTools,
+.mxTabs,
+#mxChips,
+#mxPaging,
+.mxApprove,
+.mxCheck,
+.mxNetworks label,
+#mxUsers label,
+#mxUsers b,
+.castTask button,
+.castMore,
+.castMeter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hubHead,
+.mxSplit,
+.castBar,
+.mapLine {
+  justify-content: space-between;
+}
+.hubHead {
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+}
+.hubHead h1,
+.cast .hubHead h1 {
+  font-size: 27px;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  margin: 0;
+}
+.hubHead p,
+.hubFine,
+.board-view p.hubFine {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #61718a;
+  line-height: 1.65;
+}
+.hubPage .hubFine,
+.cast .hubFine {
+  font-size: 13px;
+  margin: 12px 0;
+}
+.hubHead .tools {
+  gap: 14px;
+}
+.hubPage h2,
+.cast h2 {
+  font-size: 17px;
+  margin: 0;
+  color: #1b304f;
+  letter-spacing: 0;
+}
+.castLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 41px;
+  background: #fff;
+  padding: 8px 15px;
+  color: #1a396d;
+  border-radius: 9px;
+  border: 1px solid #d1dfef;
+  font-size: 14px;
+  font-weight: 550;
+}
+.castLink:hover {
+  border-color: #7497e8;
+}
+.mapLine {
+  background: linear-gradient(110deg, #102c55, #2758a7);
+  color: white;
+  border-radius: 14px 14px 0 0;
+  padding: 23px 28px;
+  flex-wrap: wrap;
+}
+.mapLine span {
+  color: #c6dbfe;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.mapLine strong {
+  display: block;
+  font-size: 21px;
+  margin-top: 5px;
+}
+.mapLine nav,
+.castTabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.mapLine button {
+  background: transparent;
+  border-color: transparent;
+  color: #e4efff;
+  font-size: 14px;
+  padding: 8px 11px;
+}
+.mapLine button:hover:not(:disabled),
+.mapLine button[aria-pressed='true'] {
+  background: white;
+  color: #204c94;
+}
+.mapRows {
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: #fff;
+  border-radius: 0 0 14px 14px;
+}
+.mapRow {
+  display: grid;
+  grid-template-columns: 0.75fr repeat(3, 1fr);
+  padding: 24px 6px;
+  align-items: stretch;
+}
+.mapRow + .mapRow {
+  border-top: 1px solid #e5ebf2;
+}
+.mapRow > div {
+  padding: 0 clamp(14px, 1.65vw, 26px);
+  min-width: 0;
+}
+.mapRow > div + div {
+  border-left: 1px solid #e4ebf4;
+}
+.mapRow h2 {
+  font-size: 19px;
+  margin-top: 6px;
+}
+.mapRow h3 {
+  font-size: 15px;
+  margin: 0 0 9px;
+  font-weight: 620;
+  color: #1c3760;
+}
+.mapRow small {
+  color: #3466b5;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.mapRow ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  color: #576b86;
+  font-size: 13px;
+}
+.mapRow li {
+  line-height: 1.6;
+  flex: 1 0 39%;
+  white-space: nowrap;
+}
+.campWrap.cast {
+  padding: 29px 0 20px;
+  max-width: 1180px;
+}
+.castTabs,
+.castTabs a,
+.mapLine nav {
+  height: auto;
+}
+.castTabs {
+  margin: 0 0 17px;
+  border-bottom: 1px solid #d5dfed;
+  gap: 13px 28px;
+}
+.castTabs a {
+  display: block;
+  padding: 6px 2px 14px;
+  line-height: 1.4;
+  color: #53637b;
+  font-size: 15px;
+  font-weight: 550;
+  border-bottom: 3px solid transparent;
+  margin: 0 0 -1px;
+}
+.castTabs a[aria-current='page'],
+.castTabs a:hover {
+  color: #1f53bd;
+  border-color: #2258cf;
+}
+.castRoom {
+  display: grid;
+  grid-template-columns: minmax(0, 2.14fr) minmax(285px, 1fr);
+  gap: 18px;
+}
+.castPlayer,
+.castSide,
+.castMeter,
+.castMore a,
+.mxPanel {
+  border: 1px solid #dae3ee;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow: 0 2px 6px #14346206;
+}
+.castPlayer {
+  color: white;
+  align-self: start;
+  background: #101d3a;
+  border: 0;
+}
+.castBar {
+  min-height: 51px;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.castBar strong {
+  font-size: 16px;
+}
+.castBar span {
+  font-size: 12px;
+  color: #71819a;
+}
+.castPlayer .castBar span {
+  color: #bed1ed;
+}
+.castFilm {
+  position: relative;
+  background: #07152b;
+  aspect-ratio: 16/9;
+}
+.castFilm video {
+  height: 100%;
+  width: 100%;
+  display: block;
+  object-fit: contain;
+}
+.castPlayer:fullscreen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #071326;
+}
+.castPlayer:fullscreen .castFilm {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+#castPlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  background: white;
+  color: #153c85;
+  gap: 7px;
+  border: 0;
+  box-shadow: 0 5px 30px #0b183659;
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: 24px !important;
+}
+.castTools {
+  padding: 8px 15px;
+  min-height: 52px;
+  gap: 9px;
+}
+.castTools :is(button, select),
+.castTools button:hover:not(:disabled) {
+  padding: 5px 7px;
+  border: 0;
+  background: #23365d;
+  color: white;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.castTools #playTime {
+  font:
+    13px ui-monospace,
+    monospace;
+  color: #c6d6ee;
+}
+#castSeek {
+  flex: 1;
+  padding: 0;
+  height: 4px;
+  min-height: 0;
+  accent-color: #7bb5ff;
+  cursor: pointer;
+}
+.castSide {
+  padding: 0 21px 18px;
+}
+.castSide .castBar {
+  border-bottom: 1px solid #e6edf6;
+  padding-inline: 0;
+}
+.castSide > p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 16px 0;
+  color: #5e7089;
+}
+.castTask h3 {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+.castTask button {
+  width: 100%;
+  margin: 9px 0;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 44px;
+  gap: 10px;
+}
+.castTask button:not(.btn) {
+  font-weight: 450;
+}
+.castTask .btn {
+  justify-content: center;
+  margin-top: 16px;
+}
+.castTask button b,
+.castTask button small {
+  color: #42669e;
+}
+.castTask button small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#castFeedback:not(:empty),
+.modeTip {
+  background: #eff5ff;
+  color: #2a507e;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+#bookmarks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  max-height: 104px;
+  overflow: auto;
+}
+#bookmarks button {
+  font-size: 12px;
+  padding: 4px 8px;
+  margin: 0;
+  width: auto;
+  min-height: 30px;
+}
+.castMeter {
+  margin-top: 16px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+}
+.castMeter > div {
+  min-width: 0;
+}
+.castMeter > div + div {
+  border-left: 1px solid #dfe6ed;
+  padding-left: clamp(10px, 2.2vw, 32px);
+}
+.castMeter strong {
+  display: block;
+  line-height: 1.6;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.castMeter small,
+.castMore small {
+  font-size: 13px;
+  color: #627690;
+}
+.meterTitle {
+  width: 174px;
+}
+.castMore {
+  margin: 20px 0;
+}
+.castMore a {
+  flex: 1;
+  padding: 16px 19px;
+  color: #28539d;
+}
+.castMore a:hover {
+  border-color: #8ba7d5;
+}
+.castMore small {
+  display: block;
+  margin-top: 4px;
+}
+.mxTabs {
+  margin-bottom: 19px;
+  gap: 20px;
+  border-bottom: 1px solid #d8e3ef;
+  flex-wrap: wrap;
+}
+body.board-view .mxTabs button {
+  border: 0;
+  border-radius: 0 !important;
+  background: none;
+  padding: 7px 1px 12px;
+  color: #61728a;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  font-size: 15px;
+  gap: 8px;
+}
+.mxTabs button small {
+  font:
+    12px ui-monospace,
+    monospace;
+}
+body.board-view .mxTabs button[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: #194dad;
+}
+.mxTabs > span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #60718a;
+}
+.mxGrid {
+  display: grid;
+  grid-template-columns: clamp(305px, 29vw, 374px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.mxPanel {
+  padding: 20px;
+}
+.mxPanel h2 small,
+.mxCheck small,
+.mxNetworks small {
+  font-size: 12px;
+  color: #6a7e97;
+  font-weight: 400;
+}
+.mxPanel h2 small {
+  margin-left: 6px;
+}
+.mxCheck small,
+.mxNetworks small {
+  display: block;
+  margin-top: 3px;
+}
+.mxCheck {
+  gap: 10px;
+  padding: 10px 5px;
+  border-bottom: 1px solid #eaf0f7;
+  cursor: pointer;
+  font-size: 14px;
+}
+.mxCheck:first-of-type {
+  margin-top: 8px;
+}
+.matrix input[type='checkbox'] {
+  accent-color: #255dcc;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  border-radius: 3px !important;
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.mxConfig .mxSplit {
+  margin-top: 19px;
+}
+.matrix .mxLink {
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: #2656a2;
+  font-size: 13px;
+}
+.mxNetworks,
+.mxPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 12px 0 16px;
+}
+.mxNetworks label {
+  position: relative;
+  padding: 10px 8px;
+  cursor: pointer;
+  border: 1px solid #d7e1ef;
+  border-radius: 9px;
+  gap: 7px;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.mxNetworks label:has(input:checked) {
+  background: #f5f8ff;
+  border-color: #98b4ec;
+}
+.mxNetworks input {
+  position: absolute;
+  right: 8px;
+  top: 10px;
+}
+.netBadge {
+  font: 650 14px/26px system-ui;
+  text-align: center;
+  border-radius: 7px;
+  font-style: normal;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  color: white;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.netBadge.xhs {
+  background: #df274a;
+}
+.netBadge.zh {
+  background: #1268da;
+}
+.netBadge.dy {
+  background: #102037;
+  text-shadow:
+    1px 1px #ee1658,
+    -1px -1px #02e4dc;
+}
+.netBadge.bl {
+  background: #147ca9;
+}
+.mxPair label,
+.mxCopy label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #3a5375;
+  min-width: 0;
+}
+.mxPair select,
+.mxCopy input,
+.mxCopy textarea,
+.mxSplit select,
+#mxUsers input:not([type]) {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 6px;
+  line-height: 1.65;
+  background: #fff;
+  color: #172d49;
+  font-size: 14px;
+  padding: 8px 10px;
+  font-weight: 400;
+}
+.mxSplit select {
+  width: auto;
+  margin: 0;
+}
+#mxNext {
+  width: 100%;
+  min-height: 44px;
+}
+#mxChips {
+  margin: 14px 0 18px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#mxChips button {
+  padding: 7px 10px;
+  gap: 7px;
+  border: 1px solid #d8e3ef;
+  color: #425978;
+}
+#mxChips button[aria-pressed='true'] {
+  color: #1752be;
+  border-color: #8eade9;
+}
+#mxPreview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.mxCanvas {
+  background: #f1f4fa;
+  border: 1px solid #e3eaf1;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+#mxArt {
+  display: grid;
+  place-items: center;
+  min-height: 224px;
+  line-height: 1.8;
+  color: #647c9c;
+  font-size: 14px;
+}
+#mxArt canvas {
+  max-width: 100%;
+  max-height: 420px;
+  box-shadow: 0 5px 18px #1a365f16;
+  border-radius: 5px;
+}
+#mxPaging {
+  justify-content: center;
+  margin: 12px auto 0;
+  color: #425a78;
+  font-size: 13px;
+}
+#mxPaging button {
+  min-height: 32px;
+  padding: 4px 11px;
+  font-size: 14px;
+}
+.mxCopy > span {
+  font-size: 13px;
+  color: #5c7595;
+}
+.mxCopy label {
+  margin: 14px 0;
+}
+.mxCopy textarea {
+  min-height: 212px;
+  resize: vertical;
+}
+.mxEmpty {
+  grid-column: 1/-1;
+  font-size: 15px;
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+}
+#mxUsers > div {
+  margin-top: 14px;
+}
+#mxUsers b {
+  font-size: 14px;
+  margin-bottom: 6px;
+  gap: 7px;
+}
+#mxUsers label {
+  gap: 9px;
+}
+#mxUsers input:not([type]) {
+  padding: 6px 10px;
+}
+.mxApprove {
+  font-size: 14px;
+  margin: 18px 0;
+  align-items: flex-start;
+}
+.mxScroll {
+  overflow: auto;
+  max-height: 410px;
+  margin: 16px 0;
+}
+.mxScroll table {
+  width: 100%;
+  min-width: 480px;
+  font-size: 14px;
+}
+.mxScroll th,
+.mxScroll td {
+  padding: 12px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #233e61;
+}
+.mxScroll td:first-child {
+  width: 30%;
+}
+.mxScroll td:last-child {
+  min-width: 98px;
+}
+.mxScroll td small {
+  display: block;
+}
+.mxScroll .netBadge {
+  margin-right: 6px;
+}
+#mxCount,
+#mxStatus {
+  font-size: 14px;
+  color: #315e9b;
+}
+#mxStatus {
+  font-weight: 550;
+}
+@media (max-width: 1180px) {
+  .mxPanel {
+    padding: 15px;
+  }
+  .mxGrid {
+    grid-template-columns: 302px minmax(0, 1fr);
+    gap: 14px;
+  }
+  #mxPreview {
+    grid-template-columns: 1fr;
+  }
+  #mxArt canvas {
+    max-height: 310px;
+  }
+  .mapRow li {
+    flex-basis: 100%;
+  }
+  .mapRow > div {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 900px) {
+  .castRoom,
+  .mxGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .castSide {
+    padding-bottom: 12px;
+  }
+  .castMeter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+  .meterTitle,
+  .castMeter button {
+    grid-column: 1/-1;
+    width: auto;
+  }
+  .castMeter > div + div {
+    border: 0;
+    padding: 0;
+  }
+  .castMore {
+    display: grid;
+  }
+  .mxTabs > span {
+    display: none;
+  }
+  .mapRow {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px 0;
+  }
+  .mapRow > div:first-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mapRow h2 {
+    margin: 0;
+  }
+  .mapRow > div:nth-child(2) {
+    border: 0;
+  }
+  .mxNetworks label {
+    padding: 13px;
+  }
+}
+@media (max-width: 610px) {
+  .campWrap.cast {
+    padding-top: 18px;
+  }
+  .hubHead h1,
+  .cast .hubHead h1 {
+    font-size: 23px;
+  }
+  .hubHead p {
+    font-size: 13px;
+  }
+  .mxTabs,
+  .mapLine nav {
+    flex-wrap: nowrap;
+    overflow: auto;
+    gap: 15px;
+    scrollbar-width: thin;
+  }
+  .castTabs a,
+  .mxTabs button,
+  .mapLine button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .castTabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    border: 0;
+  }
+  .castTabs a {
+    grid-column: span 2;
+    border: 1px solid #d6dfed;
+    border-radius: 8px;
+    background: white;
+    padding: 10px 0;
+    text-align: center;
+    font-size: clamp(12px, 3.5vw, 14px);
+  }
+  .castTabs a:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .castTabs a[aria-current='page'] {
+    background: #e9f1ff;
+  }
+  .castBar {
+    padding: 11px 14px;
+  }
+  .castBar strong {
+    font-size: 14px;
+  }
+  .castTools {
+    gap: 6px;
+    padding-inline: 9px;
+  }
+  .castMeter {
+    padding: 15px;
+    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .castSide {
+    padding: 0 15px 15px;
+  }
+  .mapLine {
+    padding: 16px;
+  }
+  .mapLine nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .mapLine button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .mapRow {
+    display: block;
+    padding: 14px;
+  }
+  .mapRow > div {
+    padding: 0;
+  }
+  .mapRow > div + div {
+    margin-top: 14px;
+    border: 0;
+  }
+  .mapRow li {
+    flex-basis: auto;
+    flex-grow: 0;
+  }
+  .mxTabs {
+    gap: 13px;
+  }
+  body.board-view .mxTabs button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .mxTabs button small {
+    font-size: 11px;
+  }
+  .mxNetworks label {
+    padding: 9px 7px;
+    gap: 6px;
+  }
+  #mxChips button {
+    font-size: 13px;
+    padding: 7px 6px;
+    gap: 4px;
+  }
+  .netBadge {
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    font-size: 12px;
+  }
+  .mxNetworks input {
+    right: 6px;
+    top: 8px;
+  }
+  .mxNetworks small {
+    font-size: 11px;
+  }
+  .mxCopy input,
+  .mxCopy textarea,
+  .mxPair select {
+    font-size: 16px;
+  }
+  .hubPage {
+    margin-top: 20px;
+  }
+  .mxPanel {
+    padding: 14px;
+  }
+}
+
+#mxFilm {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+  margin-top: 12px;
+  background: #0e192e;
+  border-radius: 10px;
+}
+#mxFilmSelect {
+  width: 100%;
+  max-width: 100%;
+}
+.castTrial {
+  display: grid;
+  gap: 8px;
+  margin: 0 18px 14px;
+  padding: 14px;
+  background: #f2f6ff;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.castTrial small {
+  color: #486081;
+  line-height: 1.6;
+}

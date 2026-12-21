@@ -10,14 +10,14 @@ async function courseVideo(i) {
 }
 // All rendering is local. Only the lesson canvas is used as a source, never the roster or chat.
 const Creation = (() => {
-  const trial = 'https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#tour';
+  const trial = 'https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.8#tour';
   const palettes = [
     ['#101e43', '#9fe2ff', '#3268df'],
     ['#062e34', '#a2f6ce', '#197c76'],
     ['#2a1a47', '#ebbcff', '#8351d4'],
   ];
 
-  function poster(canvas, v, i, hook, body, ratio, code) {
+  function poster(canvas, v, i, hook, body, ratio, code, cta = '扫码体验免费课') {
     const g = canvas.getContext('2d'),
       [bg, accent, color] = palettes[i];
     const h = (canvas.height * 720) / canvas.width,
@@ -98,7 +98,7 @@ const Creation = (() => {
     const y = h - 165;
     g.fillStyle = '#ffffff39';
     g.fillRect(48, y, 624, 1);
-    text('扫码体验免费课', 48, y + 59, 30, 'white', 650);
+    text(cta, 48, y + 59, 30, 'white', 650);
     text('湖南向唯科技有限公司', 48, y + 104, 21, accent);
     if (code) {
       const count = code.getModuleCount(),
@@ -584,5 +584,5 @@ const Creation = (() => {
       if (inputURL) URL.revokeObjectURL(inputURL);
     };
   }
-  return { mount };
+  return { mount, poster };
 })();

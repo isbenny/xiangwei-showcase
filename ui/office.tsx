@@ -46,10 +46,11 @@ import {
 const groups = [
   [
     '平台端',
-    ['platform', '教务总览', RiDashboardLine],
+    ['platform', '平台框架', RiDashboardLine],
+    ['attendance', '排课与出勤演示', RiCalendarLine],
     ['people', '学员与会员', RiGroupLine],
     ['geo', 'GEO 招生', RiMegaphoneLine],
-    ['pilot', '试点方案', RiListCheck3],
+    ['rooms', '直播场景', RiVideoLine],
   ],
   [
     '教师端',
@@ -195,34 +196,15 @@ function Shell({ page, projects, counts }) {
   const to = (key: string) =>
     key === 'editorNotes'
       ? '#notes/' + course + '/teacher'
-      : key === 'pilot' &&
-          ['live', 'geo', 'review', 'learn', 'editorNotes', 'notes', 'care', 'clips'].includes(
-            page.key,
-          )
-        ? '#pilot/' +
-          {
-            live: 'live',
-            geo: 'geo',
-            review: 'work',
-            learn: 'work',
-            editorNotes: 'notes',
-            notes: 'notes',
-            care: 'drill',
-            clips: 'geo',
-          }[page.key]
-        : [
-              'platform',
-              'teacher',
-              'student',
-              'live',
-              'care',
-              'learn',
-              'notes',
-              'growth',
-              'clips',
-            ].includes(key)
-          ? '#' + key + '/' + course
-          : '#' + key;
+      : key === 'attendance'
+        ? '#platform/' + course
+        : key === 'rooms'
+          ? '#experience'
+          : ['teacher', 'student', 'live', 'care', 'learn', 'notes', 'growth', 'clips'].includes(
+                key,
+              )
+            ? '#' + key + '/' + course
+            : '#' + key;
   const localChoices = education
     ? sections.flatMap(([name, ...rows]) =>
         rows.map(([key, label]) => ({ text: name + label, link: to(key), label, group: name })),
@@ -231,7 +213,11 @@ function Shell({ page, projects, counts }) {
   if (education) {
     const known = new Set(localChoices.map((x) => x.link.split('/')[0]));
     for (const x of projects)
-      if (x.group === '向唯课堂' && !known.has(x.link.split('/')[0])) localChoices.push(x);
+      if (x.group === '向唯课堂') {
+        const same = localChoices.find((item) => item.link === x.link);
+        if (same) same.text += ' ' + x.text;
+        else if (!known.has(x.link.split('/')[0])) localChoices.push(x);
+      }
   }
   useEffect(() => {
     function onResize() {
@@ -339,26 +325,20 @@ function Shell({ page, projects, counts }) {
           <div className="shrink-0 border-t border-border-table py-3 ps-1">
             {education && (
               <>
-                <NavItem
-                  label="体验课堂"
-                  href="#experience"
-                  icon={RiPlayCircleLine}
-                  collapsed={mini}
-                />
+                {page.title !== '平台端' && (
+                  <NavItem
+                    label="直播场景"
+                    href="#experience"
+                    icon={RiPlayCircleLine}
+                    collapsed={mini}
+                  />
+                )}
                 <NavItem
                   label="三端总览"
                   href="#education"
                   icon={RiLayoutGridLine}
                   collapsed={mini}
                 />
-                {page.title !== '平台端' && (
-                  <NavItem
-                    label="试点方案"
-                    href={to('pilot')}
-                    icon={RiListCheck3}
-                    collapsed={mini}
-                  />
-                )}
                 <NavItem
                   label="系统架构"
                   href="#architecture"
@@ -498,7 +478,11 @@ export function cards(el, items, edu = false) {
 export function mount(route, projects, counts) {
   if (route === 'notes' && location.hash.endsWith('/teacher')) route = 'editorNotes';
   if (['tour', 'education', 'architecture', 'attendee'].includes(route)) return () => {};
-  const page = lookup.find((p) => p.key === route);
+  if (route === 'platform' && location.hash.split('/')[1]) route = 'attendance';
+  const page =
+    route === 'pilot'
+      ? { key: 'pilot', label: '试点资料', title: '平台端' }
+      : lookup.find((p) => p.key === route);
   if (!page) {
     if (!document.body.classList.contains('portfolio')) return () => {};
     const searchHost = document.createElement('div');

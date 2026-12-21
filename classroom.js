@@ -98,8 +98,8 @@ function classroom(student) {
       ? '<a class="campLink" id="backStudent" href="#student">← 我的课堂</a>'
       : Academy.header('live')) +
     `<div class="lessonHead"><div><h1>${esc(room?.title || '互动直播课堂')}</h1>
-    <div class="lessonMeta"><span id="xpName"></span><span id="xpRtt" title="课堂消息在两个本机窗口间往返，最近 10 次的中位数"></span></div></div>
-    ${student ? '<span class="badge">学生端</span>' : `<div class="tools"><a class="campLink" target="_blank" rel="noopener" href="#experience/check">设备检测 ↗</a>${room ? '<button id="inviteClass">复制邀请</button>' : ''}<a id="twin" class="btn" target="_blank" rel="noopener">打开学生端 ↗</a></div>`}</div>
+    <div class="lessonMeta"><span id="xpMode"></span><span id="xpName"></span><span id="xpRtt" title="课堂消息在两个本机窗口间往返，最近 10 次的中位数"></span></div></div>
+    ${student ? '<span class="badge">学生端</span>' : `<div class="tools"><a class="campLink" target="_blank" rel="noopener" href="#experience">场景与流畅度 ↗</a>${room ? '<button id="inviteClass">复制邀请</button>' : ''}<a id="twin" class="btn" target="_blank" rel="noopener">打开学生端 ↗</a></div>`}</div>
  <div class="classTop surface"><div class="tools"><select id="course" aria-label="选择课程">${courses.map((v, i) => `<option value="${i}">${v.title} · ${Academy.titles[i]}</option>`).join('')}</select>${student ? '<span id="seatName"></span>' : '<select id="seat" aria-label="模拟听课学生"></select>'}<span id="status"></span><b id="clock">00:00</b></div><div class="tools"><button id="capture" hidden>录制课件</button><span id="recordState"></span><div class="tools" id="session"></div></div></div>
  <div class="classLayout"><div><section class="board"><div id="slide"></div><canvas id="ink" width="1280" height="720" aria-label="讲师批注层"></canvas></section>
  <div class="surface slideNav"><div class="tools"><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div><button id="liveMark" hidden>这里没听懂</button><div class="tools" id="chalk"></div></div>
@@ -432,6 +432,8 @@ function classroom(student) {
     }
     $('course').value = state.course;
     $('course').disabled = student || live || end || !!room;
+    const mode = Stage.scene(state.room?.scene);
+    $('xpMode').textContent = mode.name;
     $('xpName').textContent = state.room
       ? (student ? state.room.title + ' · ' : '') +
         '课堂号 ' +
@@ -506,8 +508,14 @@ function classroom(student) {
         : '<button class="btn" id="join">签到进入课堂</button>';
     if (!asLearner && live && state.hand)
       controls += '<button id="hand">学员已举手 · 标记已回应</button>';
+    if (!asLearner && !end) {
+      controls += `<p class="modeTip">${mode.tip}</p>`;
+      if (live && mode.id === 'pair') controls += '<button id="guided">在当前页圈画讲解</button>';
+      if (live && mode.id === 'open') controls += '<button id="collect">发起公开提问</button>';
+      if (live && mode.id === 'work') controls += '<button id="briefCase">发送实操要求</button>';
+    }
     if (state.quiz !== 'off' || !asLearner) {
-      controls += `<h3>随堂测验</h3><p>${c.question}</p>`;
+      controls += `<h3>${mode.id === 'work' ? '岗位考核' : '随堂测验'}</h3><p>${c.question}</p>`;
       if (state.quiz !== 'off')
         controls += c.options
           .map(
@@ -524,6 +532,16 @@ function classroom(student) {
         controls += `<p>答案 ${c.options[c.answer]} · ${stat()}</p><small>${c.explain}</small>`;
     } else controls += '<p>等待讲师发布测验。</p>';
     $('quiz').innerHTML = controls;
+    if ($('guided'))
+      $('guided').onclick = () => {
+        active = true;
+        render();
+      };
+    if ($('collect'))
+      $('collect').onclick = () =>
+        act('chat', '请在讨论区写下你对「' + c.unit + '」的疑问，讲师将集中答疑。');
+    if ($('briefCase'))
+      $('briefCase').onclick = () => act('chat', '请先选择处理方案，再说明依据和下一步操作。');
     for (const [k, v] of Object.entries({
       join: 'join',
       hand: 'hand',

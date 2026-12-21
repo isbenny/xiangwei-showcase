@@ -38,7 +38,7 @@ const Care = (() => {
  <div class="tableScroll"><table><thead><tr><th>学员</th><th>录播覆盖</th><th>作答次数</th><th>学情</th><th>跟进依据</th><th>下一步</th></tr></thead>
  <tbody>${students.map((s) => `<tr><td>${esc(s.name)}</td><td>${s.coverage}</td><td>${s.attempts}</td><td><em class="st-${s.code}">${s.label}</em></td><td>${s.code === 'wrong' ? esc(Mentor.units[i][s.chapter][0]) + ' · ' : ''}${esc(s.reason)}</td><td>${s.code === 'review' ? '<a href="#review">去批改 →</a>' : s.code === 'wrong' ? `<button data-assign="${s.p}" class="btn">布置复练</button>` : `<button data-see="${s.p}">体验学员端</button>`}</td></tr>`).join('')}</tbody></table></div>
  ${students.length ? '' : '<p>请在学员管理中选择演示会员。</p>'}
- <div id="assignment" role="status"></div><div class="nbLine"><a href="#pilot/drill">定制跟进试点方案 →</a></div>`;
+ <div id="assignment" role="status"></div><div class="nbLine"><a href="#teacher">返回授课工作台 →</a></div>`;
       host
         .querySelectorAll('[data-see]')
         .forEach((b) => (b.onclick = () => select(+b.dataset.see)));

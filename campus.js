@@ -2,7 +2,7 @@
 const Campus = (() => {
   const F = SchoolFlow;
   const roles = [
-    ['platform', '平台端', '校长 · 教务', '安排课程、跟进出勤，制作 GEO 招生页。'],
+    ['platform', '平台端', '校长 · 教务', '查看机构业务框架，了解教学和招生。'],
     ['teacher', '教师端', '讲师 · 助教', '上课互动，审阅课堂笔记，批改与复练。'],
     ['student', '学生端', '在读学员', '进入课堂，回看难点，交作业看反馈。'],
   ];
@@ -28,7 +28,7 @@ const Campus = (() => {
    ['experience', '体验课堂'],
    ['geo', 'GEO 招生'],
    ['architecture', '系统架构'],
-   ['pilot', '试点方案'],
+   ['platform', '平台框架'],
  ]
    .map(
      ([id, label]) => `<a href="#${id}" ${page === id ? 'aria-current="page"' : ''}>${label}</a>`,
@@ -65,7 +65,7 @@ const Campus = (() => {
     app.innerHTML =
       shell('education') +
       `<div class="campWrap">
- <section class="homeTitle"><div><h1>在线教学系统</h1><p>从排课到批改，用一节课看清三端协作。</p>
+ <section class="homeTitle"><div><h1>在线教学系统</h1><p>体验不同班型的直播教学，课后制作多平台招生内容。</p>
  <div class="tools"><a href="#experience" class="campAction">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 8l6 4-6 4z')} 立即体验课堂</a><a class="homeTour" href="#tour">花圃互动示范课　→</a></div></div>
  <svg class="homeBlueprint" viewBox="0 0 540 228" fill="none" aria-hidden="true"><defs><pattern id="bpGrid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0V31" stroke="#5393ed" opacity=".4"/></pattern><linearGradient id="bpLight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6fe4fd" stop-opacity=".45"/><stop offset="1" stop-color="#245cf0" stop-opacity=".15"/></linearGradient></defs><rect width="540" height="228" fill="url(#bpGrid)"/>
  <g stroke="#74aaff" stroke-width="1"><circle cx="282" cy="108" r="141" stroke-dasharray="4 6"/><circle cx="282" cy="108" r="103" opacity=".52"/><path d="M62 151h437M282 0v228M58 202 506 14" opacity=".72"/></g>
@@ -75,12 +75,12 @@ const Campus = (() => {
  <div class="roleGrid">${roles.map(([url, name, who, text], n) => `<a class="roleCard tone${n}" href="#${url}">${preview(n, v)}<div class="roleText"><div><h2>${icons[n]}${name}</h2><small>${who}</small></div><p>${text}</p><strong>进入${name}${arrow}</strong></div></a>`).join('')}</div>
  <section class="pathLine"><div class="campRow"><h2>课堂演示路线</h2><a href="#architecture">查看系统架构 ${arrow}</a></div>
  <ol>${[
-   ['平台排课', 'platform'],
+   ['平台排课', 'platform/0'],
    ['教师开课', 'teacher'],
    ['学生上课', 'student'],
    ['作业批改', 'review'],
    ['课后跟进', 'platform/0/follow'],
-   ['试点评审', 'pilot'],
+   ['招生分发', 'geo'],
  ]
    .map(([t, k], n) => `<li><a href="#${k}"><i>0${n + 1}</i>${t}</a></li>`)
    .join('')}</ol></section>
@@ -90,7 +90,7 @@ const Campus = (() => {
     [
       '使用入口',
       ['平台端', '教师端', '学生端'],
-      ['排课、会员与 GEO 招生', '备课与授课', '签到与学习'],
+      ['业务框架与多平台招生', '备课与授课', '签到与学习'],
       ['校长与教务权限', '教师与助教权限', '学员身份与课权'],
     ],
     [
@@ -106,6 +106,12 @@ const Campus = (() => {
       ['事件回调、队列与重试', '互动直播、云录制与转码', '授权转写、模型与教师审核'],
     ],
     [
+      '招生运营',
+      ['内容制作', '账号分发', '渠道试听'],
+      ['四平台图文与短片', '按账号导出与模拟群发', '本浏览器试听与意向'],
+      ['授权课件、转写与人工审核', '平台授权、发布队列与回执', '渠道归因与招生 CRM'],
+    ],
+    [
       '数据管理',
       ['身份与记录', '内容存储', '运营核查'],
       ['浏览器本地记录', '本地录制库', '签到与批改导出'],
@@ -119,7 +125,7 @@ const Campus = (() => {
  <div class="campTitle"><div><h1>系统架构</h1><p>以一节直播课为例，查看三端共用的业务服务和数据。</p></div><button id="archPrint">打印架构图</button></div>
  <div class="archTabs"><button aria-pressed="true" data-layer="0">当前演示</button><button aria-pressed="false" data-layer="1">正式接入方案</button></div>
  <section class="archBoard" aria-live="polite" id="archMap"></section>
- <div class="campEnd"><span>湖南向唯科技有限公司</span><a href="#pilot">讨论试点范围 ${arrow}</a></div></div>`;
+ <div class="campEnd"><span>湖南向唯科技有限公司</span><a href="#platform">查看平台框架 ${arrow}</a></div></div>`;
     const paint = (n) => {
       app
         .querySelectorAll('[data-layer]')
@@ -212,7 +218,7 @@ const Campus = (() => {
  <section class="campBlock" id="roster"><div class="campRow"><h2>到课与跟进</h2><button id="reportCSV">导出明细 ↓</button></div>
  <div class="tableScroll"><table><thead><tr><th>学生</th><th>直播出勤</th><th>本节补课</th><th>课程作业</th><th>跟进</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
  ${rows.length ? '' : '<p>当前没有可听课的会员。<a href="#people">管理演示会员 →</a></p>'}
- <p>${end ? '补课按指定示范微课的实际观看区间计算，覆盖 95% 计为完成。直播出勤单独保留。' : '教师开课后固定当节名单。结课后可给未到学生安排补课。'} 作业按课程统计。</p>${end ? `<div class="trialBridge"><span>试点讨论稿仅带入本节汇总人数，不包含学生明细。</span><a href="#pilot/${i}/session">用本节结果生成试点方案 ${arrow}</a></div>` : ''}</section>
+ <p>${end ? '补课按指定示范微课的实际观看区间计算，覆盖 95% 计为完成。直播出勤单独保留。' : '教师开课后固定当节名单。结课后可给未到学生安排补课。'} 作业按课程统计。</p>${end ? `<div class="trialBridge"><span>制作招生内容只使用示范课件，不读取学生名单和课堂消息。</span><a href="#geo/${i}">制作招生素材 ${arrow}</a></div>` : ''}</section>
  ${
    v.history.length
      ? `<details class="campHistory"><summary>历史课次 · ${v.history.length} 节</summary>${v.history
@@ -226,7 +232,7 @@ const Campus = (() => {
   }
   function platform(i, v, db, activate) {
     app.innerHTML += `<div class="campDesk">
- <div class="campTitle"><div><h1>教务总览</h1><p>演示班级　/　北京时间</p></div>
+ <div class="campTitle"><div><h1>排课与出勤演示</h1><p>演示班级　/　北京时间</p></div>
  <div class="tools"><a class="campLink" href="#geo">GEO 招生</a><a class="campLink" href="#people">管理学员与会员 ${arrow}</a></div></div>${courseTabs('platform', i)}
  <section class="classLine tone0">${lessonInfo(v, i)}<div class="tools">
  <button id="editPlan" ${F.online(v) ? 'disabled' : ''}>${v.phase === 'end' ? '再排一节' : v.revision ? '调整排课' : '发布课表'}</button><a class="campAction" href="#teacher/${i}">查看教师端 ${arrow}</a></div></section>
@@ -387,5 +393,72 @@ const Campus = (() => {
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   }
-  return { home, architecture, mount, shell, icon };
+  function map() {
+    const blocks = [
+      [
+        '招生运营',
+        '获客与转化',
+        [
+          ['GEO 招生', '选题库', '图文与短视频', '账号矩阵', '分发与追踪'],
+          ['咨询与线索', '试听预约', '渠道归因', '顾问跟进', '线索转化'],
+          ['订单与会员', '课程商品', '班级名额', '会员权益', '退费管理'],
+        ],
+      ],
+      [
+        '教学管理',
+        '课前与课中',
+        [
+          ['课程中心', '课程体系', '讲义与题库', '课时管理', '录播资源'],
+          ['教务排课', '班级分配', '师资排班', '冲突检测', '调课与补课'],
+          ['直播教学', '班型配置', '开课检测', '连麦与互动', '录制与回放'],
+        ],
+      ],
+      [
+        '学习服务',
+        '课后与续学',
+        [
+          ['学员档案', '学习轨迹', '出勤记录', '学习权益', '家校沟通'],
+          ['AI 助教', '课堂笔记', '知识问答', '教师复核', '个性化建议'],
+          ['作业与测评', '任务布置', '作业批改', '错题复练', '阶段测评'],
+        ],
+      ],
+      [
+        '机构治理',
+        '数据与权限',
+        [
+          ['经营分析', '招生漏斗', '出勤分析', '完课与续报', '教学评价'],
+          ['财务结算', '收支对账', '课消统计', '课酬结算', '发票管理'],
+          ['系统管理', '校区与组织', '角色权限', '服务集成', '操作审计'],
+        ],
+      ],
+    ];
+    app.innerHTML = `<div class="hubPage mapPage">
+      <div class="hubHead"><div><h1>平台业务框架</h1><p>按机构日常分工查看模块范围。此页展示规划，具体演示从左侧菜单进入。</p></div><a href="#architecture" class="campLink">技术架构 →</a></div>
+      <div class="mapLine"><div><span>向唯课堂</span><strong>机构管理平台</strong></div>
+      <nav aria-label="按业务查看框架">${['全部模块', ...blocks.map((b) => b[0])].map((label, n) => `<button data-map="${n}" aria-pressed="${n === 0}">${label}</button>`).join('')}</nav></div>
+      <section class="mapRows">${blocks
+        .map(
+          ([k, d, rows], n) => `<section class="mapRow" data-section="${n + 1}">
+        <div><small>0${n + 1}　/　${d}</small><h2>${k}</h2></div>
+        ${rows.map(([name, ...items]) => `<div><h3>${name}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
+      </section>`,
+        )
+        .join(
+          '',
+        )}</section><p class="hubFine">功能范围示意 · 业务模块可按机构需求组合，演示数据仅保存在当前浏览器。</p></div>`;
+    const tabs = app.querySelectorAll('[data-map]');
+    tabs.forEach(
+      (t) =>
+        (t.onclick = () => {
+          tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+          app
+            .querySelectorAll('[data-section]')
+            .forEach(
+              (row) =>
+                (row.hidden = t.dataset.map !== '0' && t.dataset.map !== row.dataset.section),
+            );
+        }),
+    );
+  }
+  return { home, architecture, mount, shell, icon, map };
 })();
