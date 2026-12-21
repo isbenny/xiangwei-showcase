@@ -153,7 +153,7 @@ const Geo = (() => {
     const input = (k, label, area = false) =>
       `<label>${label}${area ? `<textarea rows="2" maxlength="320" name="${k}">${html(draft[k])}</textarea>` : `<input name="${k}" maxlength="${k === 'url' ? 512 : 68}" value="${html(draft[k])}">`}</label>`;
     app.innerHTML = `<div class="geoDesk"><div class="campTitle"><div><h1>GEO 招生</h1><p>把一节公开课整理成家长能找到、能核对、能试听的问答页。</p></div>
-    <div class="tools"><a class="campLink" href="${sample}" target="_blank" rel="noopener">查看公开样例 ↗</a><button id="geoExport" class="btn">导出课程网页 ↓</button></div></div>
+    <div class="tools"><a class="campLink" href="#pilot/geo">招生试点方案</a><a class="campLink" href="${sample}" target="_blank" rel="noopener">查看公开样例 ↗</a><button id="geoExport" class="btn">导出课程网页 ↓</button></div></div>
     <div class="geoGrid"><form id="geoEditor" autocomplete="off"><div class="line"><h2>公开课程资料</h2><button type="button" id="geoSave">保存本机草稿</button></div><p>从花圃示范课开始，可替换成自有课程。只填写获准公开的内容。</p>
     <div class="geoPair">${input('provider', '机构或品牌') + input('title', '课程名称')}</div>
     ${fields.map(([k, q]) => input(k, q, true)).join('')}

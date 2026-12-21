@@ -221,7 +221,7 @@ const Tour = (() => {
  <div><dt>复练${tries.length > 1 ? ' ' + tries.length + ' 次' : ''}</dt><dd>22 米 · 正确</dd></div></dl>
  <p>作答和老师提示已记入学习记录。下一步，可以让学员独立算一算草坪面积。</p>
  <a href="#care/0" class="tourGo">查看学情跟进 <span aria-hidden="true">→</span></a>
- <div class="tourMinor"><button id="tourRestart">再体验一次</button><a href="#pilot">定制试点方案</a></div>`;
+ <div class="tourMinor"><button id="tourRestart">再体验一次</button><a href="#pilot/drill">定制试点方案</a></div>`;
         $('tourRestart').onclick = () => {
           first = undefined;
           tries = [];

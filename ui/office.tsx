@@ -89,7 +89,20 @@ const groups = [
 const lookup = groups.flatMap(([title, ...entries]) =>
   entries.map(([key, label, icon]) => ({ key, label, icon, title })),
 );
-const inlineCSS = css.replaceAll(':root', ':host');
+const inlineCSS =
+  css.replaceAll(':root', ':host') +
+  `
+aside[aria-label="工作区导航"]{border-color:#dce4f0;background:#fff}
+aside nav a,aside a[aria-label]{border-radius:9px;min-height:40px}
+aside nav a[aria-current="page"]{background:#eaf1ff;box-shadow:none;color:#1e53bd}
+aside nav a[aria-current="page"] > span:first-child :is(svg,span){color:#184fbb;font-weight:600}
+aside nav h2{letter-spacing:.04em;color:#61728b}
+[data-topbar]{border-color:#dce4ef;color:#122844}
+[data-topbar] a[aria-current="page"]{color:#1f51b5}
+[data-topbar] a:focus-visible,aside a:focus-visible,button:focus-visible{outline:2px solid #2757bc;outline-offset:1px}
+@media(max-height:730px){aside nav a,aside a[aria-label]{min-height:34px;padding-block:5px}aside>div:last-child{padding-block:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+`;
 function view(el: HTMLElement) {
   const host = el.shadowRoot || el.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
@@ -182,24 +195,44 @@ function Shell({ page, projects, counts }) {
   const to = (key: string) =>
     key === 'editorNotes'
       ? '#notes/' + course + '/teacher'
-      : [
-            'platform',
-            'teacher',
-            'student',
-            'live',
-            'care',
-            'learn',
-            'notes',
-            'growth',
-            'clips',
-          ].includes(key)
-        ? '#' + key + '/' + course
-        : '#' + key;
+      : key === 'pilot' &&
+          ['live', 'geo', 'review', 'learn', 'editorNotes', 'notes', 'care', 'clips'].includes(
+            page.key,
+          )
+        ? '#pilot/' +
+          {
+            live: 'live',
+            geo: 'geo',
+            review: 'work',
+            learn: 'work',
+            editorNotes: 'notes',
+            notes: 'notes',
+            care: 'drill',
+            clips: 'geo',
+          }[page.key]
+        : [
+              'platform',
+              'teacher',
+              'student',
+              'live',
+              'care',
+              'learn',
+              'notes',
+              'growth',
+              'clips',
+            ].includes(key)
+          ? '#' + key + '/' + course
+          : '#' + key;
   const localChoices = education
     ? sections.flatMap(([name, ...rows]) =>
         rows.map(([key, label]) => ({ text: name + label, link: to(key), label, group: name })),
       )
     : projects;
+  if (education) {
+    const known = new Set(localChoices.map((x) => x.link.split('/')[0]));
+    for (const x of projects)
+      if (x.group === '向唯课堂' && !known.has(x.link.split('/')[0])) localChoices.push(x);
+  }
   useEffect(() => {
     function onResize() {
       resize(narrow.matches);
@@ -209,6 +242,7 @@ function Shell({ page, projects, counts }) {
       if (
         (e.metaKey || e.ctrlKey) &&
         e.key.toLowerCase() === 'k' &&
+        !document.body.classList.contains('trialPreview') &&
         !document.querySelector('dialog[open]')
       ) {
         e.preventDefault();
@@ -271,7 +305,7 @@ function Shell({ page, projects, counts }) {
             <RiSearchLine size={16} />
             {!mini && (
               <>
-                {education ? '搜索本端' : '搜索项目'}
+                {education ? '搜索课堂' : '搜索项目'}
                 <kbd className="ms-auto text-caption-1-medium">⌘ K</kbd>
               </>
             )}
@@ -306,11 +340,25 @@ function Shell({ page, projects, counts }) {
             {education && (
               <>
                 <NavItem
+                  label="体验课堂"
+                  href="#experience"
+                  icon={RiPlayCircleLine}
+                  collapsed={mini}
+                />
+                <NavItem
                   label="三端总览"
                   href="#education"
                   icon={RiLayoutGridLine}
                   collapsed={mini}
                 />
+                {page.title !== '平台端' && (
+                  <NavItem
+                    label="试点方案"
+                    href={to('pilot')}
+                    icon={RiListCheck3}
+                    collapsed={mini}
+                  />
+                )}
                 <NavItem
                   label="系统架构"
                   href="#architecture"
@@ -489,6 +537,7 @@ export function mount(route, projects, counts) {
     };
   }
   const holder = document.createElement('div');
+  holder.dataset.boardShell = '';
   document.body.prepend(holder);
   document.body.style.setProperty('--rail', narrow.matches ? '0px' : folded ? '74px' : '244px');
   document.body.classList.add('board-view');

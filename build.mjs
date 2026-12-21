@@ -1,6 +1,7 @@
 // Inline local UI code once. The web entry keeps browser classroom sync and on-demand
 // media, while the file: version embeds all media for network-independent meetings.
 import { readFileSync, writeFileSync } from 'node:fs';
+import Pilot from './pilot.js';
 import Geo from './geo.js';
 import { fileURLToPath } from 'node:url';
 const read = (name) => readFileSync(new URL(name, import.meta.url));
@@ -10,7 +11,8 @@ const markup = read('index.html')
   .replace(/\?v=[a-f0-9]+(?=")/g, '')
   .replace(
     /<link rel="stylesheet" href="([a-z]+\.css)"\s*\/?>/g,
-    (_, name) => '<style>' + read(name) + '</style>',
+    (_, name) =>
+      (name === 'report.css' ? '<style data-report>' : '<style>') + read(name) + '</style>',
   )
   .replace(
     /<script src="([a-z]+\.js)"><\/script>/g,
@@ -46,4 +48,16 @@ function output(name, html) {
 }
 output('classroom.html', online);
 output('garden.html', Geo.render(Geo.example));
+const example = Pilot.review(
+  {
+    aim: 4,
+    project: '教学试点样例（模拟小班）',
+    context: 1,
+    mode: 0,
+    target: '示范课按有效观看覆盖 95% 核对补课完成情况。保留原始签到，禁止重复计数。',
+  },
+  null,
+  Date.parse('2026-12-21T00:00:00+08:00'),
+);
+output('pilot-example.html', Pilot.standalone(example, read('report.css').toString()));
 if (!process.argv.includes('--check')) output('xiangwei-demo.html', offline);

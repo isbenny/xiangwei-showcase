@@ -140,8 +140,8 @@ const Academy = (() => {
     const teacher = editor || ['people', 'review', 'clips', 'care', 'pilot'].includes(route);
     const desk = ['platform', 'teacher', 'student'].includes(route);
     app.innerHTML = header(route);
-    if (!desk)
-      app.innerHTML += `<div class="line subTitle"><h1>${{ pilot: '试点方案', learn: '录播与课后作业', care: '学情跟进', growth: '我的学习记录', notes: editor ? '课堂笔记 · 教师工作区' : '课堂笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${route === 'pilot' ? '<a href="#education">← 三端总览</a>' : teacher ? (route === 'people' ? '<a href="#platform">返回教务总览 →</a>' : `<a href="#teacher/${i}">返回授课工作台 →</a>`) : select()}</div>`;
+    if (!desk && route !== 'pilot')
+      app.innerHTML += `<div class="line subTitle"><h1>${{ learn: '录播与课后作业', care: '学情跟进', growth: '我的学习记录', notes: editor ? '课堂笔记 · 教师工作区' : '课堂笔记', clips: location.hash.includes('/xhs') ? '小红书图文工坊' : '课堂创作室', people: '学员管理', review: '作业批改' }[route]}</h1>${teacher ? (route === 'people' ? '<a href="#platform">返回教务总览 →</a>' : `<a href="#teacher/${i}">返回授课工作台 →</a>`) : select()}</div>`;
     if (desk) {
       closeRecap = Campus.mount(route, i, db, select, gate, activate);
     } else if (route === 'people') {
@@ -178,6 +178,7 @@ const Academy = (() => {
         location.hash.endsWith('/session') && v.phase === 'end'
           ? {
               i,
+              stamp: v.started,
               topic: courses[i].title + ' · ' + SchoolFlow.beijing(v.started).replace('T', ' '),
               metrics: SchoolFlow.metrics(v, db.people, i),
             }

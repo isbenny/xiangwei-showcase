@@ -1,0 +1,310 @@
+/* A shared, self-contained reading surface for the editor, offline file, and print. */
+.reportFile {
+  margin: 0;
+  background: #eaf0f7;
+  padding: 32px 16px;
+}
+.rpBook,
+.rpBook * {
+  box-sizing: border-box;
+}
+.rpBook {
+  min-width: 0;
+}
+.reportFile .rpBook,
+.trialPreview .rpBook {
+  max-width: 838px;
+  margin: auto;
+}
+.rpBook .rp {
+  --ink: #172c4d;
+  --rblue: #2452bb;
+  --rule: #dce4ef;
+  border: 1px solid #dae3ef;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 17px #19346308;
+  color: var(--ink);
+  font:
+    14px/1.7 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft Yahei',
+    system-ui,
+    sans-serif;
+  padding: clamp(21px, 3.2vw, 44px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.rpBook .rp + .rp {
+  margin-top: 22px;
+}
+@media screen {
+  .rpBook .rp.hiddenSheet {
+    display: none;
+  }
+  .rpBook .rp.hiddenSheet + .rp {
+    margin-top: 0;
+  }
+}
+.rpBook .rp :is(p, dl, dt, dd, ol, h2, h3) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+.rpBook .rp :is(.rpMeta, .rpBrand, .rpFoot, .rpBrand b, .rpTests section > div) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rpBook .rp .rpBrand {
+  border-bottom: 2px solid #214eac;
+  padding-bottom: 14px;
+  font-size: 0.92em;
+  color: #345683;
+  font-weight: 550;
+}
+.rpBrand b {
+  font-size: 1.24em;
+  color: #112c58;
+  letter-spacing: 0.02em;
+}
+.rpBook .rp .rpMeta,
+.rpBook .rp .rpFoot {
+  font-size: 0.87em;
+  color: #556881;
+  margin-top: 16px;
+}
+.rpBook .rp h2 {
+  font-size: 1.9em;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  margin: 12px 0;
+  color: #102750;
+  font-weight: 690;
+}
+.rpBook .rp p.rpLead {
+  color: #435875;
+  font-size: 1.07em;
+  line-height: 1.75;
+  margin-bottom: 1.25em;
+}
+.rpBook .rp .rpFlow {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: #234a97;
+  background: #f0f5ff;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 0.94em;
+  font-weight: 550;
+  border-left: 3px solid #3d6ace;
+}
+.rpFlow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.rpFlow li:not(:last-child):after {
+  content: '›';
+  color: #7897d6;
+  font-size: 1.32em;
+  line-height: 1;
+}
+.rpBook .rp h3 {
+  font-size: 1.13em;
+  margin: 1.4em 0 0.45em;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.rpBook .rp h3 span {
+  color: var(--rblue);
+  margin-right: 12px;
+  font:
+    600 0.88em/1 ui-monospace,
+    monospace;
+}
+.rpBook .rp dl > div {
+  display: grid;
+  grid-template-columns: 5.3em 1fr;
+  gap: 1em;
+  padding: 0.65em 0;
+  border-top: 1px solid var(--rule);
+  break-inside: avoid;
+}
+.rpBook .rp dt {
+  font-weight: 550;
+  color: #536781;
+}
+.rpBook .rp dd {
+  color: #263b58;
+}
+.rpBook .rp .rpBound {
+  padding: 1em 1.2em;
+  background: #f4f6fa;
+  color: #455975;
+  border-radius: 8px;
+  font-size: 0.94em;
+}
+.rpTests {
+  margin: 1em 0 0.45em;
+}
+.rpTests section {
+  padding: 0.9em 0;
+  border-top: 1px solid var(--rule);
+  break-inside: avoid;
+}
+.rpBook .rp .rpTests p {
+  margin: 0.45em 0 0.22em;
+}
+.rpTests small,
+.rpBook .rp .rpNote {
+  font-size: 0.88em;
+  color: #5f7085;
+}
+.rpBook .rp .rpNote {
+  margin-top: 1.15em;
+}
+.rpState {
+  font-size: 0.85em;
+  padding: 0.14em 0.8em;
+  background: #eff3f8;
+  color: #425b80;
+  border-radius: 4px;
+  font-weight: 550;
+}
+.rpState.ok {
+  color: #0a6f57;
+  background: #e1f6ed;
+}
+.rpState.warn {
+  color: #95520a;
+  background: #fff1da;
+}
+.rpBook .rp .rpDecision {
+  margin-top: 0.9em;
+  padding: 1em 1.15em;
+  background: #edf3ff;
+  color: #163c87;
+  border-radius: 8px;
+}
+.rpDecision span {
+  margin-left: 1em;
+  font-size: 0.9em;
+  display: inline-block;
+}
+.rpBook .rp .rpDecision p {
+  margin-top: 0.35em;
+  color: #314f72;
+}
+.rpBook .rp .rpFoot {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.05em;
+  margin-top: 1.75em;
+}
+.rpFoot b {
+  font-weight: 550;
+}
+@media screen and (max-width: 600px) {
+  .reportFile {
+    padding: 0;
+  }
+  .rpBook .rp {
+    padding: 18px;
+    font-size: 13px;
+  }
+  .rpBook .rp h2 {
+    font-size: 1.58em;
+  }
+  .rpBook .rp dl > div {
+    gap: 0.45em;
+    grid-template-columns: 4.8em 1fr;
+  }
+  .rpBook .rp .rpFlow {
+    padding: 11px 13px;
+  }
+  .rpDecision span {
+    display: block;
+    margin: 4px 0;
+  }
+}
+@media print {
+  @page trialDocument {
+    size: A4 portrait;
+    margin: 13mm 15mm;
+  }
+  body.pilot,
+  body.reportFile {
+    page: trialDocument;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  body.pilot > *:not(#app),
+  .pilot #app > *:not(.trial),
+  .pilot .trialTop,
+  .pilot .trialBar,
+  .pilot .trialControl {
+    display: none !important;
+  }
+  .pilot #app,
+  .pilot .trial,
+  .pilot .trialGrid,
+  .pilot .trialDoc,
+  .rpBook {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  .rpBook article.rp,
+  .rpBook .rp + .rp {
+    display: block !important;
+    box-shadow: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    font-size: 10pt;
+    line-height: 1.52;
+  }
+  .rpBook .rp + .rp {
+    break-before: page;
+  }
+  .rpBook .rp .rpBrand {
+    padding-bottom: 8pt;
+  }
+  .rpBook .rp .rpMeta {
+    margin-top: 8pt;
+  }
+  .rpBook .rp h2 {
+    font-size: 18pt;
+    margin: 8pt 0;
+  }
+  .rpBook .rp h3 {
+    margin-top: 11pt;
+  }
+  .rpBook .rp .rpFlow {
+    padding: 7pt 9pt;
+  }
+  .rpBook .rp dl > div,
+  .rpTests section {
+    padding: 5pt 0;
+  }
+  .rpBook .rp .rpDecision,
+  .rpBook .rp .rpBound {
+    padding: 7pt 10pt;
+  }
+  .rpBook .rp .rpFoot {
+    margin-top: 12pt;
+    padding-top: 8pt;
+  }
+}

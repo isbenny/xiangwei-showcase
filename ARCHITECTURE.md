@@ -1,14 +1,14 @@
 # 向唯课堂 · 三端分工与接入方案
 
-[演示总览](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#education)　·　[可切换的架构图](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#architecture)　·　[试点讨论稿](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#pilot)
+[演示总览](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#education)　·　[可切换的架构图](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#architecture)　·　[试点讨论稿](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#pilot)
 
 以一节公开课为样例。校长需要知道谁缺席、谁在跟进、最后发生了什么。三端使用同一门课，各自显示与工作相关的操作。
 
 | 角色 | 课前 | 课中 | 课后 |
 | --- | --- | --- | --- |
-| [平台端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#platform) | 维护学员、会员和老师课表，检查时间冲突 | 查看开课状态和本节签到 | 给缺席者安排补课，导出名单，生成不带学生明细的试点稿 |
-| [教师端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#teacher) | 核对课表、整理讲义 | 演示课件与批注，收取答题和提问 | 核对笔记、批改或退回作业、安排复练 |
-| [学生端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#student) | 查看上课时间和听课权限 | 签到、举手、答题、标记难点 | 领讲义、看回放、交作业、订正、查看反馈 |
+| [平台端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#platform) | 维护学员、会员和老师课表，检查时间冲突 | 查看开课状态和本节签到 | 给缺席者安排补课，导出名单，生成不带学生明细的试点稿 |
+| [教师端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#teacher) | 核对课表、整理讲义 | 演示课件与批注，收取答题和提问 | 核对笔记、批改或退回作业、安排复练 |
+| [学生端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.7#student) | 查看上课时间和听课权限 | 签到、举手、答题、标记难点 | 领讲义、看回放、交作业、订正、查看反馈 |
 
 ## 本版可以怎样验收
 
@@ -47,7 +47,7 @@ flowchart TD
 | `journey.js`、`care.js`、`notebook.js` | 追踪个人观看区间、题目与复练。教务汇总不附带个人笔记、课堂聊天或作业正文。 |
 | `experience.js` | 体验大厅、课堂号查询、设备和样片检测、外部课堂生命周期。 |
 | `geo.js`、`garden.html` | 编辑公开问答、预览、导出和手工核对来源。构建时生成可直接阅读的示例页。 |
-| `pilot.js` | 本节结果按汇总人数写入讨论稿。切换其他试点目标后不携带本节人数。可打印或下载。 |
+| `pilot.js` | 六套场景共 18 项验证动作。课后入口只给到课场景带入汇总，切换目标不复用人数。编辑、打印与独立网页共用 `report.css` 和同一份报告结构。 |
 
 ## 正式接入建议 · 待选型与验证
 
@@ -89,3 +89,12 @@ flowchart TD
 - 若客户已有教务平台，优先验证学员标识、课程标识、课权和回放接口能否贯通。只有清晰的业务差异才进入定制范围。
 
 以上仅为产品研究与规划，未在演示中接入两家供应商，也没有引用其客户或性能作为本项目成绩。
+
+
+## 试点评审的数据边界
+
+`#pilot` 打开通用编辑器。`#pilot/live`、`#pilot/notes`、`#pilot/work`、`#pilot/geo`、`#pilot/drill` 对应专项入口。`#pilot/课程序号/session` 仅在本节已结束时附带出勤汇总。草稿按入口或课次保存在当前标签页的 `sessionStorage`，机构、目标、现有系统、授课形式与验收约定共同区分现场记录。浏览器禁用存储时仅保留当前编辑页的内容。
+
+- 每项记录由现场人员选择结果、填写依据，系统不验证证据真实性。「不符合」和「待复测」优先提示复测。「符合」但无依据时不计入符合数。三项有据且约定完整才提示双方复核。
+- HTML 只包含当前两页和样式，不包含交互代码、其他草稿或学员明细。自由填写的内容会进入导出件，分享前须人工检查。Markdown 便于继续修订。PDF 使用浏览器的打印功能。
+- 对外展示的 `pilot-example.html` 仅由构建脚本和固定示例生成，与浏览器中的会议草稿隔离。

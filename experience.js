@@ -301,7 +301,7 @@ const Experience = (() => {
     <div class="line">麦克风<button id="xpMic">检测音量</button></div><meter hidden id="xpLevel" min="0" max="1" aria-label="输入电平"></meter>
     <div class="line">扬声器<button id="xpBeep">播放提示音</button></div>
     <p id="xpPermission" role="status">按需授权，仅在本机预览，不录制。离开此页或切到后台即关闭设备。</p></div></div>
-    <div class="xpBottom"><a class="campAction" href="${ticket ? '#experience/ready/' + ticket.room.id : '#experience/create'}">${ticket ? '返回课堂信息' : '创建课堂'} →</a><a class="campLink" href="#experience/cloud">体验云端课堂</a></div>`,
+    <div class="xpBottom"><a class="campAction" href="${ticket ? '#experience/ready/' + ticket.room.id : '#experience/create'}">${ticket ? '返回课堂信息' : '创建课堂'} →</a><a class="campLink" href="#experience/cloud">体验云端课堂</a><a class="campLink" href="#pilot/live">查看直播试点方案</a></div>`,
       'xpTest',
     );
     const player = $('sampleVideo'),

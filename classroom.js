@@ -58,7 +58,6 @@ function classroom(student) {
     : crypto.getRandomValues(new Uint32Array(3)).join('-');
   const bc =
     token && 'BroadcastChannel' in window ? new BroadcastChannel('xw-class-' + token) : null;
-  const who = student ? '学生端' : '教师端';
   let state = {
     course: courseId,
     room,
@@ -98,17 +97,13 @@ function classroom(student) {
     (student
       ? '<a class="campLink" id="backStudent" href="#student">← 我的课堂</a>'
       : Academy.header('live')) +
-    head(
-      esc(room?.title || '互动直播课堂'),
-      '教育培训',
-      `<div class="tools"><span class="badge">${who}</span>${student ? '' : '<a id="twin" class="btn" target="_blank" rel="noopener">打开学生端 ↗</a>'}</div>`,
-    ) +
-    `<p class="subtitle" id="hint"></p>
- <div class="xpLive"><span id="xpName"></span><span id="xpRtt" title="课堂消息在两个本机窗口间往返，最近 10 次的中位数"></span>${student ? '' : `<div class="tools">${room ? '<button id="inviteClass">复制邀请</button>' : ''}<a class="campLink" target="_blank" rel="noopener" href="#experience/check">设备检测 ↗</a></div>`}</div>
+    `<div class="lessonHead"><div><h1>${esc(room?.title || '互动直播课堂')}</h1>
+    <div class="lessonMeta"><span id="xpName"></span><span id="xpRtt" title="课堂消息在两个本机窗口间往返，最近 10 次的中位数"></span></div></div>
+    ${student ? '<span class="badge">学生端</span>' : `<div class="tools"><a class="campLink" target="_blank" rel="noopener" href="#experience/check">设备检测 ↗</a>${room ? '<button id="inviteClass">复制邀请</button>' : ''}<a id="twin" class="btn" target="_blank" rel="noopener">打开学生端 ↗</a></div>`}</div>
  <div class="classTop surface"><div class="tools"><select id="course" aria-label="选择课程">${courses.map((v, i) => `<option value="${i}">${v.title} · ${Academy.titles[i]}</option>`).join('')}</select>${student ? '<span id="seatName"></span>' : '<select id="seat" aria-label="模拟听课学生"></select>'}<span id="status"></span><b id="clock">00:00</b></div><div class="tools"><button id="capture" hidden>录制课件</button><span id="recordState"></span><div class="tools" id="session"></div></div></div>
  <div class="classLayout"><div><section class="board"><div id="slide"></div><canvas id="ink" width="1280" height="720" aria-label="讲师批注层"></canvas></section>
  <div class="surface slideNav"><div class="tools"><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div><button id="liveMark" hidden>这里没听懂</button><div class="tools" id="chalk"></div></div>
- <section class="surface review" id="review" hidden></section></div>
+ <p class="subtitle" id="hint"></p><section class="surface review" id="review" hidden></section></div>
  <aside class="surface activity"><div id="videoTools" hidden><button id="testStream">视频演示</button></div><div id="mediaBox" hidden><img id="frameImage" alt="实时测试画面"><div class="line"><small id="streamState"></small><button id="stopStream">停止视频</button></div></div><div class="line"><h2>课堂互动</h2><small id="attendance"></small></div><div id="quiz"></div>
  <div class="line"><h3>课堂讨论</h3><button id="ask" class="lite"></button></div><div id="feed" aria-live="polite"></div><form id="chat"><input id="msg" aria-label="课堂消息" placeholder="输入课堂消息" maxlength="100" autocomplete="off"><button class="btn">发送</button></form></aside></div>`;
   if (!student) {
@@ -463,6 +458,7 @@ function classroom(student) {
     if ($('start')) {
       if (person < 0) {
         $('start').disabled = true;
+        $('start').textContent = '请先添加学员';
         $('hint').innerHTML =
           '没有符合听课条件的演示学员。<a href="#people">在平台端添加会员 →</a>';
       } else $('start').onclick = () => act('start');

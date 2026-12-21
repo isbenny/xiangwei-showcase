@@ -1,0 +1,988 @@
+/* Shared layout for the case directory and the role workspaces */
+.catalogQuery,
+.trialTop,
+.trialLabel,
+.trialBar,
+.lessonHead,
+.lessonMeta,
+.recordInput label,
+.trialTop button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.catalogQuery {
+  max-width: 100%;
+}
+.catalogQuery input {
+  min-width: 0;
+}
+.catalogQuery button {
+  white-space: nowrap;
+}
+.catalog .emptyIndex {
+  padding: 42px 12px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e0e4ea;
+  border-radius: 10px;
+  color: #40536c;
+}
+.portfolio .projectLine:focus-visible,
+.portfolio .projectLine:hover {
+  background: #fff;
+  box-shadow: inset 3px 0 #2651cb;
+}
+.portfolio .projectLine:focus-visible i {
+  transform: translate(3px, -3px);
+}
+body.board-view,
+body.campus,
+body.attendee {
+  --ink: #14294a;
+  --muted: #5e7089;
+  --line: #dee5ef;
+  --blue: #2159ce;
+  --soft: #eef4ff;
+  background: #f5f7fb;
+  color: var(--ink);
+}
+body.board-view main.wrap {
+  width: min(1280px, 94%);
+}
+.board-view footer.wrap {
+  color: #61728a;
+  margin-top: 34px;
+  padding: 18px 0 26px;
+}
+body.board-view
+  :is(
+    .surface,
+    .campStats,
+    .campBlock,
+    .campHistory,
+    .nbCard,
+    .geoGrid section,
+    #geoEditor,
+    #ops,
+    #ledger,
+    .classLine,
+    .courseCard
+  ) {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 2px 4px #213e6a04;
+  background-color: white;
+}
+body.board-view :is(input, select, textarea, button, .btn),
+body.campus :is(input, select, textarea, button, .btn) {
+  border-radius: 8px !important;
+}
+body.board-view :is(input, textarea, select) {
+  border-color: #cfd9ea;
+}
+body.board-view button:not(:disabled),
+body.board-view .btn,
+.campAction,
+.campTask {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    box-shadow 0.16s,
+    border-color 0.16s;
+}
+body.board-view :is(.btn, .campAction):not(:disabled) {
+  box-shadow: 0 1px 2px #122d5e16;
+}
+body.board-view main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+body.board-view main :is(h1, .classInfo h2) {
+  overflow-wrap: anywhere;
+}
+body.board-view :is(.subTitle, .pageTitle, .campTitle, .level) {
+  gap: 14px;
+}
+body.board-view :is(.subTitle, .pageTitle, .campTitle, .level) a:not(.btn, .campAction) {
+  color: #2355b6;
+  font-weight: 550;
+  font-size: 14px;
+}
+:is(.campLink, .campRow a, .campEnd a, .subTitle a, .trialControl a):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+body.board-view :is(.campDesk, .geoDesk, .trial) {
+  max-width: 1240px;
+  margin: 26px auto 32px;
+}
+.board-view :is(.campSwitch, .archTabs) {
+  gap: 12px;
+}
+.board-view .campSwitch {
+  border: 0;
+  display: inline-flex;
+  background: #e7ebf3;
+  border-radius: 10px;
+  gap: 2px;
+  padding: 4px;
+  max-width: 100%;
+}
+.board-view .campSwitch a {
+  border: 0;
+  padding: 7px 18px;
+  color: #465974;
+  border-radius: 7px;
+  line-height: 1.5;
+}
+.board-view .campSwitch a[aria-current] {
+  background: #fff;
+  color: #194cab;
+  box-shadow: 0 1px 4px #102a5d17;
+}
+.board-view .campSwitch a:hover {
+  color: #2156ba;
+}
+.board-view .classLine {
+  background: linear-gradient(105deg, #fff 44%, var(--tint));
+  position: relative;
+  margin: 16px 0;
+  padding: 19px 23px 19px 28px;
+}
+.board-view .classLine:before {
+  content: '';
+  background: var(--tone);
+  width: 4px;
+  border-radius: 4px;
+  inset: 22px auto 22px 0;
+  position: absolute;
+}
+.board-view .classInfo .campTag {
+  background: var(--tint);
+}
+.board-view .classInfo .campTag.good {
+  background: #dff7ef;
+}
+.board-view .campStats {
+  margin: 16px 0;
+  padding: 17px 22px;
+}
+.board-view .campStats strong {
+  font-size: 26px;
+}
+.board-view .campBlock {
+  padding: 21px 23px;
+}
+.board-view :is(.campStats, .campColumns, .geoGrid) {
+  gap: 16px;
+}
+.board-view .campTask {
+  padding-inline: 10px;
+  margin-inline: -10px;
+}
+.board-view .campTask:hover {
+  background: #f5f8ff;
+  color: var(--blue);
+}
+.board-view .campTask strong {
+  white-space: nowrap;
+}
+.board-view .tableScroll {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overscroll-behavior-x: contain;
+}
+.board-view .tableScroll th {
+  color: #425777;
+  background: #f2f6fb;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.board-view .tableScroll :is(td, th) {
+  border-bottom-color: #e8edf5;
+}
+.board-view .tableScroll tbody tr:hover {
+  background: #f7faff;
+}
+.board-view .tableScroll tr:last-child td {
+  border-bottom: none;
+}
+.board-view .tableScroll button {
+  min-height: 34px;
+}
+.board-view .tableScroll td:first-child {
+  font-weight: 550;
+}
+.board-view .surface > .line h2 {
+  font-size: 18px;
+}
+.board-view .campBlock h2,
+.board-view .geoGrid h2 {
+  font-size: 18px;
+}
+.board-view p.tip,
+.board-view .subtitle {
+  color: #596b84;
+}
+.board-view .trialBridge {
+  padding: 15px 16px;
+  border: 0;
+  background: #f1f6ff;
+  border-radius: 9px;
+}
+.board-view .trialBridge a {
+  white-space: nowrap;
+}
+.board-view .geoGrid .geoCover p {
+  color: #eff5ff;
+}
+.board-view .geoGrid .geoCover a {
+  font-weight: 600;
+}
+#notice {
+  z-index: 99;
+  max-width: min(480px, 90%);
+  width: max-content;
+}
+body :focus-visible {
+  outline: 3px solid #527bea91;
+  outline-offset: 3px;
+}
+body :is(input, textarea, select):focus {
+  outline: 2px solid #8eb6fc;
+  outline-offset: 1px;
+}
+body .campBar nav a {
+  font-weight: 540;
+  white-space: nowrap;
+}
+body .campBar nav a[aria-current] {
+  border-width: 2px;
+}
+.campus .campBar {
+  box-shadow: 0 2px 4px #12254d03;
+}
+.campus .campWrap {
+  margin-top: clamp(22px, 3.4vh, 42px);
+}
+.homeTitle {
+  background:
+    radial-gradient(ellipse at 76% 24%, #2655b6, transparent 54%),
+    linear-gradient(110deg, #0e2144, #113777 73%, #0d2b60);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(25px, 3.7vh, 40px) clamp(27px, 3.4vw, 54px);
+  isolation: isolate;
+  border-radius: 19px;
+  color: white;
+  margin-bottom: 22px;
+}
+.homeTitle > div {
+  position: relative;
+  z-index: 1;
+}
+.campus .homeTitle h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+}
+.homeTitle p {
+  margin: 7px 0 20px;
+  color: #d7e6ff;
+  font-size: 15px;
+}
+.homeTitle .tools {
+  gap: 20px;
+}
+.homeTitle .campAction {
+  background: #fff;
+  color: #133c8c;
+  box-shadow: 0 2px 4px #09183233;
+  padding: 11px 18px;
+}
+.homeTitle .campAction:hover {
+  background: #e5eeff;
+}
+.homeTitle .homeTour {
+  font-size: 14px;
+  color: #ecf3ff;
+  font-weight: 550;
+}
+.homeTour:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.homeBlueprint {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 115%;
+  width: 51%;
+  mask-image: linear-gradient(90deg, transparent, black 25%);
+}
+.campus .roleGrid {
+  gap: 18px;
+}
+.campus .roleArt {
+  height: clamp(130px, 17.4vh, 160px);
+}
+.roleText {
+  padding: 18px 22px;
+}
+.campus .roleText h2 {
+  font-size: 20px;
+}
+.campus .roleText p {
+  margin: 7px 0 12px;
+}
+.campus .roleCard {
+  border-radius: 14px;
+}
+.campus .pathLine {
+  margin-top: 18px;
+  padding: 18px 22px;
+}
+.campus .pathLine ol {
+  margin-top: 14px;
+}
+.campus .pathLine li a {
+  white-space: nowrap;
+}
+.campus .pathLine li:not(:last-child):after {
+  margin: 0 clamp(7px, 1.2vw, 20px);
+}
+.campus .pathLine li:last-child a {
+  color: #2156bf;
+}
+.campus .archBoard,
+.campus .xpChoices a {
+  border-radius: 14px;
+}
+.campus .campEnd {
+  margin-top: 17px;
+}
+.campus .roleArt svg {
+  transition: transform 0.22s ease;
+}
+.campus .roleCard:hover .roleArt svg {
+  transform: translateY(-2px) scale(1.025);
+}
+.xpPanel input,
+.xpPanel select {
+  border-color: #cfd9e8;
+}
+.lessonHead {
+  margin: 21px 0 15px;
+  flex-wrap: wrap;
+}
+.lessonHead h1 {
+  font-size: 23px !important;
+  line-height: 1.4;
+}
+.lessonHead > div:first-child {
+  min-width: 0;
+  flex: 1 1 345px;
+}
+.lessonMeta {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #526781;
+  margin-top: 4px;
+  gap: 8px 14px;
+}
+.lessonMeta #xpRtt:not(:empty) {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 13px;
+}
+.lessonMeta #xpRtt:not(:empty):before {
+  content: '';
+  width: 1px;
+  height: 12px;
+  background: #bdcde2;
+}
+.lessonHead .tools {
+  gap: 16px;
+}
+.lessonHead #twin {
+  background: white;
+  color: var(--blue);
+  border-color: #ccdaf5;
+}
+.lessonHead #twin:hover {
+  background: var(--soft);
+}
+body.board-view .classTop {
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+body.board-view .classTop :is(select, button) {
+  font-size: 14px;
+  padding: 9px 13px;
+}
+body.board-view #clock {
+  font:
+    600 14px/1.5 ui-monospace,
+    monospace;
+  color: #164caa;
+}
+#hint {
+  font-size: 13px;
+  margin: 13px 0 0;
+  line-height: 1.7;
+}
+.board-view .classLayout {
+  gap: 16px;
+}
+.board-view .activity .line h2 {
+  font-size: 17px;
+}
+.board-view .activity :is(h3, #quiz h3) {
+  font-size: 15px;
+}
+.board-view .activity #attendance {
+  color: #4d6481;
+}
+.board-view .activity #quiz {
+  border-color: var(--line);
+}
+.board-view #feed {
+  font-size: 14px;
+  color: #566982;
+}
+.board-view .board {
+  border-radius: 14px 14px 0 0;
+}
+.board-view .surface.slideNav {
+  margin-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 11px 15px;
+}
+.board-view :is(#prev, #next) {
+  min-width: 38px;
+  min-height: 36px;
+}
+.board-view .campHistory summary,
+.board-view details summary {
+  cursor: pointer;
+}
+body.attendee .crumb {
+  display: none;
+}
+body.attendee #backStudent {
+  display: inline-block;
+  margin-top: 18px;
+}
+body.attendee .lessonHead {
+  margin-top: 11px;
+}
+body.attendee #xpName {
+  overflow-wrap: anywhere;
+}
+body.attendee .classTop {
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+@media (max-width: 1060px) {
+  .campus .pathLine li:not(:last-child):after {
+    margin: 0 7px;
+  }
+  .campus .roleText {
+    padding: 17px;
+  }
+  .campus .pathLine li a {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+  .campus .pathLine ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 12px;
+  }
+  .campus .pathLine li:not(:last-child):after {
+    display: none;
+  }
+  .classLine {
+    flex-wrap: wrap;
+  }
+  .campus .roleGrid {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .campus .campWrap {
+    margin-top: 18px;
+  }
+  .campus .homeTitle {
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+  }
+  .campus .homeTitle h1 {
+    font-size: 26px;
+  }
+  .homeTitle p {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .homeBlueprint {
+    opacity: 0.28;
+    width: 57%;
+    right: -8%;
+  }
+  .homeTitle .tools {
+    gap: 14px;
+  }
+  .homeTitle .campAction,
+  .homeTitle .homeTour {
+    font-size: 13px;
+  }
+  .homeTitle .campAction {
+    padding: 10px 12px;
+  }
+  .campus .roleText {
+    padding: 14px;
+  }
+  .campus .roleText h2 {
+    font-size: 17px;
+  }
+  .campus .roleArt {
+    height: 100%;
+  }
+  .campus .roleText p {
+    margin: 6px 0;
+  }
+  .campus .pathLine {
+    padding: 15px;
+  }
+  .campus .pathLine li a {
+    flex-direction: row;
+    font-size: 12px;
+  }
+  .campus .pathLine i {
+    width: 23px;
+    line-height: 23px;
+    font-size: 11px;
+  }
+  .campus .pathLine ol {
+    gap: 12px 5px;
+  }
+  body.board-view :is(.campDesk, .geoDesk, .trial) {
+    margin: 18px auto;
+  }
+  .board-view .campSwitch a {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .board-view .classLine {
+    padding: 16px 16px 16px 20px;
+    gap: 14px;
+    margin: 13px 0;
+  }
+  .board-view .classInfo h2 {
+    font-size: 19px;
+  }
+  .board-view .campBlock,
+  .board-view .campStats {
+    padding: 15px;
+  }
+  .board-view .campTask {
+    margin-inline: -4px;
+    padding-inline: 4px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .board-view .classInfo p {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .board-view .classTop .tools {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .lessonHead {
+    margin-top: 14px;
+    gap: 10px;
+  }
+  .lessonHead h1 {
+    font-size: 21px !important;
+  }
+  .lessonHead .tools {
+    gap: 9px;
+  }
+  .lessonHead .tools :is(a, button) {
+    font-size: 13px;
+  }
+  body.board-view .classTop :is(select, button) {
+    font-size: 13px;
+    padding: 8px 9px;
+    max-width: 100%;
+  }
+  body.board-view .classTop select {
+    flex: 1 1 130px;
+  }
+  .classTop .tools {
+    gap: 8px;
+  }
+  .board-view footer.wrap {
+    gap: 6px;
+  }
+  .catalogQuery {
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .campus .pathLine ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .campus .roleText small {
+    display: none;
+  }
+  .campus .homeTitle {
+    padding: 18px;
+  }
+  .campus .roleText {
+    padding: 12px 10px;
+  }
+  .homeTitle .tools {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Trial planner and audience mode */
+.trial {
+  scroll-margin-top: 82px;
+}
+.trialTop {
+  flex-wrap: wrap;
+  margin-bottom: 21px;
+}
+.trialTop p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+.trial .trialTop button {
+  gap: 8px;
+}
+.trialGrid {
+  display: grid;
+  grid-template-columns: clamp(312px, 28vw, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.trialControl {
+  background: #fff;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 5px #15274105;
+  padding: 19px;
+  min-width: 0;
+}
+.trialDoc {
+  min-width: 0;
+}
+.trialNav,
+.trialPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.trialNav {
+  padding: 4px;
+  gap: 3px;
+  background: #eff3f9;
+  border-radius: 10px;
+}
+.trialNav button {
+  border: 0;
+  white-space: nowrap;
+  background: none;
+  color: #455875;
+  padding: 9px 4px;
+  font-size: 14px;
+}
+.trialNav button[aria-pressed='true'] {
+  box-shadow: 0 1px 4px #122f641a;
+  background: #fff;
+  color: #184fb8;
+}
+.trialControl #scopeForm > label,
+.trialPair,
+.trialLabel {
+  display: block;
+  margin: 16px 0 0;
+}
+.trialControl label,
+.trialControl summary {
+  font-weight: 550;
+  font-size: 14px;
+  color: #1f354f;
+}
+.trialControl label small {
+  color: #667a94;
+  font-weight: 400;
+  margin-left: 4px;
+}
+.trialControl .trialPair {
+  display: grid;
+}
+.trialControl label {
+  min-width: 0;
+}
+.trialControl :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 6px;
+  padding: 9px 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.trialControl textarea {
+  resize: vertical;
+}
+.trialControl :is(input, textarea)::placeholder {
+  color: #76859a;
+}
+.trialControl :is(input, textarea)[aria-invalid='true'] {
+  border-color: #c08a39;
+}
+.trialLabel,
+.trialBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: #324c71;
+}
+.trialBar {
+  padding: 3px 0 12px;
+}
+.trialBar span,
+.trialLabel span {
+  padding: 3px 10px;
+  line-height: 1.5;
+  color: #305d9a;
+  font-size: 12px;
+  border-radius: 6px;
+  background: #e5edf9;
+}
+.trialControl p {
+  font-size: 13px;
+  margin: 8px 0;
+  color: #596d89;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.trialControl .trialCaution {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: #f5f7fb;
+  border-radius: 7px;
+  color: #415777;
+}
+.trialControl #tryPilot {
+  font-size: 14px;
+  color: #1b54b7;
+  display: inline-block;
+  font-weight: 550;
+  margin-top: 4px;
+}
+.trialControl #draftInfo {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #64788d;
+  display: block;
+  margin-top: 14px;
+}
+.trialControl .trialNext {
+  display: flex;
+  width: 100%;
+  margin-top: 17px;
+  padding: 11px;
+}
+.recordInput {
+  margin-top: 12px;
+  border-top: 1px solid #ebeff5;
+  padding-top: 12px;
+}
+.recordInput label select {
+  width: 104px;
+  margin-top: 0;
+  min-height: 33px;
+  padding: 5px 9px;
+}
+.recordInput .missingProof:not([hidden]) {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+  color: #935706;
+}
+.recordInput input {
+  min-height: 35px;
+}
+.trialControl details {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.trialExports p {
+  font-size: 14px;
+  margin-bottom: 14px;
+  color: #526785;
+}
+.mobileTest {
+  display: none;
+}
+@media screen and (max-width: 880px) {
+  .recordInput .mobileTest {
+    display: block;
+  }
+}
+.trialExports :is(a, button) {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  background: white;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+  text-align: left;
+  padding: 15px 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.trialExports :is(a, button):is(:hover, :focus-visible) {
+  border-color: #89aae8;
+  background: #f4f8ff;
+}
+.trialExports span {
+  color: #58708b;
+  font-weight: 400;
+  font-size: 13px;
+}
+body.trialPreview.board-view {
+  padding: 0 0 32px;
+}
+.trialPreview [data-board-shell],
+.trialPreview .trialControl,
+.trialPreview .trialBar,
+.trialPreview .trialTop p,
+.trialPreview footer {
+  display: none !important;
+}
+.trialPreview .trialGrid {
+  display: block;
+}
+.trialPreview.board-view .trial {
+  max-width: 838px;
+  margin-top: 0;
+}
+.trialPreview .trialTop {
+  position: sticky;
+  top: 0;
+  background: #f5f7fb;
+  padding: 14px 0;
+  z-index: 2;
+  margin: 0;
+}
+.trialPreview .trialTop h1 {
+  font-size: 18px;
+}
+@media (min-width: 1001px) and (min-height: 825px) {
+  .trialControl {
+    position: sticky;
+    top: 81px;
+    max-height: calc(100svh - 96px);
+    overflow: auto;
+  }
+}
+@media screen and (max-width: 1190px) {
+  .trialGrid {
+    gap: 16px;
+  }
+  .trialControl {
+    padding: 15px;
+  }
+  .trialDoc .rpBook article.rp {
+    padding: 24px;
+  }
+}
+@media screen and (max-width: 880px) {
+  .trialGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trialControl {
+    padding: 18px;
+  }
+  .trialTop {
+    gap: 14px;
+  }
+  .trialNav button {
+    font-size: 13px;
+  }
+  .trialControl #draftInfo {
+    margin-top: 12px;
+  }
+  .trialDoc .rpBook article.rp {
+    padding: 20px;
+  }
+  .trialPreview .trialTop h1 {
+    display: none;
+  }
+  .trialPreview .trialTop .tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 500px) {
+  .trialTop .tools {
+    width: 100%;
+    gap: 9px;
+  }
+  .trialTop button {
+    flex: 1;
+    justify-content: center;
+    font-size: 14px;
+    min-height: 42px;
+  }
+  .trialControl :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .trialGrid .trialPair label {
+    font-size: 13px;
+  }
+  .trialControl {
+    padding: 14px;
+  }
+  .trialTop .tools button {
+    padding-inline: 9px;
+  }
+  .trialControl #scopeForm > label,
+  .trialControl .trialPair {
+    margin-top: 13px;
+  }
+}

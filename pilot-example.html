@@ -1,0 +1,327 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>到课核对与缺席补课 · 向唯课堂试点方案</title><style>/* A shared, self-contained reading surface for the editor, offline file, and print. */
+.reportFile {
+  margin: 0;
+  background: #eaf0f7;
+  padding: 32px 16px;
+}
+.rpBook,
+.rpBook * {
+  box-sizing: border-box;
+}
+.rpBook {
+  min-width: 0;
+}
+.reportFile .rpBook,
+.trialPreview .rpBook {
+  max-width: 838px;
+  margin: auto;
+}
+.rpBook .rp {
+  --ink: #172c4d;
+  --rblue: #2452bb;
+  --rule: #dce4ef;
+  border: 1px solid #dae3ef;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 17px #19346308;
+  color: var(--ink);
+  font:
+    14px/1.7 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft Yahei',
+    system-ui,
+    sans-serif;
+  padding: clamp(21px, 3.2vw, 44px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.rpBook .rp + .rp {
+  margin-top: 22px;
+}
+@media screen {
+  .rpBook .rp.hiddenSheet {
+    display: none;
+  }
+  .rpBook .rp.hiddenSheet + .rp {
+    margin-top: 0;
+  }
+}
+.rpBook .rp :is(p, dl, dt, dd, ol, h2, h3) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+.rpBook .rp :is(.rpMeta, .rpBrand, .rpFoot, .rpBrand b, .rpTests section > div) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rpBook .rp .rpBrand {
+  border-bottom: 2px solid #214eac;
+  padding-bottom: 14px;
+  font-size: 0.92em;
+  color: #345683;
+  font-weight: 550;
+}
+.rpBrand b {
+  font-size: 1.24em;
+  color: #112c58;
+  letter-spacing: 0.02em;
+}
+.rpBook .rp .rpMeta,
+.rpBook .rp .rpFoot {
+  font-size: 0.87em;
+  color: #556881;
+  margin-top: 16px;
+}
+.rpBook .rp h2 {
+  font-size: 1.9em;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  margin: 12px 0;
+  color: #102750;
+  font-weight: 690;
+}
+.rpBook .rp p.rpLead {
+  color: #435875;
+  font-size: 1.07em;
+  line-height: 1.75;
+  margin-bottom: 1.25em;
+}
+.rpBook .rp .rpFlow {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: #234a97;
+  background: #f0f5ff;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 0.94em;
+  font-weight: 550;
+  border-left: 3px solid #3d6ace;
+}
+.rpFlow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.rpFlow li:not(:last-child):after {
+  content: '›';
+  color: #7897d6;
+  font-size: 1.32em;
+  line-height: 1;
+}
+.rpBook .rp h3 {
+  font-size: 1.13em;
+  margin: 1.4em 0 0.45em;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.rpBook .rp h3 span {
+  color: var(--rblue);
+  margin-right: 12px;
+  font:
+    600 0.88em/1 ui-monospace,
+    monospace;
+}
+.rpBook .rp dl > div {
+  display: grid;
+  grid-template-columns: 5.3em 1fr;
+  gap: 1em;
+  padding: 0.65em 0;
+  border-top: 1px solid var(--rule);
+  break-inside: avoid;
+}
+.rpBook .rp dt {
+  font-weight: 550;
+  color: #536781;
+}
+.rpBook .rp dd {
+  color: #263b58;
+}
+.rpBook .rp .rpBound {
+  padding: 1em 1.2em;
+  background: #f4f6fa;
+  color: #455975;
+  border-radius: 8px;
+  font-size: 0.94em;
+}
+.rpTests {
+  margin: 1em 0 0.45em;
+}
+.rpTests section {
+  padding: 0.9em 0;
+  border-top: 1px solid var(--rule);
+  break-inside: avoid;
+}
+.rpBook .rp .rpTests p {
+  margin: 0.45em 0 0.22em;
+}
+.rpTests small,
+.rpBook .rp .rpNote {
+  font-size: 0.88em;
+  color: #5f7085;
+}
+.rpBook .rp .rpNote {
+  margin-top: 1.15em;
+}
+.rpState {
+  font-size: 0.85em;
+  padding: 0.14em 0.8em;
+  background: #eff3f8;
+  color: #425b80;
+  border-radius: 4px;
+  font-weight: 550;
+}
+.rpState.ok {
+  color: #0a6f57;
+  background: #e1f6ed;
+}
+.rpState.warn {
+  color: #95520a;
+  background: #fff1da;
+}
+.rpBook .rp .rpDecision {
+  margin-top: 0.9em;
+  padding: 1em 1.15em;
+  background: #edf3ff;
+  color: #163c87;
+  border-radius: 8px;
+}
+.rpDecision span {
+  margin-left: 1em;
+  font-size: 0.9em;
+  display: inline-block;
+}
+.rpBook .rp .rpDecision p {
+  margin-top: 0.35em;
+  color: #314f72;
+}
+.rpBook .rp .rpFoot {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.05em;
+  margin-top: 1.75em;
+}
+.rpFoot b {
+  font-weight: 550;
+}
+@media screen and (max-width: 600px) {
+  .reportFile {
+    padding: 0;
+  }
+  .rpBook .rp {
+    padding: 18px;
+    font-size: 13px;
+  }
+  .rpBook .rp h2 {
+    font-size: 1.58em;
+  }
+  .rpBook .rp dl > div {
+    gap: 0.45em;
+    grid-template-columns: 4.8em 1fr;
+  }
+  .rpBook .rp .rpFlow {
+    padding: 11px 13px;
+  }
+  .rpDecision span {
+    display: block;
+    margin: 4px 0;
+  }
+}
+@media print {
+  @page trialDocument {
+    size: A4 portrait;
+    margin: 13mm 15mm;
+  }
+  body.pilot,
+  body.reportFile {
+    page: trialDocument;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  body.pilot > *:not(#app),
+  .pilot #app > *:not(.trial),
+  .pilot .trialTop,
+  .pilot .trialBar,
+  .pilot .trialControl {
+    display: none !important;
+  }
+  .pilot #app,
+  .pilot .trial,
+  .pilot .trialGrid,
+  .pilot .trialDoc,
+  .rpBook {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  .rpBook article.rp,
+  .rpBook .rp + .rp {
+    display: block !important;
+    box-shadow: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    font-size: 10pt;
+    line-height: 1.52;
+  }
+  .rpBook .rp + .rp {
+    break-before: page;
+  }
+  .rpBook .rp .rpBrand {
+    padding-bottom: 8pt;
+  }
+  .rpBook .rp .rpMeta {
+    margin-top: 8pt;
+  }
+  .rpBook .rp h2 {
+    font-size: 18pt;
+    margin: 8pt 0;
+  }
+  .rpBook .rp h3 {
+    margin-top: 11pt;
+  }
+  .rpBook .rp .rpFlow {
+    padding: 7pt 9pt;
+  }
+  .rpBook .rp dl > div,
+  .rpTests section {
+    padding: 5pt 0;
+  }
+  .rpBook .rp .rpDecision,
+  .rpBook .rp .rpBound {
+    padding: 7pt 10pt;
+  }
+  .rpBook .rp .rpFoot {
+    margin-top: 12pt;
+    padding-top: 8pt;
+  }
+}
+</style></head><body class="reportFile"><main class="rpBook"><article class="rp" aria-label="试点方案概览"><div class="rpBrand"><b><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="13" fill="#244de9"/><path fill="#fff" d="M8 12h9l7 9 7-9h9L28 27l7 9h-9l-7-9L8 12Z"/><path fill="#7ee3ff" d="m8 36 8-10 5 6-3 4H8ZM32 27l8-10v12l-4 4-4-6Z"/></svg>向唯课堂</b><span>试点方案　 /　 01</span></div>
+    <div class="rpMeta"><span>教学试点样例（模拟小班）</span><span>2026-12-21　·　讨论稿</span></div>
+    <h2>到课核对与缺席补课</h2><p class="rpLead">教务能从一张名单区分出席、缺席和已补课的学生，明确下一步跟进对象。</p>
+    <ol class="rpFlow"><li>教务发布课表</li><li>老师开课</li><li>学生签到</li><li>教务指派补课</li><li>学生回看</li><li>平台核对</li></ol>
+    <h3><span>01</span>首轮范围</h3>
+    <dl><div><dt>接入建议</dt><dd>微信群和表格。从最小班级名册开始，约定课次编号和老师权限。微信通知与账号绑定另行核实。</dd></div><div><dt>授课验证</dt><dd>小班互动。用同一课次的两名测试学生，一人签到、一人缺席，核对补课名单。</dd></div><div><dt>验收约定</dt><dd>示范课按有效观看覆盖 95% 核对补课完成情况。保留原始签到，禁止重复计数。</dd></div></dl>
+    <h3><span>02</span>实施分工与交付物</h3><dl><div><dt>机构准备</dt><dd>教务负责人和授课老师提供一份脱敏课表、演示名单和机构的补课完成规则。</dd></div><div><dt>向唯验证</dt><dd>按约定流程配置测试样例，整理三端课表对照、出勤和补课名单、观看区间与导出表。</dd></div><div><dt>共同复核</dt><dd>对照原始记录核查差异，形成问题清单、复测记录和下一步建议。</dd></div></dl>
+    <div class="rpDecision"><b>本轮建议　·　待验证</b><p>先核对测试账号与资料授权，按清单逐项记录实际结果。</p></div>
+    <h3><span>03</span>演示与实施边界</h3><div class="rpBound">单席位模拟签到。补课使用示范微课，覆盖 95% 计为完成。跨设备同步、账号隔离、云回放与外部通知待接入。 首轮暂不含全校课表迁移、自动群发通知与收费。数据留存、正式环境、排期与费用待双方确认。</div><div class="rpFoot"><b>湖南向唯科技有限公司</b><span>向唯课堂　 /　 01 — 02</span></div></article>
+    <article class="rp" aria-label="试点验收清单"><div class="rpBrand"><b><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="13" fill="#244de9"/><path fill="#fff" d="M8 12h9l7 9 7-9h9L28 27l7 9h-9l-7-9L8 12Z"/><path fill="#7ee3ff" d="m8 36 8-10 5 6-3 4H8ZM32 27l8-10v12l-4 4-4-6Z"/></svg>向唯课堂</b><span>验收记录　 /　 02</span></div>
+    <div class="rpMeta"><span>教学试点样例（模拟小班）</span><span>2026-12-21　·　讨论稿</span></div>
+    <h2>到课核对与缺席补课 · 验收清单</h2><p class="rpLead">分别核对应到、签到、已安排补课、已完成补课的人数。记录教务整理名单和逐一跟进的时间。覆盖率只反映播放，不代表学会。</p>
+    <div class="rpBound"><b>验收约定　</b>示范课按有效观看覆盖 95% 核对补课完成情况。保留原始签到，禁止重复计数。</div>
+    <div class="rpTests"><section><div><b>01　课表一致</b><strong class="rpState ">待验证</strong></div><p>调整一节课后，平台、教师和学生看到的课次、时间与权限一致。</p><small>核对材料　三端课表对照　 /　 现场记录　待补充</small></section><section><div><b>02　缺席识别</b><strong class="rpState ">待验证</strong></div><p>两人中仅一人签到。教务只为缺席者安排补课，重复签到不增加人数。</p><small>核对材料　出勤和补课名单　 /　 现场记录　待补充</small></section><section><div><b>03　补课核销</b><strong class="rpState ">待验证</strong></div><p>跳到片尾不计完成。达到约定进度后保留缺席事实，导出明细与页面一致。</p><small>核对材料　观看区间与导出表　 /　 现场记录　待补充</small></section></div>
+    <dl><div><dt>实测用时</dt><dd>用时待实测。请按相同工作量记录人工和试点流程的总分钟数。</dd></div></dl>
+    <div class="rpDecision"><b>评审建议　·　待验证</b><span>0 / 3 项有依据且符合</span><p>先核对测试账号与资料授权，按清单逐项记录实际结果。</p></div>
+    <p class="rpNote">仅供试点评审，结果由现场人员填写，正式验收以双方确认为准。</p><div class="rpFoot"><b>湖南向唯科技有限公司</b><span>向唯课堂　 /　 02 — 02</span></div></article></main></body></html>

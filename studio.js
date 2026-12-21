@@ -132,7 +132,7 @@ function gallery(agent) {
   app.innerHTML = `<section class="cinema"><div class="plate"></div><canvas aria-hidden="true" id="typeLayer"></canvas><div class="guides"></div>
  <div class="scene"><div class="statement" id="statement"></div><div class="series" aria-label="精选项目">${shortcuts}</div></div>
  <div class="sceneBase"><div><button id="pauseMotion" aria-label="暂停动效"></button> XIANGWEI &nbsp;/&nbsp; PROJECTS</div><button id="browse">浏览全部 ${all.length} 个场景　↓</button><span>09 YRS　/　开发经验</span></div></section>
- <section class="catalog" id="projects"><div class="line heading"><div><small>PROJECT INDEX　 /　2026</small><h2>案例索引 <sup id="total"></sup></h2></div><input type="search" id="query" aria-label="搜索案例" placeholder="搜索行业、产品或功能"></div>
+ <section class="catalog" id="projects"><div class="line heading"><div><small>PROJECT INDEX　 /　2026</small><h2>案例索引 <sup id="total"></sup></h2></div><div class="catalogQuery"><input type="search" id="query" aria-label="搜索案例" placeholder="搜索行业、产品或功能"><button id="clearIndex" hidden>重置筛选</button></div></div>
  <div id="filter">${['全部', ...Object.keys(groupNames)].map((c) => `<button data-kind="${c}">${c}</button>`).join('')}</div>
  <div id="grid"></div><p class="footnote">行业演示使用虚构数据。公开作品在新窗口打开。项目数按可演示的业务场景统计，9 年为开发者从业经验。</p></section>`;
   function feature(index) {
@@ -154,14 +154,35 @@ function gallery(agent) {
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
   $('browse').onclick = scroll;
-  let category = agent ? 'AI 应用' : '全部',
+  const indexKey = agent ? 'xw-index-agents' : 'xw-index';
+  let prior;
+  try {
+    prior = JSON.parse(sessionStorage.getItem(indexKey));
+  } catch {}
+  let category = ['全部', ...Object.keys(groupNames)].includes(prior?.category)
+      ? prior.category
+      : agent
+        ? 'AI 应用'
+        : '全部',
+    search = typeof prior?.search === 'string' ? prior.search : '';
+  $('query').value = search;
+  $('clearIndex').onclick = () => {
     search = '';
+    category = '全部';
+    $('query').value = '';
+    render();
+    $('query').focus();
+  };
   function render() {
     const found = all.filter(
       (d) =>
         (category === '全部' || d[2] === category) &&
         d.slice(1, 4).join(' ').toLowerCase().includes(search.toLowerCase()),
     );
+    $('clearIndex').hidden = !search && category === '全部';
+    try {
+      sessionStorage.setItem(indexKey, JSON.stringify({ category, search }));
+    } catch {}
     $('total').textContent = numbers(found.length);
     $('filter')
       .querySelectorAll('button')
@@ -174,7 +195,8 @@ function gallery(agent) {
           ) => `<a class="projectLine" href="${link(d)}" ${ext(d) ? 'target="_blank" rel="noopener"' : ''}>
  <span class="serial">${numbers(all.indexOf(d) + 1)}</span><span class="sector">${d[2]}<small>${groupNames[d[2]]}</small></span><h3>${d[1]}</h3><p>${d[3]}</p><span class="visit">${ext(d) ? '公开作品' : '行业演示'}　<i>${ext(d) ? '↗' : '→'}</i></span></a>`,
         )
-        .join('') || '<p>暂无匹配项目，试试搜索「工单」。</p>';
+        .join('') ||
+      '<p class="emptyIndex" role="status">没有匹配的案例。试试「课堂」「库存」，或重置筛选。</p>';
   }
   $('filter').onclick = (e) => {
     if (e.target.dataset.kind) {

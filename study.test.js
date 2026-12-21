@@ -125,9 +125,9 @@ test('没有工时不估收益，正负差值按实测计算', () => {
   assert.match(Pilot.delta(10, 15, '备课'), /增加 5/);
   assert.match(Pilot.delta(0, 0, '备课'), /用时相同/);
 });
-test('五种客户目标和不同对接方式生成独立的验收建议', () => {
+test('六种客户目标和不同对接方式生成独立的验收建议', () => {
   const goals = new Set();
-  for (let aim = 0; aim < 5; aim++)
+  for (let aim = 0; aim < 6; aim++)
     for (let context = 0; context < 4; context++)
       for (let mode = 0; mode < 4; mode++) {
         const r = Object.fromEntries(Pilot.plan({ aim, context, mode }));
@@ -135,7 +135,7 @@ test('五种客户目标和不同对接方式生成独立的验收建议', () =>
         assert.match(r.工时对照, /待实测/);
         goals.add(r.验收动作);
       }
-  assert.equal(goals.size, 5);
+  assert.equal(goals.size, 6);
 });
 
 const Tour = require('./tour');
