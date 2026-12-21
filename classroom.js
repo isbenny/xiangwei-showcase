@@ -42,6 +42,14 @@ const courses = [
 function classroom(student) {
   const cid = Number(location.hash.split('/')[1]) || 0;
   const courseId = courses[cid] ? cid : 0;
+  const entry = SchoolFlow.read(courseId);
+  const requested = location.hash.split('/')[2];
+  const room = !student && entry.phase === 'ready' ? entry.room : null;
+  if (!student && requested && room?.id !== requested) {
+    app.innerHTML =
+      '<div class="campDesk"><h1>课表已更新</h1><p>该课堂已开课或排期已调整。</p><a class="btn" href="#experience">返回体验课堂</a></div>';
+    return () => {};
+  }
   const seats = () => SchoolFlow.members(Academy.roster(), state.course);
   let person = Academy.active();
   let stopRecording = null;
@@ -53,6 +61,7 @@ function classroom(student) {
   const who = student ? '学生端' : '教师端';
   let state = {
     course: courseId,
+    room,
     person,
     stage: 'ready',
     page: 0,
@@ -90,11 +99,12 @@ function classroom(student) {
       ? '<a class="campLink" id="backStudent" href="#student">← 我的课堂</a>'
       : Academy.header('live')) +
     head(
-      '互动直播课堂',
+      esc(room?.title || '互动直播课堂'),
       '教育培训',
       `<div class="tools"><span class="badge">${who}</span>${student ? '' : '<a id="twin" class="btn" target="_blank" rel="noopener">打开学生端 ↗</a>'}</div>`,
     ) +
     `<p class="subtitle" id="hint"></p>
+ <div class="xpLive"><span id="xpName"></span><span id="xpRtt" title="课堂消息在两个本机窗口间往返，最近 10 次的中位数"></span>${student ? '' : `<div class="tools">${room ? '<button id="inviteClass">复制邀请</button>' : ''}<a class="campLink" target="_blank" rel="noopener" href="#experience/check">设备检测 ↗</a></div>`}</div>
  <div class="classTop surface"><div class="tools"><select id="course" aria-label="选择课程">${courses.map((v, i) => `<option value="${i}">${v.title} · ${Academy.titles[i]}</option>`).join('')}</select>${student ? '<span id="seatName"></span>' : '<select id="seat" aria-label="模拟听课学生"></select>'}<span id="status"></span><b id="clock">00:00</b></div><div class="tools"><button id="capture" hidden>录制课件</button><span id="recordState"></span><div class="tools" id="session"></div></div></div>
  <div class="classLayout"><div><section class="board"><div id="slide"></div><canvas id="ink" width="1280" height="720" aria-label="讲师批注层"></canvas></section>
  <div class="surface slideNav"><div class="tools"><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div><button id="liveMark" hidden>这里没听懂</button><div class="tools" id="chalk"></div></div>
@@ -102,6 +112,10 @@ function classroom(student) {
  <aside class="surface activity"><div id="videoTools" hidden><button id="testStream">视频演示</button></div><div id="mediaBox" hidden><img id="frameImage" alt="实时测试画面"><div class="line"><small id="streamState"></small><button id="stopStream">停止视频</button></div></div><div class="line"><h2>课堂互动</h2><small id="attendance"></small></div><div id="quiz"></div>
  <div class="line"><h3>课堂讨论</h3><button id="ask" class="lite"></button></div><div id="feed" aria-live="polite"></div><form id="chat"><input id="msg" aria-label="课堂消息" placeholder="输入课堂消息" maxlength="100" autocomplete="off"><button class="btn">发送</button></form></aside></div>`;
   if (!student) {
+    if ($('inviteClass')) {
+      $('inviteClass').hidden = location.protocol === 'file:' || !bc;
+      $('inviteClass').onclick = () => Experience.copy(Experience.invite(entry));
+    }
     $('twin').href = '#student/' + token;
     function refreshSeats() {
       const list = seats(),
@@ -160,7 +174,14 @@ function classroom(student) {
   function event(type, value, from) {
     const c = lesson();
     if (type === 'start' && state.stage === 'ready' && from === '讲师') {
-      const failure = SchoolFlow.start(state.course, person, token, Academy.roster());
+      const failure = SchoolFlow.start(
+        state.course,
+        person,
+        token,
+        Academy.roster(),
+        Date.now(),
+        room?.id ?? null,
+      );
       if (failure) return note(failure);
       state.firstPage = state.page;
       state.stage = 'live';
@@ -227,8 +248,40 @@ function classroom(student) {
       send({ type, value });
     } else event(type, value, role);
   }
+  const samples = [];
+  let pendingPing = null,
+    lastAck = 0;
+  function probe() {
+    if (!bc || location.protocol === 'file:' || ended()) return;
+    const now = performance.now();
+    if (now - lastAck > 6500 || !lastAck) {
+      samples.length = 0;
+      $('xpRtt').textContent = '双窗口往返 · 等待连接';
+    }
+    pendingPing = now;
+    send({ ping: now, student });
+  }
   if (bc)
     bc.onmessage = ({ data }) => {
+      if (typeof data.ping === 'number' && data.student !== student) {
+        send({ ack: data.ping, student });
+        return;
+      }
+      if (data.ack !== undefined) {
+        if (data.student !== student && data.ack === pendingPing && !ended()) {
+          lastAck = performance.now();
+          samples.push(lastAck - pendingPing);
+          pendingPing = null;
+          if (samples.length > 10) samples.shift();
+          const sorted = [...samples].sort((a, b) => a - b);
+          const n = sorted.length - 1;
+          $('xpRtt').textContent =
+            '本机双窗口往返 · ' +
+            ((sorted[Math.floor(n / 2)] + sorted[Math.ceil(n / 2)]) / 2).toFixed(1) +
+            ' ms';
+        }
+        return;
+      }
       if (data.media) {
         if (student && data.media === 'ready') send({ media: 'hello' });
         else media.signal(data);
@@ -244,8 +297,8 @@ function classroom(student) {
           if (state.stage === 'ready') playback = -1;
           render();
         }
-        if (data.path && running()) {
-          state.ink[state.page].push(data.path);
+        if (data.stroke && running() && data.page === state.page) {
+          state.ink[state.page][data.index] = data.stroke;
           paint();
         }
         if (data.bye) {
@@ -274,7 +327,14 @@ function classroom(student) {
       context.stroke();
     }
   }
-  let path = null;
+  let path = null,
+    nextStroke;
+  function sendStroke() {
+    cancelAnimationFrame(nextStroke);
+    nextStroke = null;
+    if (path && channelLive)
+      send({ stroke: path, page: state.page, index: state.ink[state.page].length - 1 });
+  }
   function point(e) {
     const b = $('ink').getBoundingClientRect();
     return [((e.clientX - b.left) * 1280) / b.width, ((e.clientY - b.top) * 720) / b.height];
@@ -288,11 +348,12 @@ function classroom(student) {
   $('ink').onpointermove = (e) => {
     if (path && path.length < 1200) {
       path.push(point(e));
+      if (!nextStroke) nextStroke = requestAnimationFrame(sendStroke);
       paint();
     }
   };
   $('ink').onpointerup = $('ink').onpointercancel = () => {
-    if (path) send({ path });
+    if (path) sendStroke();
     path = null;
   };
   function turn(delta) {
@@ -375,7 +436,20 @@ function classroom(student) {
         '同浏览器模拟一个学生席位，录制仅含课件和批注。';
     }
     $('course').value = state.course;
-    $('course').disabled = student || live || end;
+    $('course').disabled = student || live || end || !!room;
+    $('xpName').textContent = state.room
+      ? (student ? state.room.title + ' · ' : '') +
+        '课堂号 ' +
+        Experience.split(state.room.id) +
+        (state.room.assistant ? '　助教 ' + state.room.assistant : '')
+      : '向唯课堂';
+    if (end) {
+      if (!state.syncSummary && samples.length)
+        state.syncSummary = $('xpRtt').textContent + '（最近 ' + samples.length + ' 次中位数）';
+      $('xpRtt').textContent = state.syncSummary || '';
+      if ($('inviteClass')) $('inviteClass').hidden = true;
+      if ($('twin')) $('twin').hidden = true;
+    }
     $('status').textContent = live ? '● 授课中' : end ? '已结课' : '待开课';
     $('status').className = live ? 'live' : '';
     $('clock').textContent = elapsed();
@@ -396,7 +470,8 @@ function classroom(student) {
     if ($('newClass'))
       $('newClass').onclick = () => {
         if (confirm('开启新演示后当前课堂记录将不再展示，请先导出需要的报告。继续吗？')) {
-          renderRoute();
+          if (room) location.hash = 'experience/create/' + state.course;
+          else renderRoute();
         }
       };
     if ($('changeRole'))
@@ -478,15 +553,16 @@ function classroom(student) {
     if (end) {
       const lines = [
         ['课程', c.title],
-        ['主题', c.topic],
+        ['主题', state.room?.title || c.topic],
         ['授课时长', elapsed()],
+        ['同浏览器消息往返', state.syncSummary || '无双窗口测量'],
         ['签到', joined ? '1 人' : '0 人'],
         ['测验结果', stat()],
         ['学员答案', choices()],
         ['讨论消息', state.chat.length + ' 条'],
       ];
       $('review').innerHTML =
-        `<div class="reviewHero"><small>AI 课堂笔记　/　讲义与互动提取</small><h3>${Mentor.units[state.course][state.focus ?? 1][0]}</h3><p>${Mentor.units[state.course][state.focus ?? 1][2]}</p><div class="tools">${student ? `<a class="btn" href="#notes/${state.course}">打开课堂笔记</a>` : `<a class="btn" href="#notes/${state.course}/teacher">审阅并发放笔记</a>${stopRecording ? '正在保存录播…' : `<a href="#clips/${state.course}/recent">剪辑本课</a>`}<a href="#clips/${state.course}/xhs">生成小红书图文</a>`}</div></div><div class="line">${student ? '<h2>我的课堂回顾</h2>' : '<h2>课后报告</h2><button id="saveClass">导出 CSV ↓</button>'}</div><p>授课 ${elapsed()}　·　签到 ${Number(joined)} 人　·　答题${stat()}　·　讨论 ${state.chat.length} 条</p><p>${stat() === '正确' ? '建议让学员复述思路，迁移到新题。' : '建议复习「' + c.unit + '」并补做随堂测验。'}</p>${student ? `<a class="btn" href="#learn/${state.course}">看录播与交作业 →</a> <a href="#growth/${state.course}">学习记录</a>` : `<a class="btn" href="#platform/${state.course}/follow">查看到课与补课 →</a>　<a href="#care/${state.course}">跟进错题</a>　<button id="assistant">生成 AI 助教指令 ↗</button>`}`;
+        `<div class="reviewHero"><small>AI 课堂笔记　/　讲义与互动提取</small><h3>${Mentor.units[state.course][state.focus ?? 1][0]}</h3><p>${Mentor.units[state.course][state.focus ?? 1][2]}</p><div class="tools">${student ? `<a class="btn" href="#notes/${state.course}">打开课堂笔记</a>` : `<a class="btn" href="#notes/${state.course}/teacher">审阅并发放笔记</a>${stopRecording ? '正在保存录播…' : `<a href="#clips/${state.course}/recent">剪辑本课</a>`}<a href="#clips/${state.course}/xhs">生成小红书图文</a>${state.course === 0 ? '<a href="#geo">制作 GEO 招生页</a>' : ''}`}</div></div><div class="line">${student ? '<h2>我的课堂回顾</h2>' : '<h2>课后报告</h2><button id="saveClass">导出 CSV ↓</button>'}</div><p>授课 ${elapsed()}　·　签到 ${Number(joined)} 人　·　答题${stat()}　·　讨论 ${state.chat.length} 条</p><p>${stat() === '正确' ? '建议让学员复述思路，迁移到新题。' : '建议复习「' + c.unit + '」并补做随堂测验。'}</p>${student ? `<a class="btn" href="#learn/${state.course}">看录播与交作业 →</a> <a href="#growth/${state.course}">学习记录</a>` : `<a class="btn" href="#platform/${state.course}/follow">查看到课与补课 →</a>　<a href="#care/${state.course}">跟进错题</a>　<button id="assistant">生成 AI 助教指令 ↗</button>`}`;
       if (!student)
         $('saveClass').onclick = () =>
           download(
@@ -519,6 +595,8 @@ function classroom(student) {
   }
   document.addEventListener('click', keepLesson, true);
   let tick = 0;
+  probe();
+  const heartbeat = setInterval(probe, 2000);
   const clock = setInterval(() => {
     if (running()) {
       $('clock').textContent = elapsed();
@@ -536,6 +614,8 @@ function classroom(student) {
     channelLive = false;
     bc?.close();
     clearInterval(clock);
+    clearInterval(heartbeat);
+    cancelAnimationFrame(nextStroke);
     document.removeEventListener('click', keepLesson, true);
   }
   window.addEventListener('pagehide', quit, { once: true });

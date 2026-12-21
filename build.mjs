@@ -1,6 +1,7 @@
 // Inline local UI code once. The web entry keeps browser classroom sync and on-demand
 // media, while the file: version embeds all media for network-independent meetings.
 import { readFileSync, writeFileSync } from 'node:fs';
+import Geo from './geo.js';
 import { fileURLToPath } from 'node:url';
 const read = (name) => readFileSync(new URL(name, import.meta.url));
 const data = (name, type) => 'data:' + type + ';base64,' + read(name).toString('base64');
@@ -44,4 +45,5 @@ function output(name, html) {
   console.log(name, Buffer.byteLength(html), 'bytes');
 }
 output('classroom.html', online);
+output('garden.html', Geo.render(Geo.example));
 if (!process.argv.includes('--check')) output('xiangwei-demo.html', offline);

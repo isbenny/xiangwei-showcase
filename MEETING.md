@@ -1,18 +1,26 @@
 # 向唯课堂｜客户演示与试点确认单
 
-湖南向唯科技有限公司　·　[三端总览](https://isbenny.github.io/xiangwei-showcase/?v=1.5#education)　·　[系统架构](https://isbenny.github.io/xiangwei-showcase/?v=1.5#architecture)　·　[试点方案](https://isbenny.github.io/xiangwei-showcase/?v=1.5#pilot)
+湖南向唯科技有限公司　·　[三端总览](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#education)　·　[系统架构](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#architecture)　·　[试点方案](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#pilot)
 
 **开场**　你们一节课结束后，谁负责找出缺席学生？他看完回放、交了作业以后，班主任现在要去几个地方确认？
 
+## 从客户最关心的问题开场
+
+| 客户想确认 | 现场演示 | 说明边界 |
+| --- | --- | --- |
+| 会不会卡？ | [课前检测](https://isbenny.github.io/xiangwei-showcase/classroom.html#experience/check) 播放样片，导出检测记录。再打开[云端互动课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html#experience/cloud)，请客户看创建和进入两个流程。 | 样片指标限本机。云端为第三方独立体验，跨网音视频需要双方授权后另测。 |
+| 讲师和教务要重复录入吗？ | [创建向唯课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html#experience/create)，保留教师窗口。学生在同一浏览器打开[入场页](https://isbenny.github.io/xiangwei-showcase/classroom.html#experience/join)，用九位号候课。开课、签到、答题、结课后去平台端核对。 | 演示一个学生席位。请只复制向唯邀请，勿展示个人云端链接。 |
+| 一节好课如何带来试听？ | 打开[GEO 招生](https://isbenny.github.io/xiangwei-showcase/classroom.html#geo)，问「孩子听完有练习吗」，再问尚未确认的费用。看资料缺口，再从[公开课问答](https://isbenny.github.io/xiangwei-showcase/garden.html)进入试听。 | 只导出已确认的公开内容。未主动向搜索引擎提交，不能承诺被推荐。 |
+
 ## 先把同一节课走完
 
-1. 在[平台端](https://isbenny.github.io/xiangwei-showcase/?v=1.5#platform)选「小学数学」，发布课表。更改示范老师的昵称，切到教师端和学生端，确认两边的时间与昵称一致。
-2. 在[教师端](https://isbenny.github.io/xiangwei-showcase/?v=1.5#teacher)进入直播教室，选一个学生席位，开始上课、发布随堂测验。打开学生端窗口，签到、答题，回教师端公布答案并结课。离线 HTML 用同页角色切换。
-3. 点「查看到课与补课」。任选未到课的学生，点「安排补课」和「查看补课任务」。在[学生端](https://isbenny.github.io/xiangwei-showcase/?v=1.5#student)点「去补课」，播放示范微课并提交一份演示作业。
+1. 在[平台端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#platform)选「小学数学」，发布课表。更改示范老师的昵称，切到教师端和学生端，确认两边的时间与昵称一致。
+2. 在[教师端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#teacher)进入直播教室，选一个学生席位，开始上课、发布随堂测验。打开学生端窗口，签到、答题，回教师端公布答案并结课。离线 HTML 用同页角色切换。
+3. 点「查看到课与补课」。任选未到课的学生，点「安排补课」和「查看补课任务」。在[学生端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#student)点「去补课」，播放示范微课并提交一份演示作业。
 4. 教师核对作业并写评语，学生看反馈。平台核对同一行的「未到课」「已完成」和「已批改」。补课只代表观看进度，学习结果请看作业与复练。
 5. 点「用本节结果生成试点方案」，由教务核对汇总。选客户已有平台与授课形式，再讨论用哪节授权课程、哪些终端来试。工时没有实测就留空。
 
-**只想先看教学效果时，打开[花圃互动示范课](https://isbenny.github.io/xiangwei-showcase/?v=1.5#tour)。**
+**只想先看教学效果时，打开[花圃互动示范课](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#tour)。**
 
 1. **看讲解。** 在花圃图上切换「围一圈」与「铺一面」，观察边线和方格。点「做一道随堂题」。
 2. **随堂答题。** 长 6 米、宽 4 米的花圃需要多长的围栏？让客户自行选择。10 米只加了一条长和一条宽，24 米混淆了周长与面积，20 米正确。
@@ -23,17 +31,17 @@
 
 | 如果对方关心 | 现场只做这个动作 |
 | --- | --- |
-| 直播如何组织 | 打开[直播教室](https://isbenny.github.io/xiangwei-showcase/?v=1.5#live/0)，开课、录制课件、发布测验。切换学员视角签到、举手、答题，再回讲师端结束课程。 |
-| 会员能否补课 | 先在学生端选择「体验学员 · 普通」，打开[会员录播课](https://isbenny.github.io/xiangwei-showcase/?v=1.5#learn/2)，再切换到演示会员。确认课程到期后的观看、补交和重交规则。 |
-| 学员遇到难点 | [录播](https://isbenny.github.io/xiangwei-showcase/?v=1.5#learn/0/2)里点击「这里没听懂」，从「我的标记」回看同一秒。打开[课堂笔记](https://isbenny.github.io/xiangwei-showcase/?v=1.5#notes/0)问「周长和面积有什么区别？」。 |
-| 老师备课和批改 | [整理笔记](https://isbenny.github.io/xiangwei-showcase/?v=1.5#notes/0/teacher)时对照原文，修改并发放。或在[作业页](https://isbenny.github.io/xiangwei-showcase/?v=1.5#learn/0)提交「围栏 13 米，草皮 36 平方米」，让老师指出漏算的两条边并退回。重交时写出周长 26 米、面积 36 平方米及计算过程。 |
-| 招生素材 | 在[图文工坊](https://isbenny.github.io/xiangwei-showcase/?v=1.5#clips/0/xhs)切换风格，检查六页图文的例题与解析。也可从[创作室](https://isbenny.github.io/xiangwei-showcase/?v=1.5#clips/0)选片段制作无声竖屏短片。不自动发布。 |
+| 直播如何组织 | 打开[直播教室](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#live/0)，开课、录制课件、发布测验。切换学员视角签到、举手、答题，再回讲师端结束课程。 |
+| 会员能否补课 | 先在学生端选择「体验学员 · 普通」，打开[会员录播课](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#learn/2)，再切换到演示会员。确认课程到期后的观看、补交和重交规则。 |
+| 学员遇到难点 | [录播](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#learn/0/2)里点击「这里没听懂」，从「我的标记」回看同一秒。打开[课堂笔记](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#notes/0)问「周长和面积有什么区别？」。 |
+| 老师备课和批改 | [整理笔记](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#notes/0/teacher)时对照原文，修改并发放。或在[作业页](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#learn/0)提交「围栏 13 米，草皮 36 平方米」，让老师指出漏算的两条边并退回。重交时写出周长 26 米、面积 36 平方米及计算过程。 |
+| 招生素材 | 在[图文工坊](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#clips/0/xhs)切换风格，检查六页图文的例题与解析。也可从[创作室](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#clips/0)选片段制作无声竖屏短片。不自动发布。 |
 
 **收尾**　你们想先用哪一门课验证？在「试点方案」选择一个目标、已有平台和授课形式，核对验收动作。工时未实测时请留空。只带走一页双方认可的试点讨论稿。
 
 ## 会前准备
 
-用桌面 Chrome 打开[公开版](https://isbenny.github.io/xiangwei-showcase/?v=1.5#education)，或下载[离线单文件](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.5.0/xiangwei-demo.html)。[Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.5.0/xiangwei-classroom-mac.zip)解压后运行「向唯课堂.command」，需 Node.js 20+。本机生成需要已运行的 Ollama 和已安装的 `qwen3:4b`。可提前用一段脱敏讲义试一次。
+用桌面 Chrome 打开[公开版](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#education)，或下载[离线单文件](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.5.0/xiangwei-demo.html)。[Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.5.0/xiangwei-classroom-mac.zip)解压后运行「向唯课堂.command」，需 Node.js 20+。本机生成需要已运行的 Ollama 和已安装的 `qwen3:4b`。可提前用一段脱敏讲义试一次。
 
 同一流程请在同一浏览器、同一站点内演示。页面模拟角色切换，使用虚构学员。公开网页和离线 HTML 使用讲义提取、检索与预设讲评。录制只含课件和批注，示范课无声。真实推流、教师人声转写和跨设备送达仍需接入。
 

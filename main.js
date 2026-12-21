@@ -24,7 +24,11 @@ function download(file, text) {
   a.download = file;
   a.href = URL.createObjectURL(
     new Blob([text], {
-      type: file.endsWith('csv') ? 'text/csv;charset=utf-8' : 'text/plain;charset=utf-8',
+      type: file.endsWith('csv')
+        ? 'text/csv;charset=utf-8'
+        : file.endsWith('.html')
+          ? 'text/html;charset=utf-8'
+          : 'text/plain;charset=utf-8',
     }),
   );
   a.click();
@@ -240,7 +244,7 @@ function renderRoute() {
   ];
   const academy =
     workspace.includes(route) ||
-    ['live', 'attendee', 'tour', 'education', 'architecture'].includes(route);
+    ['live', 'attendee', 'tour', 'education', 'architecture', 'experience', 'geo'].includes(route);
   document
     .querySelectorAll('header nav a')
     .forEach((a) =>
@@ -257,13 +261,15 @@ function renderRoute() {
       ? 'academy ' +
         (route === 'tour'
           ? 'education tour'
-          : route === 'education' || route === 'architecture'
+          : ['education', 'architecture', 'experience'].includes(route)
             ? 'campus ' + route + 'Home'
             : route)
       : route === 'agent'
         ? 'advisor'
         : 'portfolio';
   if (route === 'education') Campus.home();
+  else if (route === 'experience') cleanup = Experience.view();
+  else if (route === 'geo') Geo.view();
   else if (route === 'architecture') Campus.architecture();
   else if (workspace.includes(route) || route === 'tour')
     cleanup = Academy.view(route, Number(segment));
@@ -283,6 +289,8 @@ function renderRoute() {
       ['platform', '平台端 · 排课和出勤'],
       ['teacher', '教师端 · 授课与批改'],
       ['student', '学生端 · 我的课堂'],
+      ['experience', '创建课堂 · 入课 · 设备检测 · 向唯云课堂'],
+      ['geo', 'GEO 招生 · 课程问答页'],
       ['tour', '互动示范课'],
       ['architecture', '系统架构'],
       ['live/0', '免费直播'],

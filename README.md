@@ -6,9 +6,15 @@
 
 17 个可演示场景，包含本站的 10 个交互演示和 7 个已有公开作品入口。全部示例均为虚构数据，场景数量不代表客户或交付项目数量。9 年为开发者软件外包从业经验。
 
-## 向唯课堂 1.5 · 在线教学系统
+## 向唯课堂 1.6 · 在线教学系统
 
-**[三端演示](https://isbenny.github.io/xiangwei-showcase/classroom.html#education)**　·　[系统架构](https://isbenny.github.io/xiangwei-showcase/classroom.html#architecture)　·　[架构与验收说明](ARCHITECTURE.md)　·　[Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.5.0/xiangwei-classroom-mac.zip)
+**[三端演示](https://isbenny.github.io/xiangwei-showcase/classroom.html#education)**　·　[系统架构](https://isbenny.github.io/xiangwei-showcase/classroom.html#architecture)　·　[架构与验收说明](ARCHITECTURE.md)　·　[Mac 演示包](https://github.com/isbenny/xiangwei-showcase/releases/download/v1.6.0/xiangwei-classroom-mac.zip)
+
+**[进入向唯课堂体验大厅](https://isbenny.github.io/xiangwei-showcase/classroom.html#experience)**　·　[课前检测](https://isbenny.github.io/xiangwei-showcase/classroom.html#experience/check)　·　[云端互动课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html#experience/cloud)　·　[GEO 招生](https://isbenny.github.io/xiangwei-showcase/classroom.html#geo)　·　[公开课问答样例](https://isbenny.github.io/xiangwei-showcase/garden.html)
+
+- **现场试课**　先播放六秒样片，保存本次首帧、掉帧和缓冲记录。创建课堂后，老师在主窗口开课，学生在同一浏览器的新窗口里输入九位课堂号。查看签到、测验和本机消息往返。
+- **云端互动**　站内可打开第三方课堂体验中心，也可以临时粘贴自己的邀请地址。需要联网，移动端优先独立打开。云端房间和出勤记录与向唯本机课表相互独立。
+- **GEO 招生**　把可公开的讲解和练习整理成课程问答，检查内容缺口，导出带结构化数据的静态网页。可手工核对公开答复的品牌提及和链接。实际收录与引用待验证。
 
 一节课结束，哪些学生没来，老师和教务如何知道他们补上了？
 

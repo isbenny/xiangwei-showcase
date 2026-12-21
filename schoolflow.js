@@ -94,10 +94,20 @@ const SchoolFlow = (() => {
     if (online(v, now)) return '请先结束当前课堂。';
     const error = check(input, [0, 1, 2].filter((n) => n !== i).map(read), now);
     if (error) return error;
+    if (
+      input.room &&
+      (!/^[1-9]\d{8}$/.test(input.room.id) ||
+        !input.room.title?.trim() ||
+        input.room.title.length > 40 ||
+        input.room.assistant?.length > 18 ||
+        [0, 1, 2].some((n) => read(n).room?.id === input.room.id))
+    )
+      return '请核对课堂名称与编号。';
     const { history, ...prior } = v;
     delete prior.token;
     write(i, {
       teacher: input.teacher,
+      ...(input.room ? { room: input.room } : {}),
       minutes: input.minutes,
       at: input.at,
       phase: 'ready',
@@ -106,8 +116,13 @@ const SchoolFlow = (() => {
     });
     return '';
   }
-  function start(i, person, token, people, now = Date.now()) {
+  function start(i, person, token, people, now = Date.now(), expectedRoom) {
     const v = read(i);
+    if (
+      expectedRoom !== undefined &&
+      (v.phase === 'ready' ? (v.room?.id ?? null) : null) !== expectedRoom
+    )
+      return '该课堂已更新，请从课表重新进入。';
     if (online(v, now)) return '本课已在另一个教师窗口开课。';
     if (!access(people[person], i)) return '请先为演示席位选择有听课权限的学员。';
     const { history, ...prior } = v;
@@ -116,6 +131,7 @@ const SchoolFlow = (() => {
       at: v.phase === 'ready' ? v.at : now,
       minutes: v.minutes,
       teacher: v.teacher,
+      ...(v.phase === 'ready' && v.room ? { room: v.room } : {}),
       revision: v.revision + 1,
       history: v.phase === 'ready' ? history : [prior, ...history],
       phase: 'live',

@@ -2,7 +2,7 @@
 const Campus = (() => {
   const F = SchoolFlow;
   const roles = [
-    ['platform', '平台端', '校长 · 教务', '排课与会员管理，核对出勤和补课进度。'],
+    ['platform', '平台端', '校长 · 教务', '安排课程、跟进出勤，制作 GEO 招生页。'],
     ['teacher', '教师端', '讲师 · 助教', '上课互动，审阅课堂笔记，批改与复练。'],
     ['student', '学生端', '在读学员', '进入课堂，回看难点，交作业看反馈。'],
   ];
@@ -25,6 +25,8 @@ const Campus = (() => {
     return `<div class="campBar"><a class="campBrand" href="#education"><img src="mark.svg" width="32" height="32" alt="">向唯课堂</a>
  <nav aria-label="演示导航">${[
    ['education', '三端总览'],
+   ['experience', '体验课堂'],
+   ['geo', 'GEO 招生'],
    ['architecture', '系统架构'],
    ['pilot', '试点方案'],
  ]
@@ -64,7 +66,7 @@ const Campus = (() => {
       shell('education') +
       `<div class="campWrap">
  <div class="campTitle"><div><h1>在线教学系统</h1><p>选择一个身份，从同一节课看排课、教学与课后跟进。</p></div>
- <a href="#tour" class="campAction">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 8l6 4-6 4z')} 体验互动示范课</a></div>
+ <div class="tools"><a class="campLink" href="#tour">花圃互动示范课</a><a href="#experience" class="campAction">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 8l6 4-6 4z')} 立即体验课堂</a></div></div>
  <div class="roleGrid">${roles.map(([url, name, who, text], n) => `<a class="roleCard tone${n}" href="#${url}">${preview(n, v)}<div class="roleText"><div><h2>${icons[n]}${name}</h2><small>${who}</small></div><p>${text}</p><strong>进入${name}${arrow}</strong></div></a>`).join('')}</div>
  <section class="pathLine"><div class="campRow"><h2>一节课的协作流程</h2><a href="#architecture">查看系统架构 ${arrow}</a></div>
  <ol>${[
@@ -82,7 +84,7 @@ const Campus = (() => {
     [
       '使用入口',
       ['平台端', '教师端', '学生端'],
-      ['排课与会员', '备课与授课', '签到与学习'],
+      ['排课、会员与 GEO 招生', '备课与授课', '签到与学习'],
       ['校长与教务权限', '教师与助教权限', '学员身份与课权'],
     ],
     [
@@ -94,7 +96,7 @@ const Campus = (() => {
     [
       '服务支撑',
       ['消息协作', '音视频', 'AI 辅助'],
-      ['同浏览器窗口同步', '本地课件录制与回看', '讲义检索与可选本机千问'],
+      ['同浏览器窗口同步', '样片实测与云教室体验', '讲义检索与可选本机千问'],
       ['事件回调、队列与重试', '互动直播、云录制与转码', '授权转写、模型与教师审核'],
     ],
     [
@@ -117,7 +119,7 @@ const Campus = (() => {
         .querySelectorAll('[data-layer]')
         .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.layer === n));
       $('archMap').innerHTML =
-        `<div class="archLegend"><b>${n ? '正式接入方案 · 待确认' : '当前演示 · 本地数据'}</b><span>${n ? '以下为拟建能力，需选型、联调与验收。' : '角色切换用于体验分工，不提供真实账户隔离。'}</span></div>
+        `<div class="archLegend"><b>${n ? '正式接入方案 · 待确认' : '当前演示 · 本地数据'}</b><span>${n ? '以下为拟建能力，需选型、联调与验收。' : '云教室由第三方独立运行，课堂数据不回传。角色切换仅演示分工。'}</span></div>
   ${layers.map(([label, names, a, b], j) => `<div class="archBand"><h2>${label}</h2><div>${names.map((name, k) => `<div class="tone${k}">${j === 0 ? `<a href="#${roles[k][0]}">${icons[k]}${name} ↗</a>` : `<b>${name}</b>`}<small>${(n ? b : a)[k]}</small></div>`).join('')}</div></div>`).join('')}
   <div class="archTrace"><b>${n ? '建议先验证' : '数据怎么回到教务'}</b><p>${n ? '先用机构账号核对入课权限，再用两台设备测试互动、断线重连、录制回调和回放。教师确认讲义后，再向指定班级发放。' : '教师开课后，学生签到写入当节名单。课后教务给未到学员安排补课，学生观看进度回到平台。学生作业经教师批改后，可在学生端查看评语。'}</p></div>`;
     };
@@ -163,8 +165,8 @@ const Campus = (() => {
   const lessonInfo = (
     v,
     i,
-  ) => `<div class="classInfo"><div>${tag(Academy.titles[i])} ${tag(F.state(v), F.online(v))}</div><h2>${courses[i].topic}</h2>
- <p>${clock}${time(v)}　·　${esc(v.teacher)}</p></div>`;
+  ) => `<div class="classInfo"><div>${tag(Academy.titles[i])} ${tag(F.state(v), F.online(v))}</div><h2>${esc(v.room?.title || courses[i].topic)}</h2>
+ <p>${clock}${time(v)}　·　${esc(v.teacher)}${v.room ? '　·　' + Experience.split(v.room.id) : ''}</p></div>`;
   function report(i, v, db) {
     const m = F.metrics(v, db.people, i, db.work),
       end = v.phase === 'end';
@@ -219,7 +221,7 @@ const Campus = (() => {
   function platform(i, v, db, activate) {
     app.innerHTML += `<div class="campDesk">
  <div class="campTitle"><div><h1>教务总览</h1><p>演示班级　/　北京时间</p></div>
- <a class="campLink" href="#people">管理学员与会员 ${arrow}</a></div>${courseTabs('platform', i)}
+ <div class="tools"><a class="campLink" href="#geo">GEO 招生</a><a class="campLink" href="#people">管理学员与会员 ${arrow}</a></div></div>${courseTabs('platform', i)}
  <section class="classLine tone0">${lessonInfo(v, i)}<div class="tools">
  <button id="editPlan" ${F.online(v) ? 'disabled' : ''}>${v.phase === 'end' ? '再排一节' : v.revision ? '调整排课' : '发布课表'}</button><a class="campAction" href="#teacher/${i}">查看教师端 ${arrow}</a></div></section>
  ${report(i, v, db)}</div>`;
@@ -287,7 +289,7 @@ const Campus = (() => {
       published = brief.published && brief.published.at === brief.draft?.at;
     const active = F.online(v);
     app.innerHTML += `<div class="campDesk">
- <div class="campTitle"><div><h1>授课工作台</h1><p>课程表　/　北京时间</p></div><a class="campLink" href="#platform/${i}">查看平台排课 ↗</a></div>
+ <div class="campTitle"><div><h1>授课工作台</h1><p>课程表　/　北京时间</p></div><div class="tools"><a class="campLink" href="#platform/${i}">查看平台排课</a><a class="campAction" href="#experience/create/${i}">＋ 创建课堂</a></div></div>
  ${courseTabs('teacher', i)}
  <section class="classLine tone1">${lessonInfo(v, i)}<div class="tools">${active ? '请回到正在授课的教师窗口' : `<a class="campAction" href="#live/${i}">${v.phase === 'end' ? '再开一节演示课' : v.phase === 'live' ? '重新开课' : '进入直播教室'} ${arrow}</a>`}</div></section>
  <div class="campColumns"><section class="campBlock"><h2>教学任务</h2>
@@ -379,5 +381,5 @@ const Campus = (() => {
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   }
-  return { home, architecture, mount };
+  return { home, architecture, mount, shell, icon };
 })();

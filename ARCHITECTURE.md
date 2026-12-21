@@ -1,14 +1,14 @@
 # 向唯课堂 · 三端分工与接入方案
 
-[演示总览](https://isbenny.github.io/xiangwei-showcase/?v=1.5#education)　·　[可切换的架构图](https://isbenny.github.io/xiangwei-showcase/?v=1.5#architecture)　·　[试点讨论稿](https://isbenny.github.io/xiangwei-showcase/?v=1.5#pilot)
+[演示总览](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#education)　·　[可切换的架构图](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#architecture)　·　[试点讨论稿](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#pilot)
 
 以一节公开课为样例。校长需要知道谁缺席、谁在跟进、最后发生了什么。三端使用同一门课，各自显示与工作相关的操作。
 
 | 角色 | 课前 | 课中 | 课后 |
 | --- | --- | --- | --- |
-| [平台端](https://isbenny.github.io/xiangwei-showcase/?v=1.5#platform) | 维护学员、会员和老师课表，检查时间冲突 | 查看开课状态和本节签到 | 给缺席者安排补课，导出名单，生成不带学生明细的试点稿 |
-| [教师端](https://isbenny.github.io/xiangwei-showcase/?v=1.5#teacher) | 核对课表、整理讲义 | 演示课件与批注，收取答题和提问 | 核对笔记、批改或退回作业、安排复练 |
-| [学生端](https://isbenny.github.io/xiangwei-showcase/?v=1.5#student) | 查看上课时间和听课权限 | 签到、举手、答题、标记难点 | 领讲义、看回放、交作业、订正、查看反馈 |
+| [平台端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#platform) | 维护学员、会员和老师课表，检查时间冲突 | 查看开课状态和本节签到 | 给缺席者安排补课，导出名单，生成不带学生明细的试点稿 |
+| [教师端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#teacher) | 核对课表、整理讲义 | 演示课件与批注，收取答题和提问 | 核对笔记、批改或退回作业、安排复练 |
+| [学生端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.6#student) | 查看上课时间和听课权限 | 签到、举手、答题、标记难点 | 领讲义、看回放、交作业、订正、查看反馈 |
 
 ## 本版可以怎样验收
 
@@ -30,6 +30,13 @@ flowchart TD
 - **老师保留最终决定。** 公开版按讲义提取和检索，部分提示为预设。Mac 本机版可选千问辅助整理、问答和提示改写。老师核对后发放，作业结论和分数由老师填写。内容创作只提供草稿和本地导出。
 - **当前边界。** 这是同一浏览器、同一站点的角色模拟，只有一个互动学生席位。不同端的导航不构成账号隔离。示范微课和本地课件录制无声，未接入真实音视频通话、云录制、支付、短信或微信触达。请只使用虚构学员和授权脱敏材料。
 
+## 体验大厅与招生页的边界
+
+- **向唯课堂**　在同一站点、同一浏览器里生成九位课堂号。每门课仅绑定当期排课，改排或结课后旧号不能再次入场。老师选定演示席位，仍按原有课程规则判断权限。课堂号用于本机演示，不充当生产凭证。
+- **课前检测**　视频首帧从点击到浏览器首个帧回调计算。掉帧读取播放器计数，中途缓冲统计开始播放后的等待事件。切到后台即中断检测并释放设备。师生端每两秒向另一窗口发送一次消息，取最近十次有效往返的中位数。该结果受浏览器调度影响，跨网延迟、弱网重连和并发性能待实测。
+- **云端课堂**　进入云端入口后才允许加载第三方页面。独立打开用于兼容小屏和浏览器权限限制。个人链接只在当次页面内使用，不能与本地九位号互换。云端互动、录制状态和签到没有回传到三端，正式接入需在服务端完成授权、身份映射和回调核对。
+- **GEO 招生**　只使用公开示例和手工填写的课程资料。网页正文与 Course、FAQPage 共用同一组事实。示例页随站点生成，自定义内容仅供本机预览和导出。输入查询时按关键词检查内容，提交公开回答时仅比较品牌全名和链接的来源与路径，不推断搜索平台排名。
+
 ## 当前实现
 
 | 模块 | 边界 |
@@ -38,6 +45,8 @@ flowchart TD
 | `schoolflow.js`、`school.js` | 浏览器本地课表、课次状态、签到、会员样例、补课任务与作业。检查相同讲师的时段冲突，按课次标识拒绝过期课堂写入。 |
 | `classroom.js`、`stream.js` | 同源浏览器窗口利用 BroadcastChannel 交换演示消息。课件录制保存在可用的 IndexedDB。 |
 | `journey.js`、`care.js`、`notebook.js` | 追踪个人观看区间、题目与复练。教务汇总不附带个人笔记、课堂聊天或作业正文。 |
+| `experience.js` | 体验大厅、课堂号查询、设备和样片检测、外部课堂生命周期。 |
+| `geo.js`、`garden.html` | 编辑公开问答、预览、导出和手工核对来源。构建时生成可直接阅读的示例页。 |
 | `pilot.js` | 本节结果按汇总人数写入讨论稿。切换其他试点目标后不携带本节人数。可打印或下载。 |
 
 ## 正式接入建议 · 待选型与验证
@@ -75,7 +84,7 @@ flowchart TD
 
 ## 选型依据
 
-- [腾讯云实时互动教育版](https://www.tencentclass.net/) 和 [腾讯云产品说明](https://cloud.tencent.com/product/lcic) 展示了互动白板、连麦、课堂录制、字幕及课中互动。可作为课堂能力候选，需在客户网络、账号体系与终端环境验证。
+- [互动课堂服务商体验中心](https://www.tencentclass.net/) 和 [互动课堂产品说明](https://cloud.tencent.com/product/lcic) 展示了互动白板、连麦、课堂录制、字幕及课中互动。可作为课堂能力候选，需在客户网络、账号体系与终端环境验证。
 - [叮叮开课](https://www.dingdingkaike.cn/) 的多端网校、教务分工和会员内容是标准化网校的比较基线。若现成系统已覆盖需求，应优先试用并比较整体成本。
 - 若客户已有教务平台，优先验证学员标识、课程标识、课权和回放接口能否贯通。只有清晰的业务差异才进入定制范围。
 

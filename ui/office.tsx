@@ -48,6 +48,7 @@ const groups = [
     '平台端',
     ['platform', '教务总览', RiDashboardLine],
     ['people', '学员与会员', RiGroupLine],
+    ['geo', 'GEO 招生', RiMegaphoneLine],
     ['pilot', '试点方案', RiListCheck3],
   ],
   [
