@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "ui": "tailwindcss -i ui/tokens.css -o ui/compiled.css --minify && node ui/bundle.mjs",
-    "test": "node --test *.test.js",
+    "test": "node --test *.test.js && node build.mjs --check",
     "offline": "node build.mjs",
     "classroom": "node build.mjs && node classroom-local.mjs"
   },
