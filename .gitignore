@@ -1,3 +1,5 @@
 node_modules/
 xiangwei-demo.html
 ui/compiled.css
+
+/film/voice/model.onnx

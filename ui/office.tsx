@@ -50,6 +50,7 @@ const groups = [
     ['attendance', '排课与出勤演示', RiCalendarLine],
     ['people', '学员与会员', RiGroupLine],
     ['geo', 'GEO 招生', RiMegaphoneLine],
+    ['films', '短视频工坊', RiPlayCircleLine],
     ['rooms', '直播场景', RiVideoLine],
   ],
   [
@@ -194,7 +195,7 @@ function Shell({ page, projects, counts }) {
   const k = Number(location.hash.split('/')[1]);
   const course = [0, 1, 2].includes(k) ? k : 0;
   const to = (key: string) =>
-    key === 'editorNotes'
+    key === 'films' ? 'https://isbenny.github.io/xiangwei-showcase/film/' : key === 'editorNotes'
       ? '#notes/' + course + '/teacher'
       : key === 'attendance'
         ? '#platform/' + course

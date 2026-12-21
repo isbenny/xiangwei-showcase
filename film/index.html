@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>机械设计短视频工坊 · 向唯课堂</title>
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="film.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="./"><img width="32" height="32" src="../mark.svg" alt="" />向唯课堂</a><i></i
+      ><b>短视频工坊</b>
+      <nav>
+        <button id="studio" aria-pressed="true">内容制作</button
+        ><button id="manage" aria-pressed="false">账号与分发</button>
+      </nav>
+      <a class="back" id="trial" href="trial.html" target="_blank" rel="noopener"
+        >学员练习页 <span>↗</span></a
+      >
+    </header>
+    <main>
+      <div id="desk">
+        <section class="bar">
+          <div>
+            <h1>机械设计短视频工坊</h1>
+            <p>从装配演示、工程图和项目实录，制作一条能带学员动手练习的短视频。</p>
+          </div>
+          <div class="row">
+            <label class="sample"
+              >案例<select id="sample" aria-label="切换案例">
+                <option value="" disabled>自定义素材</option>
+                <option value="0" selected>SolidWorks · 轴套装配</option>
+                <option value="1">工程图 · 孔位标注</option>
+                <option value="2">整机 BOM · 螺钉用量</option>
+              </select></label
+            ><a id="quick" class="button" href="media/assembly.mp4" download>下载样片</a>
+          </div>
+        </section>
+        <section class="work">
+          <div class="panel inputs">
+            <h2>素材来源</h2>
+            <div id="modes" class="modes"></div>
+            <label id="bank"
+              ><select id="topics" aria-label="行业选题库">
+                <option value="">行业选题库 · 12 个项目与求职选题</option>
+              </select></label
+            >
+            <div id="upload" hidden>
+              <label class="drop"
+                ><b id="fileName">选择文件</b><span id="fileHelp"></span><input id="file" type="file"
+              /></label>
+              <button class="link" id="trySource">试用示例素材</button>
+              <div id="range" hidden>
+                <div class="duo">
+                  <label>开始秒数<input type="number" id="start" min="0" step="0.1" /></label
+                  ><label>结束秒数<input type="number" id="end" min="0" step="0.1" /></label>
+                </div>
+                <small id="hint"></small><button class="link" id="audition">试听选段</button>
+              </div>
+            </div>
+            <label id="rawLabel"
+              ><span id="prompt">知识点</span
+              ><textarea
+                id="raw"
+                rows="3"
+                maxlength="1200"
+                placeholder="输入一句知识点，或描述想要讲解的问题"
+              ></textarea>
+            </label>
+            <div class="row thin">
+              <small id="guide"></small><button id="generate" class="link">拆分镜头 →</button>
+            </div>
+            <div id="rewriteRow" hidden><button class="link" id="rewrite">用本机 AI 扩写讲解</button></div>
+            <hr />
+            <h2>画面与声音</h2>
+            <div class="duo">
+              <label
+                >讲解音色<select id="voice">
+                  <option value="f">清朗女声</option>
+                  <option value="m">沉稳男声</option>
+                </select></label
+              >
+              <label
+                >老师出镜<select id="host">
+                  <option value="right">右下角</option>
+                  <option value="auto">分镜换位</option>
+                  <option value="left">左下角</option>
+                  <option value="off">不出镜</option>
+                </select></label
+              >
+            </div>
+            <div class="row teacher">
+              <label class="pick"
+                ><input
+                  type="file"
+                  id="face"
+                  accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                /><span id="teacher">＋ 添加老师照片或视频</span></label
+              ><button class="link" id="normal" hidden>恢复插画</button>
+            </div>
+            <small id="faceInfo">自带插画讲师。使用本人授权的素材，可替换为真人。</small>
+            <div class="duo">
+              <label>品牌名称<input id="brand" value="向唯课堂" maxlength="10" /></label
+              ><label>片尾贴纸<input id="call" maxlength="15" value="主页领取 · 装配零件" /></label>
+            </div>
+            <div class="row toggles">
+              <label><input id="caption" type="checkbox" checked />同步字幕</label
+              ><label><input id="music" type="checkbox" checked />轻音乐</label>
+            </div>
+            <button id="build" class="primary full">生成有声预览</button>
+            <small class="offline"
+              >自定义中文配音首次加载约 109 MB 模型。素材在本机处理。<a
+                href="https://github.com/isbenny/xiangwei-showcase/releases/tag/v1.9.0"
+                target="_blank"
+                rel="noopener"
+                >获取离线包 ↗</a
+              ></small
+            >
+          </div>
+          <div class="monitor">
+            <div class="monHead">
+              <strong><i></i><span id="stageName">成片预览</span></strong
+              ><span>9:16　·　1080P</span>
+            </div>
+            <div class="stage" id="screen">
+              <video
+                id="demo"
+                playsinline
+                preload="metadata"
+                poster="media/assembly.jpg"
+                src="media/assembly.mp4"
+              ></video>
+              <canvas hidden id="picture" width="1080" height="1920" aria-label="竖屏教学视频"></canvas>
+              <button id="centerPlay" aria-label="播放视频"></button>
+            </div>
+            <div class="player">
+              <div class="row">
+                <button id="play" aria-label="播放"></button><span id="clock">00:00 / 00:31</span
+                ><button id="expand" aria-label="全屏预览"></button>
+              </div>
+              <input id="seek" type="range" min="0" max="31" step=".01" value="0" aria-label="播放进度" />
+              <div id="segments"></div>
+            </div>
+          </div>
+          <div class="panel script">
+            <div class="row">
+              <h2>分镜脚本</h2>
+              <span id="count"></span>
+            </div>
+            <label>视频标题<input id="title" maxlength="26" /></label>
+            <div id="scenes"></div>
+            <div class="send">
+              <button class="primary full" id="export">导出视频</button>
+              <div class="row">
+                <button class="link" id="sub">下载字幕</button
+                ><button class="link" id="send">准备分发 →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section id="accounts" hidden>
+        <div class="bar">
+          <div>
+            <h1>账号与分发</h1>
+            <p>管理账号别名、投放方向和引导语。仅准备发布素材，无需填写密码。</p>
+          </div>
+          <button id="return">返回编辑</button>
+        </div>
+        <div class="distribution">
+          <div class="panel">
+            <div class="row">
+              <h2>账号库</h2>
+              <button id="add">＋ 添加账号</button>
+            </div>
+            <div id="profiles"></div>
+            <small>账号设置保存在当前浏览器。每个平台可以添加多个账号。</small>
+          </div>
+          <div class="panel">
+            <h2>本次分发</h2>
+            <div id="packageInfo"></div>
+            <div id="posts"></div>
+            <button class="primary full" id="pack">导出分发包</button>
+            <small>包含一条成片、封面、字幕、各账号文案和渠道清单。不会自动发帖或采集客户资料。</small>
+          </div>
+        </div>
+      </section>
+      <footer><span>湖南向唯科技有限公司</span><span>向唯课堂　/　机械设计与就业</span></footer>
+    </main>
+    <div id="status" role="status" hidden><span></span><button id="cancel">停止</button></div>
+    <dialog id="dialog">
+      <h2>编辑分镜</h2>
+      <label>画面标题<input id="shotTitle" maxlength="18" /></label
+      ><label><span id="lineLabel"></span><textarea id="line" rows="5" maxlength="90"></textarea></label>
+      <small id="editHelp"></small>
+      <div class="row">
+        <button id="dismiss">取消</button><button id="apply" class="primary">应用修改</button>
+      </div>
+    </dialog>
+    <script src="vendor/zip.js"></script>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

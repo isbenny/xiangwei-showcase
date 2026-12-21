@@ -198,7 +198,7 @@ const Matrix = (() => {
     const labels = ['素材制作', '账号分发', '分发记录'];
     app.innerHTML = `<div class="hubPage matrix">
      <div class="hubHead"><div><h1>GEO 招生</h1><p>从课堂内容制作图文和短视频，按账号分发到对应的试听入口。</p></div>
-     <div class="tools"><a class="campLink" href="#geo/faq">公开课问答页 ↗</a><a class="castLink" href="#clips/${start}">单独剪辑</a></div></div>
+     <div class="tools"><a class="campAction" href="https://isbenny.github.io/xiangwei-showcase/film/" target="_blank" rel="noopener">有声短视频工坊 ↗</a><a class="campLink" href="#geo/faq">公开课问答页 ↗</a><a class="castLink" href="#clips/${start}">单独剪辑</a></div></div>
      <div class="mxTabs">${labels.map((label, n) => `<button data-step="${n}"><small>0${n + 1}</small>${label}</button>`).join('')}<span>本机演练 · 不连接社交账号</span></div>
      <div id="mxCreate" class="mxGrid">
        <section class="mxPanel mxConfig"><h2>选择课程 <small>可多选</small></h2>

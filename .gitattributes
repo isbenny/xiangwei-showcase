@@ -1,2 +1,5 @@
 classroom.html linguist-generated=true
 board.js linguist-generated=true
+film/vendor/* linguist-vendored=true -diff
+film/practice/*.step linguist-generated=true
+film/practice/*.dxf linguist-generated=true

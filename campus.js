@@ -66,7 +66,7 @@ const Campus = (() => {
       shell('education') +
       `<div class="campWrap">
  <section class="homeTitle"><div><h1>在线教学系统</h1><p>体验不同班型的直播教学，课后制作多平台招生内容。</p>
- <div class="tools"><a href="#experience" class="campAction">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 8l6 4-6 4z')} 立即体验课堂</a><a class="homeTour" href="#tour">花圃互动示范课　→</a></div></div>
+ <div class="tools"><a href="#experience" class="campAction">${icon('M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 8l6 4-6 4z')} 立即体验课堂</a><a class="homeTour" href="https://isbenny.github.io/xiangwei-showcase/film/" target="_blank" rel="noopener">短视频工坊 ↗</a><a class="homeTour" href="#tour">花圃互动示范课　→</a></div></div>
  <svg class="homeBlueprint" viewBox="0 0 540 228" fill="none" aria-hidden="true"><defs><pattern id="bpGrid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0V31" stroke="#5393ed" opacity=".4"/></pattern><linearGradient id="bpLight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6fe4fd" stop-opacity=".45"/><stop offset="1" stop-color="#245cf0" stop-opacity=".15"/></linearGradient></defs><rect width="540" height="228" fill="url(#bpGrid)"/>
  <g stroke="#74aaff" stroke-width="1"><circle cx="282" cy="108" r="141" stroke-dasharray="4 6"/><circle cx="282" cy="108" r="103" opacity=".52"/><path d="M62 151h437M282 0v228M58 202 506 14" opacity=".72"/></g>
  <path d="M151 151 335 39 395 151Z" fill="url(#bpLight)" stroke="#d3f0ff" stroke-width="1.8"/><path d="M335 39v112M151 151h244" stroke="#ffe29a" stroke-dasharray="4 4"/><path d="M322 151v-13h13M210 151a59 59 0 0 0-9-31" stroke="#ffe29a" stroke-width="2"/>
