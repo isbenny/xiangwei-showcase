@@ -1,14 +1,26 @@
+[![Xiangwei Demos · 打开在线体验](media/title.svg)](https://isbenny.github.io/xiangwei-showcase/)
+
 # 向唯科技 · 企业软件与 AI 应用案例中心
 
-[![湖南向唯科技有限公司 · 进入演示中心](banner.svg)](https://isbenny.github.io/xiangwei-showcase/)
+**湖南向唯科技有限公司** 的交互演示。先从向唯课堂试起，切换师生视角体验听课和作业批改，再用机械设计课的录播制作招生短片。
 
-**[打开演示中心](https://isbenny.github.io/xiangwei-showcase/)　 ·　 [向唯课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.9#education)　 ·　 [演示与需求确认单](MEETING.md)　 ·　 [单文件离线版](https://github.com/isbenny/xiangwei-showcase/releases/latest/download/xiangwei-demo.html)**
+[**在线体验 ↗**](https://isbenny.github.io/xiangwei-showcase/)　·　[进入课堂](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.9#experience)　·　[制作短片](https://isbenny.github.io/xiangwei-showcase/film/)　·　[需求确认单](MEETING.md)
 
-17 个可演示场景，包含本站的 10 个交互演示和 7 个已有公开作品入口。全部示例均为虚构数据，场景数量不代表客户或交付项目数量。9 年为开发者软件外包从业经验。
+<p align="center"><a href="https://isbenny.github.io/xiangwei-showcase/film/media/assembly.mp4"><img width="30%" src="film/media/assembly.jpg" alt="播放SolidWorks 轴套装配示范短片"></a> <a href="https://isbenny.github.io/xiangwei-showcase/film/media/drawing.mp4"><img width="30%" src="film/media/drawing.jpg" alt="播放工程图孔位标注示范短片"></a> <a href="https://isbenny.github.io/xiangwei-showcase/film/media/bom.mp4"><img width="30%" src="film/media/bom.jpg" alt="播放整机 BOM 核对示范短片"></a></p>
+
+**点封面播放示范短片**　从左到右依次是轴套装配、工程图孔位标注和整机 BOM 核对。看完可去[学员练习页](https://isbenny.github.io/xiangwei-showcase/film/trial.html)下载配套零件。短片使用原创教学示意和合成配音。
+
+| 你在评估什么 | 从哪里试 |
+| --- | --- |
+| 教务能否跟进缺课学员 | [切换三端](https://isbenny.github.io/xiangwei-showcase/classroom.html?v=1.9#education)，安排补课，检查回放与作业记录 |
+| 录播能否二次利用 | [打开短视频工坊](https://isbenny.github.io/xiangwei-showcase/film/)，选「录播」体验剪辑、字幕和分账号文案 |
+| 采购、售后或交付怎样协作 | [挑选企业场景](https://isbenny.github.io/xiangwei-showcase/)，查看异常项与下一步处理动作 |
+
+17 个入口包含 10 个站内交互演示和 7 个公开作品链接。均使用虚构数据，不代表客户数量或上线交付记录。[下载单文件演示](https://github.com/isbenny/xiangwei-showcase/releases/latest/download/xiangwei-demo.html)
 
 ## 向唯课堂 1.9 · 有声短视频工坊
 
-**[打开短视频工坊](https://isbenny.github.io/xiangwei-showcase/film/)**　·　[SolidWorks 装配](https://isbenny.github.io/xiangwei-showcase/film/media/assembly.mp4)　·　[工程图孔位标注](https://isbenny.github.io/xiangwei-showcase/film/media/drawing.mp4)　·　[整机 BOM](https://isbenny.github.io/xiangwei-showcase/film/media/bom.mp4)　·　[本机制作和授权说明](film/README.md)
+[制作流程与素材说明](film/README.md)
 
 从六个行业案例方向、机械基础和求职选题中挑一个，或输入一句话、脚本或课件制作带配音的竖屏短片，也可以裁剪口播或录播，保留老师原声。试试「录播 → 试用机械面试录播 → 生成有声预览」，然后编辑第一镜的问题和最后一镜的试听邀请。勾选多个账号即可导出同一条成片和各账号的发布文案。素材在浏览器处理，不连接社交账号。
 
@@ -90,3 +102,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 使用 [BoardUI 官方 MIT 仓库](https://github.com/BoardUI/boardui/tree/8190cb4318307e7c3ed193e2a6bc6c18fcc73517) 的仪表盘组件。侧栏和指标卡按业务裁剪，计数器、状态点、标签、主题与排版来自免费源码。React 与 Tailwind CSS 在本地构建，静态站和单文件版共用同一份组件。第三方授权见 [NOTICE.txt](NOTICE.txt)。
 
 按 ⌘ K 或 Ctrl K 搜索案例或直达批改、回放和学员名册。课堂侧栏按角色显示菜单，搜索可直达其他教学环节，经营工作区只显示企业和电商业务。小屏请点击左上角菜单。若需修改 UI 源码，先执行 `npm ci`，再运行 `npm run ui` 构建 `board.js`，再运行 `npm run offline` 和 `npm test`。
+
+想留作需求评审的参考，欢迎点 **Star** 收藏。也可以[提交希望补充的业务场景](https://github.com/isbenny/xiangwei-showcase/issues/new)，请只使用虚构信息。
+
+[更多作品](https://github.com/isbenny) · Interactive enterprise demos for teaching, course clips and operations.
